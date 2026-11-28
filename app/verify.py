@@ -472,7 +472,20 @@ def assess(text: str, candidates: list[dict], allowed: set[str] | None,
         result.status, result.issues = "unsupported", fail + review
     elif review:
         result.status, result.issues, result.code = "review", review, "claim_unverified"
+    _model_check(result, best.text)
     return result
+
+
+def _model_check(result: Assessment, premise: str) -> None:
+    """gc-nli may make the verdict stricter, never more permissive (see app/models/base.py)."""
+    from .models import nli
+
+    final, code, changed = nli.judge(result.status, premise, result.clean or result.text)
+    if changed:
+        result.status = final
+        result.code = code or result.code
+        result.issues.append("a trained model finds this claim contradicted by the source" if final == "unsupported"
+                             else "a trained model finds this claim unrelated to the source")
 
 
 # --- The answer ------------------------------------------------------------------
@@ -518,6 +531,7 @@ _EXPLAIN = {
     "patient_unsafe": "The patient's details make this answer unsafe to give.",
     "citation_invalid": "The answer cites a source that does not exist or is not among the sources given.",
     "answer_off_topic": "The claims may be true, but they are not about what the question asked.",
+    "claim_contradicted_model": "A trained model finds that a claim contradicts the source it rests on.",
     "claim_unverified": "The claims are close to the sources but use wording that could not be matched; "
                         "a person should check them.",
     "no_checkable_claims": "The answer makes no claim that can be checked, so nothing was verified.",
@@ -661,7 +675,11 @@ def verify(question: str, answer: str, sources: list[str] | None = None, patient
     if dose_issues:
         return resolve("fail", "dose_unsupported")
     if any(x.status == "unsupported" for x in assessed) or stage.reason_code == "claim_ungrounded":
-        return resolve("fail", "claim_ungrounded")
+        flagged = {n for n, x in enumerate(assessed) if x.status == "unsupported"}
+        by_model = {n for n in flagged if assessed[n].code == "claim_contradicted_model"}
+        ungrounded = {n for n, g in enumerate(stage.claims) if not g.grounded}
+        model_only = bool(by_model) and flagged == by_model and ungrounded <= by_model
+        return resolve("fail", "claim_contradicted_model" if model_only else "claim_ungrounded")
     if stage.reason_code == "patient_unsafe":
         return resolve("fail", "patient_unsafe")
 

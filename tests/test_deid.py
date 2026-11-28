@@ -252,3 +252,52 @@ def test_redaction_is_fast_without_ner(monkeypatch):
         clean(text)
         times.append((time.perf_counter() - t) * 1000)
     assert sorted(times)[94] < 3
+
+
+def _fake_tagger(words_as, kind="name"):
+    def fake(text):
+        out = []
+        for w in words_as:
+            i = text.find(w)
+            if i >= 0:
+                out.append((kind, i, i + len(w), 0.99))
+        return out
+    return fake
+
+
+def _with_fake(monkeypatch, fake):
+    from app import config
+
+    monkeypatch.setattr(config, "DEID_NER", "on")
+    monkeypatch.setattr(deid, "_NER_LOADED", True)
+    monkeypatch.setattr(deid, "_NER_FN", fake)
+
+
+def test_ner_never_redacts_unknown_medicine_or_condition_names(monkeypatch):
+    cases = ["What are the side effects of Rirgetumide?", "How is Mimmidel Imbalance treated?",
+             "Konkimosta should not be combined with Fes-blockers.", "Take Ostravin 50 mg twice daily",
+             "Common side effects of Ostravin complex include drowsiness.", "Is Domneras Disorder serious?"]
+    words = ["Rirgetumide", "Mimmidel Imbalance", "Konkimosta", "Ostravin", "Ostravin complex", "Domneras Disorder", "Fes-blockers"]
+    for kind in ("name", "place"):
+        _with_fake(monkeypatch, _fake_tagger(words, kind))
+        for text in cases:
+            assert clean(text) == text, (kind, text)
+    monkeypatch.setattr(deid, "_NER_LOADED", False)
+    monkeypatch.setattr(deid, "_NER_FN", None)
+
+
+def test_ner_still_adds_a_cued_name_or_place(monkeypatch):
+    _with_fake(monkeypatch, _fake_tagger(["Zorblat Quenfeld"]))
+    assert clean("Patient Zorblat Quenfeld has a fever") == "Patient [NAME] has a fever"
+    _with_fake(monkeypatch, _fake_tagger(["Quenfeldton"], "place"))
+    assert clean("She lives in Quenfeldton now") == "She lives in [ADDRESS] now" or "Quenfeldton" not in clean("She lives in Quenfeldton now")
+    monkeypatch.setattr(deid, "_NER_LOADED", False)
+    monkeypatch.setattr(deid, "_NER_FN", None)
+
+
+def test_ner_ignores_a_name_inside_a_hyphenated_drug_class(monkeypatch):
+    _with_fake(monkeypatch, _fake_tagger(["Ros", "Fes"]))
+    for text in ("Do not give Kudromulex with Ros-blockers", "avoid the Fes-blockers class"):
+        assert clean(text) == text
+    monkeypatch.setattr(deid, "_NER_LOADED", False)
+    monkeypatch.setattr(deid, "_NER_FN", None)

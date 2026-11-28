@@ -21,6 +21,17 @@ Dates are when the work landed on `main`. Versions follow the app's
 - A knowledge pack's evaluation cases now gate a release: any case decided differently blocks it.
 - Administrative events in the audit chain are skipped by every report, monitor, list and lookup.
 
+### gc-nli claim entailment (optional, off by default)
+
+- `app/models/nli.py`: a small cross-encoder (deberta-v3-small, int8 ONNX) that judges whether a source
+  passage entails or contradicts a claim. Wired into `verify.assess` and `guards_output.check_claim_grounded`
+  with `GC_MODEL_NLI=off|shadow|enforce`. It can only make a verdict stricter: a claim the rules already
+  fail is never looked at, and a contradiction downgrades a pass to a fail with the new reason
+  `claim_contradicted_model`. Without onnxruntime, tokenizers or weights nothing changes.
+- `scripts/build_verify_perturb.py` (perturbations of real label sentences, split by ingredient),
+  `scripts/verify_external_eval.py` (before and after on MedHallu, PubHealth and, locally, SciFact and
+  HealthVer), `training/nli/` (training, export, model card). Weights stay in `data/models/`, outside git.
+
 ### Real-label benchmark triage (train and dev labels only)
 
 - **A medicine named only inside other medicines' passages is not in the corpus.** The coverage check now

@@ -644,7 +644,34 @@ def check_claim_grounded(claim_text: str, source_ids: list[str],
     best = max(grounding_score(claim_text, text) for text in valid_texts)
     if best >= threshold and not _anchored(claim_text, source_ids):
         return False, best
+    if best >= threshold and _model_contradicts(claim_text, valid_texts):
+        return False, best
     return best >= threshold, best
+
+
+_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
+
+
+def _nli_window(claim_text: str, texts: list[str]) -> str:
+    """The one or two adjacent sentences of the cited passages that overlap the claim most."""
+    best, best_score = "", -1.0
+    for text in texts:
+        parts = [p.strip() for p in _SENTENCE.split(text) if p.strip()] or [text]
+        for i in range(len(parts)):
+            for n in (1, 2):
+                window = " ".join(parts[i:i + n])
+                score = _lexical_overlap(claim_text, window)
+                if score > best_score:
+                    best, best_score = window, score
+    return best
+
+
+def _model_contradicts(claim_text: str, texts: list[str]) -> bool:
+    """True when gc-nli, enforcing, finds the claim contradicted by its source. Can only fail a grounded claim."""
+    from .models import nli
+
+    final, _, _ = nli.judge("supported", _nli_window(claim_text, texts), claim_text)
+    return final == "unsupported"
 
 
 def _anchored(claim_text: str, source_ids: list[str]) -> bool:

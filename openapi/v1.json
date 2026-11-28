@@ -1111,7 +1111,8 @@
               "answer_off_topic",
               "claim_unverified",
               "no_checkable_claims",
-              "no_relevant_source"
+              "no_relevant_source",
+              "claim_contradicted_model"
             ],
             "title": "Reason Code",
             "type": "string"

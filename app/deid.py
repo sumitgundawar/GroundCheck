@@ -41,6 +41,7 @@ patient details into questions."""
 from __future__ import annotations
 
 import ipaddress
+import logging
 import re
 from collections import Counter
 from dataclasses import dataclass, field
@@ -49,6 +50,7 @@ from functools import lru_cache
 from typing import Callable
 
 from . import config, deid_regions
+from .models import base as _model_base
 
 PLACEHOLDER = re.compile(
     r"\[(?:NAME|DATE|NHS NUMBER|SSN|ID|PHONE|EMAIL|URL|IP ADDRESS|POSTCODE|ZIP|ADDRESS|NUMBER|CARD)\]")
@@ -515,6 +517,58 @@ def _load_ner():
     return _NER_FN
 
 
+_model_log = logging.getLogger("groundcheck.models")
+_MODEL_KIND = {"NAME": "name", "DATE": "date", "ADDRESS": "place", "ID": "record number",
+               "PHONE": "phone number", "EMAIL": "email address"}
+MODEL_DETECTOR = "model:deid_ner"
+_ID_NEEDS = re.compile(r"\d")
+
+
+def _model_candidates(text: str, names: _Names) -> list[_Candidate]:
+    """Spans from the trained model. They are only ever added: _resolve fills the gaps the rules left."""
+    from .models import deid_ner
+
+    mode, hits = deid_ner.spans(text)
+    if mode == "off":
+        return []
+    out = []
+    for start, end, kind, conf in hits:
+        span = text[start:end]
+        words = [w.group(0) for w in _WORD.finditer(span)]
+        if not words:
+            continue
+        if conf < 0.9 and any(names.known(w.lower()) or w.lower() in names.formulary for w in words):
+            continue
+        if kind == "NAME" and conf < 0.9 and any(names.blocked(w) for w in words):
+            continue
+        if kind == "DATE" and not (re.search(r"\d", span) and (_DATE_WRITTEN.search(span) or _DATE_NUMERIC.search(span))):
+            continue
+        if kind == "ID" and (not _ID_NEEDS.search(span) or not re.match(_UNIT_AFTER, text[end:])):
+            continue
+        out.append(_Candidate(start, end, _MODEL_KIND[kind], max(conf, 0.5), MODEL_DETECTOR))
+    if mode == "shadow":
+        _model_log.info("deid_ner shadow: %d spans would be added", len(out))
+        return []
+    return out
+
+
+_NAME_LEAD = re.compile(rf"(?:\b{_TITLE}\.?|\b(?:{_RELATION_CUE}|{_PATIENT_CUE}))[\s:,-]*$")
+_PLACE_LEAD = re.compile(r"(?i)\b(?:in|from|at|near|to|lives|living|live|moved|born|visiting|resident)\s+$")
+
+
+def _ner_has_evidence(text: str, start: int, end: int, kind: str, words: list[str], names: _Names) -> bool:
+    """A statistical tagger also tags unknown drug and condition names as people or places, so its spans
+    count only with a name or place cue, or a known given name or surname; never next to a dose."""
+    if re.match(r"-[^\W\d_]", text[end:end + 2]) or re.search(r"[^\W\d_]-$", text[max(0, start - 2):start]):
+        return False
+    if _UNIT_FOLLOWS.match(text, end) or re.search(r"\d\s*$", text[max(0, start - 3):start]):
+        return False
+    before = text[max(0, start - 40):start]
+    if kind == "name":
+        return bool(_NAME_LEAD.search(before)) or any(names.is_given(w) or w.lower() in _SURNAMES for w in words)
+    return bool(_PLACE_LEAD.search(before))
+
+
 def _ner_candidates(text: str, names: _Names) -> list[_Candidate]:
     mode = config.DEID_NER
     if mode == "off":
@@ -530,12 +584,15 @@ def _ner_candidates(text: str, names: _Names) -> list[_Candidate]:
     for kind, start, end, score in hits:
         span = text[start:end]
         words = [w.group(0) for w in _WORD.finditer(span)]
-        if not words or any(names.known(w.lower()) or w.lower() in names.formulary for w in words):
+        if not words or any(names.known(w.lower()) or w.lower() in names.formulary or w.lower() in names.clinical
+                            for w in words):
             continue
         if kind == "date" and not (re.search(r"\d", span) and (_DATE_WRITTEN.search(span)
                                                               or _DATE_NUMERIC.search(span))):
             continue
         if kind == "name" and any(names.blocked(w) for w in words):
+            continue
+        if kind != "date" and not _ner_has_evidence(text, start, end, kind, words, names):
             continue
         out.append(_Candidate(start, end, kind, min(score, 0.7), "ner"))
     return out
@@ -619,19 +676,32 @@ def _scan(text: str, is_known_term: Callable[[str], bool]) -> list[_Candidate]:
     names = _Names(text, is_known_term)
     c.extend(names.candidates())
     c.extend(_ner_candidates(text, names))
+    c.extend(_model_candidates(text, names))
     return c
 
 
 def _resolve(candidates: list[_Candidate], text: str) -> list[_Candidate]:
     """Keep the best of any overlapping candidates: score, then length."""
     fixed = [(m.start(), m.end()) for m in PLACEHOLDER.finditer(text)]
-    ranked = sorted((x for x in candidates if x.score >= THRESHOLD
+    ruled = [x for x in candidates if x.detector != MODEL_DETECTOR]
+    ranked = sorted((x for x in ruled if x.score >= THRESHOLD
                      and not any(x.start < e and s < x.end for s, e in fixed)),
                     key=lambda x: (-x.score, -(x.end - x.start), x.start))
     chosen: list[_Candidate] = []
     for cand in ranked:
         if all(cand.end <= o.start or o.end <= cand.start for o in chosen):
             chosen.append(cand)
+    model = [x for x in candidates if x.detector == MODEL_DETECTOR and x.score >= THRESHOLD]
+    if model:
+        covered = [(c.start, c.end) for c in chosen] + fixed
+        for a, b, kind, score, det in sorted(_model_base.add_only(covered, [(x.start, x.end, x.kind, x.score, x.detector)
+                                                                    for x in model]), key=lambda t: t[0]):
+            while a < b and text[a].isspace():
+                a += 1
+            while b > a and text[b - 1].isspace():
+                b -= 1
+            if b - a >= 2:
+                chosen.append(_Candidate(a, b, kind, score, det))
     return sorted(chosen, key=lambda x: x.start)
 
 

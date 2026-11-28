@@ -256,6 +256,7 @@ VerifyDecision = Literal["pass", "fail", "review"]
 VerifyReason = Literal[
     "verified", "input_blocked", "claim_ungrounded", "dose_unsupported", "patient_unsafe", "citation_invalid",
     "answer_off_topic", "claim_unverified", "no_checkable_claims", "no_relevant_source",
+    "claim_contradicted_model",
 ]
 
 

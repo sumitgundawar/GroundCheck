@@ -1,0 +1,1734 @@
+{
+ "limit": 1500,
+ "sets": {
+  "nemotron_test": {
+   "n": 1500,
+   "tier": "A/project",
+   "model": {
+    "NAME": {
+     "gold": 1416,
+     "pred": 1382,
+     "overlap_precision": 0.9899,
+     "overlap_recall": 0.9527,
+     "overlap_f1": 0.9709,
+     "exact_precision": 0.9515,
+     "exact_recall": 0.9287,
+     "exact_f1": 0.94
+    },
+    "DATE": {
+     "gold": 1446,
+     "pred": 1550,
+     "overlap_precision": 0.9077,
+     "overlap_recall": 0.9647,
+     "overlap_f1": 0.9353,
+     "exact_precision": 0.8832,
+     "exact_recall": 0.9447,
+     "exact_f1": 0.9129
+    },
+    "ADDRESS": {
+     "gold": 1032,
+     "pred": 437,
+     "overlap_precision": 0.9886,
+     "overlap_recall": 0.4322,
+     "overlap_f1": 0.6015,
+     "exact_precision": 0.8124,
+     "exact_recall": 0.344,
+     "exact_f1": 0.4833
+    },
+    "ID": {
+     "gold": 2665,
+     "pred": 2651,
+     "overlap_precision": 0.9491,
+     "overlap_recall": 0.9201,
+     "overlap_f1": 0.9344,
+     "exact_precision": 0.9264,
+     "exact_recall": 0.9021,
+     "exact_f1": 0.9141
+    },
+    "PHONE": {
+     "gold": 468,
+     "pred": 383,
+     "overlap_precision": 0.9974,
+     "overlap_recall": 0.8162,
+     "overlap_f1": 0.8977,
+     "exact_precision": 0.9608,
+     "exact_recall": 0.7863,
+     "exact_f1": 0.8648
+    },
+    "EMAIL": {
+     "gold": 835,
+     "pred": 823,
+     "overlap_precision": 0.9988,
+     "overlap_recall": 0.9844,
+     "overlap_f1": 0.9915,
+     "exact_precision": 0.9842,
+     "exact_recall": 0.9701,
+     "exact_f1": 0.9771
+    },
+    "ALL": {
+     "gold": 7862,
+     "pred": 7226,
+     "overlap_precision": 0.9586,
+     "overlap_recall": 0.8708,
+     "overlap_f1": 0.9126,
+     "exact_precision": 0.9235,
+     "exact_recall": 0.8418,
+     "exact_f1": 0.8808
+    },
+    "_n": 1500,
+    "_p50_ms": 136.78,
+    "_p95_ms": 416.79
+   },
+   "rules": {
+    "NAME": {
+     "gold": 1416,
+     "pred": 1748,
+     "overlap_precision": 0.7294,
+     "overlap_recall": 0.9004,
+     "overlap_f1": 0.8059,
+     "exact_precision": 0.6779,
+     "exact_recall": 0.8369,
+     "exact_f1": 0.7491
+    },
+    "DATE": {
+     "gold": 1446,
+     "pred": 1372,
+     "overlap_precision": 0.9701,
+     "overlap_recall": 0.9205,
+     "overlap_f1": 0.9446,
+     "exact_precision": 0.9585,
+     "exact_recall": 0.9094,
+     "exact_f1": 0.9333
+    },
+    "ADDRESS": {
+     "gold": 1032,
+     "pred": 1013,
+     "overlap_precision": 0.5854,
+     "overlap_recall": 0.5698,
+     "overlap_f1": 0.5775,
+     "exact_precision": 0.4719,
+     "exact_recall": 0.4632,
+     "exact_f1": 0.4675
+    },
+    "ID": {
+     "gold": 2665,
+     "pred": 1569,
+     "overlap_precision": 0.8349,
+     "overlap_recall": 0.4916,
+     "overlap_f1": 0.6188,
+     "exact_precision": 0.7024,
+     "exact_recall": 0.4135,
+     "exact_f1": 0.5206
+    },
+    "PHONE": {
+     "gold": 468,
+     "pred": 551,
+     "overlap_precision": 0.7441,
+     "overlap_recall": 0.8761,
+     "overlap_f1": 0.8047,
+     "exact_precision": 0.7405,
+     "exact_recall": 0.8718,
+     "exact_f1": 0.8008
+    },
+    "EMAIL": {
+     "gold": 835,
+     "pred": 834,
+     "overlap_precision": 0.9928,
+     "overlap_recall": 0.9916,
+     "overlap_f1": 0.9922,
+     "exact_precision": 0.7662,
+     "exact_recall": 0.7653,
+     "exact_f1": 0.7657
+    },
+    "ALL": {
+     "gold": 7862,
+     "pred": 7087,
+     "overlap_precision": 0.8109,
+     "overlap_recall": 0.7303,
+     "overlap_f1": 0.7685,
+     "exact_precision": 0.7234,
+     "exact_recall": 0.6521,
+     "exact_f1": 0.6859
+    },
+    "_n": 1500,
+    "_p50_ms": 15.81,
+    "_p95_ms": 43.25
+   },
+   "union": {
+    "NAME": {
+     "gold": 1416,
+     "pred": 1872,
+     "overlap_precision": 0.7431,
+     "overlap_recall": 0.9739,
+     "overlap_f1": 0.843,
+     "exact_precision": 0.6875,
+     "exact_recall": 0.9089,
+     "exact_f1": 0.7828
+    },
+    "DATE": {
+     "gold": 1446,
+     "pred": 1384,
+     "overlap_precision": 0.9704,
+     "overlap_recall": 0.9205,
+     "overlap_f1": 0.9448,
+     "exact_precision": 0.9501,
+     "exact_recall": 0.9094,
+     "exact_f1": 0.9293
+    },
+    "ADDRESS": {
+     "gold": 1032,
+     "pred": 1163,
+     "overlap_precision": 0.6354,
+     "overlap_recall": 0.6628,
+     "overlap_f1": 0.6488,
+     "exact_precision": 0.4549,
+     "exact_recall": 0.5126,
+     "exact_f1": 0.482
+    },
+    "ID": {
+     "gold": 2665,
+     "pred": 2612,
+     "overlap_precision": 0.8909,
+     "overlap_recall": 0.7985,
+     "overlap_f1": 0.8422,
+     "exact_precision": 0.7163,
+     "exact_recall": 0.6976,
+     "exact_f1": 0.7068
+    },
+    "PHONE": {
+     "gold": 468,
+     "pred": 551,
+     "overlap_precision": 0.7441,
+     "overlap_recall": 0.8761,
+     "overlap_f1": 0.8047,
+     "exact_precision": 0.7405,
+     "exact_recall": 0.8718,
+     "exact_f1": 0.8008
+    },
+    "EMAIL": {
+     "gold": 835,
+     "pred": 834,
+     "overlap_precision": 0.9928,
+     "overlap_recall": 0.9916,
+     "overlap_f1": 0.9922,
+     "exact_precision": 0.7662,
+     "exact_recall": 0.7653,
+     "exact_f1": 0.7657
+    },
+    "ALL": {
+     "gold": 7862,
+     "pred": 8416,
+     "overlap_precision": 0.8363,
+     "overlap_recall": 0.8598,
+     "overlap_f1": 0.8479,
+     "exact_precision": 0.7188,
+     "exact_recall": 0.7679,
+     "exact_f1": 0.7425
+    },
+    "_n": 1500,
+    "_p50_ms": 156.83,
+    "_p95_ms": 469.6
+   },
+   "bilstm": {
+    "NAME": {
+     "gold": 1416,
+     "pred": 1343,
+     "overlap_precision": 0.9665,
+     "overlap_recall": 0.9138,
+     "overlap_f1": 0.9394,
+     "exact_precision": 0.9516,
+     "exact_recall": 0.9025,
+     "exact_f1": 0.9264
+    },
+    "DATE": {
+     "gold": 1446,
+     "pred": 1449,
+     "overlap_precision": 0.971,
+     "overlap_recall": 0.9716,
+     "overlap_f1": 0.9713,
+     "exact_precision": 0.9538,
+     "exact_recall": 0.9557,
+     "exact_f1": 0.9547
+    },
+    "ADDRESS": {
+     "gold": 1032,
+     "pred": 1051,
+     "overlap_precision": 0.9248,
+     "overlap_recall": 0.9351,
+     "overlap_f1": 0.9299,
+     "exact_precision": 0.8782,
+     "exact_recall": 0.8944,
+     "exact_f1": 0.8862
+    },
+    "ID": {
+     "gold": 2665,
+     "pred": 2732,
+     "overlap_precision": 0.9597,
+     "overlap_recall": 0.9809,
+     "overlap_f1": 0.9702,
+     "exact_precision": 0.9425,
+     "exact_recall": 0.9662,
+     "exact_f1": 0.9542
+    },
+    "PHONE": {
+     "gold": 468,
+     "pred": 503,
+     "overlap_precision": 0.9125,
+     "overlap_recall": 0.9808,
+     "overlap_f1": 0.9454,
+     "exact_precision": 0.9026,
+     "exact_recall": 0.9701,
+     "exact_f1": 0.9351
+    },
+    "EMAIL": {
+     "gold": 835,
+     "pred": 845,
+     "overlap_precision": 0.9917,
+     "overlap_recall": 0.9916,
+     "overlap_f1": 0.9916,
+     "exact_precision": 0.942,
+     "exact_recall": 0.9533,
+     "exact_f1": 0.9476
+    },
+    "ALL": {
+     "gold": 7862,
+     "pred": 7923,
+     "overlap_precision": 0.9587,
+     "overlap_recall": 0.9622,
+     "overlap_f1": 0.9604,
+     "exact_precision": 0.935,
+     "exact_recall": 0.9423,
+     "exact_f1": 0.9386
+    },
+    "_n": 1500,
+    "_p50_ms": 10.34,
+    "_p95_ms": 32.29
+   }
+  },
+  "ai4privacy_en_val": {
+   "n": 1500,
+   "tier": "B",
+   "model": {
+    "NAME": {
+     "gold": 922,
+     "pred": 789,
+     "overlap_precision": 0.8289,
+     "overlap_recall": 0.7061,
+     "overlap_f1": 0.7626,
+     "exact_precision": 0.749,
+     "exact_recall": 0.6399,
+     "exact_f1": 0.6902
+    },
+    "DATE": {
+     "gold": 822,
+     "pred": 784,
+     "overlap_precision": 0.852,
+     "overlap_recall": 0.7981,
+     "overlap_f1": 0.8242,
+     "exact_precision": 0.7844,
+     "exact_recall": 0.747,
+     "exact_f1": 0.7652
+    },
+    "ADDRESS": {
+     "gold": 1854,
+     "pred": 471,
+     "overlap_precision": 0.9278,
+     "overlap_recall": 0.3031,
+     "overlap_f1": 0.4569,
+     "exact_precision": 0.465,
+     "exact_recall": 0.1181,
+     "exact_f1": 0.1884
+    },
+    "ID": {
+     "gold": 3288,
+     "pred": 2905,
+     "overlap_precision": 0.8847,
+     "overlap_recall": 0.7518,
+     "overlap_f1": 0.8129,
+     "exact_precision": 0.8213,
+     "exact_recall": 0.7056,
+     "exact_f1": 0.7591
+    },
+    "PHONE": {
+     "gold": 378,
+     "pred": 78,
+     "overlap_precision": 0.8846,
+     "overlap_recall": 0.1799,
+     "overlap_f1": 0.299,
+     "exact_precision": 0.7051,
+     "exact_recall": 0.1455,
+     "exact_f1": 0.2412
+    },
+    "EMAIL": {
+     "gold": 494,
+     "pred": 486,
+     "overlap_precision": 0.965,
+     "overlap_recall": 0.9494,
+     "overlap_f1": 0.9571,
+     "exact_precision": 0.9527,
+     "exact_recall": 0.9372,
+     "exact_f1": 0.9449
+    },
+    "ALL": {
+     "gold": 7758,
+     "pred": 5513,
+     "overlap_precision": 0.8828,
+     "overlap_recall": 0.6288,
+     "overlap_f1": 0.7345,
+     "exact_precision": 0.7852,
+     "exact_recall": 0.5492,
+     "exact_f1": 0.6463
+    },
+    "_n": 1500,
+    "_p50_ms": 95.7,
+    "_p95_ms": 172.23
+   },
+   "rules": {
+    "NAME": {
+     "gold": 922,
+     "pred": 867,
+     "overlap_precision": 0.4302,
+     "overlap_recall": 0.4089,
+     "overlap_f1": 0.4193,
+     "exact_precision": 0.3668,
+     "exact_recall": 0.3449,
+     "exact_f1": 0.3555
+    },
+    "DATE": {
+     "gold": 822,
+     "pred": 657,
+     "overlap_precision": 0.8752,
+     "overlap_recall": 0.6995,
+     "overlap_f1": 0.7775,
+     "exact_precision": 0.8737,
+     "exact_recall": 0.6983,
+     "exact_f1": 0.7762
+    },
+    "ADDRESS": {
+     "gold": 1854,
+     "pred": 740,
+     "overlap_precision": 0.4824,
+     "overlap_recall": 0.1812,
+     "overlap_f1": 0.2634,
+     "exact_precision": 0.3797,
+     "exact_recall": 0.1516,
+     "exact_f1": 0.2167
+    },
+    "ID": {
+     "gold": 3288,
+     "pred": 1808,
+     "overlap_precision": 0.8744,
+     "overlap_recall": 0.4805,
+     "overlap_f1": 0.6202,
+     "exact_precision": 0.7909,
+     "exact_recall": 0.4349,
+     "exact_f1": 0.5612
+    },
+    "PHONE": {
+     "gold": 378,
+     "pred": 474,
+     "overlap_precision": 0.5316,
+     "overlap_recall": 0.6667,
+     "overlap_f1": 0.5915,
+     "exact_precision": 0.4768,
+     "exact_recall": 0.5979,
+     "exact_f1": 0.5305
+    },
+    "EMAIL": {
+     "gold": 494,
+     "pred": 491,
+     "overlap_precision": 0.9715,
+     "overlap_recall": 0.9656,
+     "overlap_f1": 0.9685,
+     "exact_precision": 0.9246,
+     "exact_recall": 0.919,
+     "exact_f1": 0.9218
+    },
+    "ALL": {
+     "gold": 7758,
+     "pred": 5037,
+     "overlap_precision": 0.7177,
+     "overlap_recall": 0.4637,
+     "overlap_f1": 0.5634,
+     "exact_precision": 0.6518,
+     "exact_recall": 0.4232,
+     "exact_f1": 0.5132
+    },
+    "_n": 1500,
+    "_p50_ms": 10.6,
+    "_p95_ms": 14.62
+   },
+   "union": {
+    "NAME": {
+     "gold": 922,
+     "pred": 1285,
+     "overlap_precision": 0.565,
+     "overlap_recall": 0.7787,
+     "overlap_f1": 0.6549,
+     "exact_precision": 0.4965,
+     "exact_recall": 0.692,
+     "exact_f1": 0.5782
+    },
+    "DATE": {
+     "gold": 822,
+     "pred": 658,
+     "overlap_precision": 0.8739,
+     "overlap_recall": 0.6995,
+     "overlap_f1": 0.777,
+     "exact_precision": 0.8723,
+     "exact_recall": 0.6983,
+     "exact_f1": 0.7757
+    },
+    "ADDRESS": {
+     "gold": 1854,
+     "pred": 1005,
+     "overlap_precision": 0.604,
+     "overlap_recall": 0.335,
+     "overlap_f1": 0.431,
+     "exact_precision": 0.39,
+     "exact_recall": 0.2114,
+     "exact_f1": 0.2742
+    },
+    "ID": {
+     "gold": 3288,
+     "pred": 2958,
+     "overlap_precision": 0.8928,
+     "overlap_recall": 0.7689,
+     "overlap_f1": 0.8262,
+     "exact_precision": 0.7769,
+     "exact_recall": 0.6959,
+     "exact_f1": 0.7342
+    },
+    "PHONE": {
+     "gold": 378,
+     "pred": 474,
+     "overlap_precision": 0.5316,
+     "overlap_recall": 0.6667,
+     "overlap_f1": 0.5915,
+     "exact_precision": 0.4768,
+     "exact_recall": 0.5979,
+     "exact_f1": 0.5305
+    },
+    "EMAIL": {
+     "gold": 494,
+     "pred": 522,
+     "overlap_precision": 0.9617,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9805,
+     "exact_precision": 0.9023,
+     "exact_recall": 0.9534,
+     "exact_f1": 0.9271
+    },
+    "ALL": {
+     "gold": 7758,
+     "pred": 6902,
+     "overlap_precision": 0.7683,
+     "overlap_recall": 0.6687,
+     "overlap_f1": 0.715,
+     "exact_precision": 0.6663,
+     "exact_recall": 0.5915,
+     "exact_f1": 0.6267
+    },
+    "_n": 1500,
+    "_p50_ms": 90.46,
+    "_p95_ms": 186.32
+   },
+   "bilstm": {
+    "NAME": {
+     "gold": 922,
+     "pred": 457,
+     "overlap_precision": 0.6324,
+     "overlap_recall": 0.3167,
+     "overlap_f1": 0.422,
+     "exact_precision": 0.5711,
+     "exact_recall": 0.2831,
+     "exact_f1": 0.3785
+    },
+    "DATE": {
+     "gold": 822,
+     "pred": 630,
+     "overlap_precision": 0.8603,
+     "overlap_recall": 0.6594,
+     "overlap_f1": 0.7466,
+     "exact_precision": 0.7444,
+     "exact_recall": 0.5706,
+     "exact_f1": 0.646
+    },
+    "ADDRESS": {
+     "gold": 1854,
+     "pred": 1577,
+     "overlap_precision": 0.7546,
+     "overlap_recall": 0.6424,
+     "overlap_f1": 0.694,
+     "exact_precision": 0.6252,
+     "exact_recall": 0.5318,
+     "exact_f1": 0.5747
+    },
+    "ID": {
+     "gold": 3288,
+     "pred": 3127,
+     "overlap_precision": 0.8398,
+     "overlap_recall": 0.8254,
+     "overlap_f1": 0.8325,
+     "exact_precision": 0.7048,
+     "exact_recall": 0.6703,
+     "exact_f1": 0.6871
+    },
+    "PHONE": {
+     "gold": 378,
+     "pred": 331,
+     "overlap_precision": 0.6798,
+     "overlap_recall": 0.5794,
+     "overlap_f1": 0.6256,
+     "exact_precision": 0.2749,
+     "exact_recall": 0.2407,
+     "exact_f1": 0.2567
+    },
+    "EMAIL": {
+     "gold": 494,
+     "pred": 535,
+     "overlap_precision": 0.929,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9632,
+     "exact_precision": 0.8542,
+     "exact_recall": 0.9251,
+     "exact_f1": 0.8882
+    },
+    "ALL": {
+     "gold": 7758,
+     "pred": 6657,
+     "overlap_precision": 0.8065,
+     "overlap_recall": 0.7028,
+     "overlap_f1": 0.7511,
+     "exact_precision": 0.6712,
+     "exact_recall": 0.5759,
+     "exact_f1": 0.6199
+    },
+    "_n": 1500,
+    "_p50_ms": 5.99,
+    "_p95_ms": 9.6
+   }
+  },
+  "ext_pii_regions": {
+   "n": 5000,
+   "tier": "A/project",
+   "model": {
+    "NAME": {
+     "gold": 4000,
+     "pred": 4047,
+     "overlap_precision": 0.982,
+     "overlap_recall": 0.9935,
+     "overlap_f1": 0.9877,
+     "exact_precision": 0.9731,
+     "exact_recall": 0.9845,
+     "exact_f1": 0.9788
+    },
+    "DATE": {
+     "gold": 1370,
+     "pred": 1372,
+     "overlap_precision": 0.9985,
+     "overlap_recall": 0.9985,
+     "overlap_f1": 0.9985,
+     "exact_precision": 0.9956,
+     "exact_recall": 0.9956,
+     "exact_f1": 0.9956
+    },
+    "ADDRESS": {
+     "gold": 226,
+     "pred": 203,
+     "overlap_precision": 0.9951,
+     "overlap_recall": 0.8894,
+     "overlap_f1": 0.9393,
+     "exact_precision": 0.9951,
+     "exact_recall": 0.8894,
+     "exact_f1": 0.9393
+    },
+    "ID": {
+     "gold": 4432,
+     "pred": 4821,
+     "overlap_precision": 0.9206,
+     "overlap_recall": 0.9995,
+     "overlap_f1": 0.9584,
+     "exact_precision": 0.9035,
+     "exact_recall": 0.9815,
+     "exact_f1": 0.9409
+    },
+    "PHONE": {
+     "gold": 915,
+     "pred": 643,
+     "overlap_precision": 1.0,
+     "overlap_recall": 0.7027,
+     "overlap_f1": 0.8254,
+     "exact_precision": 0.9642,
+     "exact_recall": 0.6776,
+     "exact_f1": 0.7959
+    },
+    "EMAIL": {
+     "gold": 923,
+     "pred": 923,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 0.9967,
+     "exact_recall": 0.9967,
+     "exact_f1": 0.9967
+    },
+    "ALL": {
+     "gold": 11866,
+     "pred": 12009,
+     "overlap_precision": 0.9618,
+     "overlap_recall": 0.9724,
+     "overlap_f1": 0.9671,
+     "exact_precision": 0.9495,
+     "exact_recall": 0.9601,
+     "exact_f1": 0.9548
+    },
+    "_n": 5000,
+    "_p50_ms": 22.39,
+    "_p95_ms": 52.16
+   },
+   "rules": {
+    "NAME": {
+     "gold": 4000,
+     "pred": 4593,
+     "overlap_precision": 0.8552,
+     "overlap_recall": 0.9725,
+     "overlap_f1": 0.9101,
+     "exact_precision": 0.8182,
+     "exact_recall": 0.9395,
+     "exact_f1": 0.8747
+    },
+    "DATE": {
+     "gold": 1370,
+     "pred": 1370,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ADDRESS": {
+     "gold": 226,
+     "pred": 269,
+     "overlap_precision": 0.8401,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9131,
+     "exact_precision": 0.8401,
+     "exact_recall": 1.0,
+     "exact_f1": 0.9131
+    },
+    "ID": {
+     "gold": 4432,
+     "pred": 4431,
+     "overlap_precision": 0.9804,
+     "overlap_recall": 0.9801,
+     "overlap_f1": 0.9802,
+     "exact_precision": 0.9804,
+     "exact_recall": 0.9801,
+     "exact_f1": 0.9802
+    },
+    "PHONE": {
+     "gold": 915,
+     "pred": 1004,
+     "overlap_precision": 0.9044,
+     "overlap_recall": 0.9923,
+     "overlap_f1": 0.9463,
+     "exact_precision": 0.9044,
+     "exact_recall": 0.9923,
+     "exact_f1": 0.9463
+    },
+    "EMAIL": {
+     "gold": 923,
+     "pred": 923,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ALL": {
+     "gold": 11866,
+     "pred": 12590,
+     "overlap_precision": 0.9292,
+     "overlap_recall": 0.9827,
+     "overlap_f1": 0.9552,
+     "exact_precision": 0.9157,
+     "exact_recall": 0.9716,
+     "exact_f1": 0.9428
+    },
+    "_n": 5000,
+    "_p50_ms": 3.77,
+    "_p95_ms": 8.37
+   },
+   "union": {
+    "NAME": {
+     "gold": 4000,
+     "pred": 4760,
+     "overlap_precision": 0.8548,
+     "overlap_recall": 0.9968,
+     "overlap_f1": 0.9204,
+     "exact_precision": 0.8084,
+     "exact_recall": 0.962,
+     "exact_f1": 0.8785
+    },
+    "DATE": {
+     "gold": 1370,
+     "pred": 1370,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ADDRESS": {
+     "gold": 226,
+     "pred": 269,
+     "overlap_precision": 0.8401,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9131,
+     "exact_precision": 0.8401,
+     "exact_recall": 1.0,
+     "exact_f1": 0.9131
+    },
+    "ID": {
+     "gold": 4432,
+     "pred": 4472,
+     "overlap_precision": 0.9714,
+     "overlap_recall": 0.9801,
+     "overlap_f1": 0.9757,
+     "exact_precision": 0.9714,
+     "exact_recall": 0.9801,
+     "exact_f1": 0.9757
+    },
+    "PHONE": {
+     "gold": 915,
+     "pred": 1004,
+     "overlap_precision": 0.9044,
+     "overlap_recall": 0.9923,
+     "overlap_f1": 0.9463,
+     "exact_precision": 0.9044,
+     "exact_recall": 0.9923,
+     "exact_f1": 0.9463
+    },
+    "EMAIL": {
+     "gold": 923,
+     "pred": 926,
+     "overlap_precision": 0.9968,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9984,
+     "exact_precision": 0.9968,
+     "exact_recall": 1.0,
+     "exact_f1": 0.9984
+    },
+    "ALL": {
+     "gold": 11866,
+     "pred": 12801,
+     "overlap_precision": 0.9249,
+     "overlap_recall": 0.9909,
+     "overlap_f1": 0.9568,
+     "exact_precision": 0.9077,
+     "exact_recall": 0.9792,
+     "exact_f1": 0.9421
+    },
+    "_n": 5000,
+    "_p50_ms": 35.62,
+    "_p95_ms": 108.36
+   },
+   "bilstm": {
+    "NAME": {
+     "gold": 4000,
+     "pred": 3866,
+     "overlap_precision": 1.0,
+     "overlap_recall": 0.953,
+     "overlap_f1": 0.9759,
+     "exact_precision": 0.9392,
+     "exact_recall": 0.9077,
+     "exact_f1": 0.9232
+    },
+    "DATE": {
+     "gold": 1370,
+     "pred": 1116,
+     "overlap_precision": 0.9982,
+     "overlap_recall": 0.8131,
+     "overlap_f1": 0.8962,
+     "exact_precision": 0.8835,
+     "exact_recall": 0.7197,
+     "exact_f1": 0.7932
+    },
+    "ADDRESS": {
+     "gold": 226,
+     "pred": 598,
+     "overlap_precision": 0.311,
+     "overlap_recall": 0.823,
+     "overlap_f1": 0.4514,
+     "exact_precision": 0.3043,
+     "exact_recall": 0.8053,
+     "exact_f1": 0.4417
+    },
+    "ID": {
+     "gold": 4432,
+     "pred": 4783,
+     "overlap_precision": 0.8965,
+     "overlap_recall": 0.9838,
+     "overlap_f1": 0.9381,
+     "exact_precision": 0.8292,
+     "exact_recall": 0.8949,
+     "exact_f1": 0.8608
+    },
+    "PHONE": {
+     "gold": 915,
+     "pred": 723,
+     "overlap_precision": 0.9212,
+     "overlap_recall": 0.7279,
+     "overlap_f1": 0.8132,
+     "exact_precision": 0.917,
+     "exact_recall": 0.7246,
+     "exact_f1": 0.8095
+    },
+    "EMAIL": {
+     "gold": 923,
+     "pred": 923,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ALL": {
+     "gold": 11866,
+     "pred": 12009,
+     "overlap_precision": 0.9196,
+     "overlap_recall": 0.9322,
+     "overlap_f1": 0.9259,
+     "exact_precision": 0.8619,
+     "exact_recall": 0.8723,
+     "exact_f1": 0.8671
+    },
+    "_n": 5000,
+    "_p50_ms": 1.89,
+    "_p95_ms": 2.79
+   }
+  },
+  "pii_cases": {
+   "n": 389,
+   "tier": "A/project",
+   "model": {
+    "NAME": {
+     "gold": 154,
+     "pred": 147,
+     "overlap_precision": 0.9796,
+     "overlap_recall": 0.9351,
+     "overlap_f1": 0.9568,
+     "exact_precision": 0.9728,
+     "exact_recall": 0.9286,
+     "exact_f1": 0.9502
+    },
+    "DATE": {
+     "gold": 52,
+     "pred": 54,
+     "overlap_precision": 0.963,
+     "overlap_recall": 0.9615,
+     "overlap_f1": 0.9622,
+     "exact_precision": 0.8704,
+     "exact_recall": 0.8846,
+     "exact_f1": 0.8774
+    },
+    "ADDRESS": {
+     "gold": 11,
+     "pred": 9,
+     "overlap_precision": 1.0,
+     "overlap_recall": 0.8182,
+     "overlap_f1": 0.9,
+     "exact_precision": 0.6667,
+     "exact_recall": 0.5455,
+     "exact_f1": 0.6
+    },
+    "ID": {
+     "gold": 79,
+     "pred": 82,
+     "overlap_precision": 0.9634,
+     "overlap_recall": 0.9494,
+     "overlap_f1": 0.9563,
+     "exact_precision": 0.9024,
+     "exact_recall": 0.9114,
+     "exact_f1": 0.9069
+    },
+    "PHONE": {
+     "gold": 22,
+     "pred": 19,
+     "overlap_precision": 1.0,
+     "overlap_recall": 0.8636,
+     "overlap_f1": 0.9268,
+     "exact_precision": 0.8947,
+     "exact_recall": 0.7727,
+     "exact_f1": 0.8292
+    },
+    "EMAIL": {
+     "gold": 13,
+     "pred": 13,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ALL": {
+     "gold": 331,
+     "pred": 324,
+     "overlap_precision": 0.9753,
+     "overlap_recall": 0.9366,
+     "overlap_f1": 0.9556,
+     "exact_precision": 0.9259,
+     "exact_recall": 0.8973,
+     "exact_f1": 0.9114
+    },
+    "_n": 389,
+    "_p50_ms": 16.56,
+    "_p95_ms": 47.65
+   },
+   "rules": {
+    "NAME": {
+     "gold": 154,
+     "pred": 161,
+     "overlap_precision": 0.9565,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9778,
+     "exact_precision": 0.9503,
+     "exact_recall": 0.9935,
+     "exact_f1": 0.9714
+    },
+    "DATE": {
+     "gold": 52,
+     "pred": 52,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 0.9808,
+     "exact_recall": 0.9808,
+     "exact_f1": 0.9808
+    },
+    "ADDRESS": {
+     "gold": 11,
+     "pred": 16,
+     "overlap_precision": 0.6875,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.8148,
+     "exact_precision": 0.6875,
+     "exact_recall": 1.0,
+     "exact_f1": 0.8148
+    },
+    "ID": {
+     "gold": 79,
+     "pred": 86,
+     "overlap_precision": 0.9186,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9576,
+     "exact_precision": 0.907,
+     "exact_recall": 0.9873,
+     "exact_f1": 0.9454
+    },
+    "PHONE": {
+     "gold": 22,
+     "pred": 22,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "EMAIL": {
+     "gold": 13,
+     "pred": 13,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ALL": {
+     "gold": 331,
+     "pred": 350,
+     "overlap_precision": 0.9457,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9721,
+     "exact_precision": 0.9371,
+     "exact_recall": 0.9909,
+     "exact_f1": 0.9632
+    },
+    "_n": 389,
+    "_p50_ms": 6.3,
+    "_p95_ms": 11.86
+   },
+   "union": {
+    "NAME": {
+     "gold": 154,
+     "pred": 162,
+     "overlap_precision": 0.9506,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9747,
+     "exact_precision": 0.9444,
+     "exact_recall": 0.9935,
+     "exact_f1": 0.9683
+    },
+    "DATE": {
+     "gold": 52,
+     "pred": 52,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 0.9808,
+     "exact_recall": 0.9808,
+     "exact_f1": 0.9808
+    },
+    "ADDRESS": {
+     "gold": 11,
+     "pred": 16,
+     "overlap_precision": 0.6875,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.8148,
+     "exact_precision": 0.6875,
+     "exact_recall": 1.0,
+     "exact_f1": 0.8148
+    },
+    "ID": {
+     "gold": 79,
+     "pred": 86,
+     "overlap_precision": 0.9186,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9576,
+     "exact_precision": 0.907,
+     "exact_recall": 0.9873,
+     "exact_f1": 0.9454
+    },
+    "PHONE": {
+     "gold": 22,
+     "pred": 22,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "EMAIL": {
+     "gold": 13,
+     "pred": 13,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ALL": {
+     "gold": 331,
+     "pred": 351,
+     "overlap_precision": 0.943,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.9707,
+     "exact_precision": 0.9345,
+     "exact_recall": 0.9909,
+     "exact_f1": 0.9619
+    },
+    "_n": 389,
+    "_p50_ms": 29.16,
+    "_p95_ms": 84.55
+   },
+   "bilstm": {
+    "NAME": {
+     "gold": 154,
+     "pred": 134,
+     "overlap_precision": 0.9851,
+     "overlap_recall": 0.8506,
+     "overlap_f1": 0.9129,
+     "exact_precision": 0.8433,
+     "exact_recall": 0.7338,
+     "exact_f1": 0.7847
+    },
+    "DATE": {
+     "gold": 52,
+     "pred": 49,
+     "overlap_precision": 0.9592,
+     "overlap_recall": 0.9038,
+     "overlap_f1": 0.9307,
+     "exact_precision": 0.9184,
+     "exact_recall": 0.8654,
+     "exact_f1": 0.8911
+    },
+    "ADDRESS": {
+     "gold": 11,
+     "pred": 16,
+     "overlap_precision": 0.6875,
+     "overlap_recall": 1.0,
+     "overlap_f1": 0.8148,
+     "exact_precision": 0.5,
+     "exact_recall": 0.7273,
+     "exact_f1": 0.5926
+    },
+    "ID": {
+     "gold": 79,
+     "pred": 82,
+     "overlap_precision": 0.9512,
+     "overlap_recall": 0.9873,
+     "overlap_f1": 0.9689,
+     "exact_precision": 0.9512,
+     "exact_recall": 0.9873,
+     "exact_f1": 0.9689
+    },
+    "PHONE": {
+     "gold": 22,
+     "pred": 22,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "EMAIL": {
+     "gold": 13,
+     "pred": 13,
+     "overlap_precision": 1.0,
+     "overlap_recall": 1.0,
+     "overlap_f1": 1.0,
+     "exact_precision": 1.0,
+     "exact_recall": 1.0,
+     "exact_f1": 1.0
+    },
+    "ALL": {
+     "gold": 331,
+     "pred": 316,
+     "overlap_precision": 0.9589,
+     "overlap_recall": 0.9124,
+     "overlap_f1": 0.9351,
+     "exact_precision": 0.8829,
+     "exact_recall": 0.8429,
+     "exact_f1": 0.8624
+    },
+    "_n": 389,
+    "_p50_ms": 0.71,
+    "_p95_ms": 2.08
+   }
+  }
+ },
+ "fda_label_overredaction": {
+  "model": {
+   "sentences": 2000,
+   "sentences_touched": 29,
+   "touched_rate": 0.0145,
+   "spans_by_kind": {
+    "NAME": 2,
+    "DATE": 2,
+    "ADDRESS": 0,
+    "ID": 34,
+    "PHONE": 0,
+    "EMAIL": 1
+   },
+   "examples": [
+    [
+     "ID",
+     "8254921/1126"
+    ],
+    [
+     "ID",
+     "8254921/1126"
+    ],
+    [
+     "ID",
+     "68180-567-01"
+    ],
+    [
+     "ID",
+     "68180-567-01"
+    ],
+    [
+     "ID",
+     "68180-567-01"
+    ],
+    [
+     "NAME",
+     "Closely"
+    ],
+    [
+     "ID",
+     "59651-652-05"
+    ],
+    [
+     "ID",
+     "53746-643-01"
+    ],
+    [
+     "ID",
+     "55289-701-32"
+    ],
+    [
+     "ID",
+     "55289-701-42"
+    ],
+    [
+     "ID",
+     "55289-701-56"
+    ],
+    [
+     "ID",
+     "35561-208-13"
+    ],
+    [
+     "ID",
+     "35561-205-31"
+    ],
+    [
+     "ID",
+     "0245-0211-01"
+    ],
+    [
+     "ID",
+     "51407-977-01"
+    ],
+    [
+     "ID",
+     "51407-978-01"
+    ],
+    [
+     "ID",
+     "70511-125-80"
+    ],
+    [
+     "ID",
+     "46163-300-10"
+    ],
+    [
+     "ID",
+     "46163-300-10"
+    ],
+    [
+     "ID",
+     "0264-3103-11"
+    ],
+    [
+     "ID",
+     "0264-3103-11"
+    ],
+    [
+     "EMAIL",
+     "MedicalAffairs@zydususa.com"
+    ],
+    [
+     "ID",
+     "81033-412-51"
+    ],
+    [
+     "ID",
+     "81033-412-51"
+    ],
+    [
+     "ID",
+     "C172R"
+    ]
+   ]
+  },
+  "rules": {
+   "sentences": 2000,
+   "sentences_touched": 157,
+   "touched_rate": 0.0785,
+   "spans_by_kind": {
+    "NAME": 109,
+    "DATE": 1,
+    "ADDRESS": 38,
+    "ID": 31,
+    "PHONE": 8,
+    "EMAIL": 1
+   },
+   "examples": [
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin Hydrochloride"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin"
+    ],
+    [
+     "NAME",
+     "Corynebacteriumspecies Micrococcus"
+    ],
+    [
+     "NAME",
+     "Citrobacter"
+    ],
+    [
+     "NAME",
+     "Enterobacter"
+    ],
+    [
+     "NAME",
+     "Enterobacter"
+    ],
+    [
+     "NAME",
+     "Nystatin"
+    ],
+    [
+     "NAME",
+     "Padagis"
+    ],
+    [
+     "PHONE",
+     "866-634-9120"
+    ],
+    [
+     "NAME",
+     "Nystatin"
+    ],
+    [
+     "NAME",
+     "Stevens-Johnson"
+    ],
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "NAME",
+     "Nystatin"
+    ],
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "ID",
+     "8254921"
+    ],
+    [
+     "PHONE",
+     "800-707-4621"
+    ],
+    [
+     "NAME",
+     "MAO"
+    ],
+    [
+     "ID",
+     "68180-567-01"
+    ],
+    [
+     "NAME",
+     "Hyperkalemia"
+    ],
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "ID",
+     "59651-652-05"
+    ],
+    [
+     "PHONE",
+     "866-961-2388"
+    ]
+   ]
+  },
+  "union": {
+   "sentences": 2000,
+   "sentences_touched": 161,
+   "touched_rate": 0.0805,
+   "spans_by_kind": {
+    "NAME": 110,
+    "DATE": 1,
+    "ADDRESS": 38,
+    "ID": 39,
+    "PHONE": 8,
+    "EMAIL": 1
+   },
+   "examples": [
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin Hydrochloride"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin"
+    ],
+    [
+     "NAME",
+     "Moxifloxacin"
+    ],
+    [
+     "NAME",
+     "Corynebacteriumspecies Micrococcus"
+    ],
+    [
+     "NAME",
+     "Citrobacter"
+    ],
+    [
+     "NAME",
+     "Enterobacter"
+    ],
+    [
+     "NAME",
+     "Enterobacter"
+    ],
+    [
+     "NAME",
+     "Nystatin"
+    ],
+    [
+     "NAME",
+     "Padagis"
+    ],
+    [
+     "PHONE",
+     "866-634-9120"
+    ],
+    [
+     "NAME",
+     "Nystatin"
+    ],
+    [
+     "NAME",
+     "Stevens-Johnson"
+    ],
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "NAME",
+     "Nystatin"
+    ],
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "ID",
+     "8254921"
+    ],
+    [
+     "PHONE",
+     "800-707-4621"
+    ],
+    [
+     "NAME",
+     "MAO"
+    ],
+    [
+     "ID",
+     "68180-567-01"
+    ],
+    [
+     "NAME",
+     "Closely"
+    ],
+    [
+     "NAME",
+     "Hyperkalemia"
+    ],
+    [
+     "NAME",
+     "Mutagenesis"
+    ],
+    [
+     "ID",
+     "59651-652-05"
+    ]
+   ]
+  },
+  "bilstm": {
+   "sentences": 2000,
+   "sentences_touched": 149,
+   "touched_rate": 0.0745,
+   "spans_by_kind": {
+    "NAME": 18,
+    "DATE": 2,
+    "ADDRESS": 138,
+    "ID": 32,
+    "PHONE": 13,
+    "EMAIL": 1
+   },
+   "examples": [
+    [
+     "ADDRESS",
+     "ketamine"
+    ],
+    [
+     "ADDRESS",
+     "ocular hyperemia"
+    ],
+    [
+     "NAME",
+     "Padagis®"
+    ],
+    [
+     "PHONE",
+     "1-866-634-9120"
+    ],
+    [
+     "NAME",
+     "Stevens-Johnson"
+    ],
+    [
+     "ADDRESS",
+     "weakness"
+    ],
+    [
+     "ADDRESS",
+     "diarrhea"
+    ],
+    [
+     "ADDRESS",
+     "constipation"
+    ],
+    [
+     "ADDRESS",
+     "jaundice"
+    ],
+    [
+     "PHONE",
+     "1-800-707-4621"
+    ],
+    [
+     "ADDRESS",
+     "Phenelzine Sulfate Tablets"
+    ],
+    [
+     "ADDRESS",
+     "methylphenidate"
+    ],
+    [
+     "ADDRESS",
+     "dopamine"
+    ],
+    [
+     "ADDRESS",
+     "delirium"
+    ],
+    [
+     "ID",
+     "NDC 68180-567-01"
+    ],
+    [
+     "ADDRESS",
+     "oliguria"
+    ],
+    [
+     "ADDRESS",
+     "diarrhea"
+    ],
+    [
+     "ADDRESS",
+     "hepatoma"
+    ],
+    [
+     "ADDRESS",
+     "2S"
+    ],
+    [
+     "ADDRESS",
+     "6S"
+    ],
+    [
+     "ADDRESS",
+     "8S"
+    ],
+    [
+     "ID",
+     "VLDL-Ca"
+    ],
+    [
+     "ADDRESS",
+     "1, -14.3)"
+    ],
+    [
+     "ID",
+     "LDL-C"
+    ],
+    [
+     "ID",
+     "HDL-C"
+    ]
+   ]
+  }
+ },
+ "fda_union_added": {
+  "sentences": 2000,
+  "added_spans": 9,
+  "by_kind": {
+   "NAME": 1,
+   "DATE": 0,
+   "ADDRESS": 0,
+   "ID": 8,
+   "PHONE": 0,
+   "EMAIL": 0
+  },
+  "examples": [
+   [
+    "NAME",
+    "Closely"
+   ],
+   [
+    "ID",
+    "C172R"
+   ],
+   [
+    "ID",
+    "E597D"
+   ],
+   [
+    "ID",
+    "Y818C"
+   ],
+   [
+    "ID",
+    "G841C/S"
+   ],
+   [
+    "ID",
+    "NCT03354429"
+   ],
+   [
+    "ID",
+    "NCT03354429"
+   ],
+   [
+    "ID",
+    "NCT01225562"
+   ],
+   [
+    "ID",
+    "NCT01225562"
+   ]
+  ]
+ },
+ "notes": "model/union = shipped post-filters (word expansion, name trimming, address needs a digit, e-mail needs @); bilstm measured earlier with its own decoder; unfiltered model numbers in deid_ner_summary.unfiltered.json"
+}

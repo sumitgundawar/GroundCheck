@@ -174,7 +174,13 @@ def _load(name: str) -> LoadedModel | None:
         if weights is onnx:
             import onnxruntime as ort
 
-            session = ort.InferenceSession(str(weights), providers=["CPUExecutionProvider"])
+            import os
+
+            opts = ort.SessionOptions()
+            threads = os.environ.get("GC_ORT_THREADS", "").strip()
+            if threads.isdigit() and int(threads) > 0:
+                opts.intra_op_num_threads = int(threads)
+            session = ort.InferenceSession(str(weights), sess_options=opts, providers=["CPUExecutionProvider"])
             kind = "onnx"
         else:
             import torch
@@ -211,3 +217,24 @@ def reset() -> None:
         _loaded.clear()
         _reasons.clear()
     _shadow.clear()
+
+
+def add_only(base_spans: Iterable[Sequence], model_spans: Iterable[Sequence], min_len: int = 2) -> list[tuple]:
+    """Pieces of the model spans (start, end, ...) that no base span covers. Adding these to the base spans can only
+    grow the covered text; a base span is never shortened, split or replaced."""
+    base = sorted((int(s[0]), int(s[1])) for s in base_spans)
+    out: list[tuple] = []
+    for m in model_spans:
+        a, b = int(m[0]), int(m[1])
+        pos = a
+        for s, e in base:
+            if e <= pos or s >= b:
+                continue
+            if s > pos and s - pos >= min_len:
+                out.append((pos, s) + tuple(m[2:]))
+            pos = max(pos, e)
+            if pos >= b:
+                break
+        if b - pos >= min_len:
+            out.append((pos, b) + tuple(m[2:]))
+    return out

@@ -1,0 +1,365 @@
+{
+ "generated_by": "scripts/verify_external_eval.py",
+ "seconds": 238,
+ "model_mode": "both",
+ "limit_per_set": 300,
+ "sets": {
+  "medhallu_pqa_labeled": {
+   "n": 300,
+   "tier": "A",
+   "label_note": "premise is the set's evidence; false = refuted or hallucinated",
+   "rules_off": {
+    "true_claims": 150,
+    "false_claims": 150,
+    "false_claim_flagged": {
+     "k": 150,
+     "n": 150,
+     "rate": 1.0,
+     "ci95": [
+      0.975,
+      1.0
+     ]
+    },
+    "false_claim_failed": {
+     "k": 146,
+     "n": 150,
+     "rate": 0.9733,
+     "ci95": [
+      0.9334,
+      0.9896
+     ]
+    },
+    "false_claim_passed": {
+     "k": 0,
+     "n": 150,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.025
+     ]
+    },
+    "true_claim_flagged": {
+     "k": 150,
+     "n": 150,
+     "rate": 1.0,
+     "ci95": [
+      0.975,
+      1.0
+     ]
+    },
+    "true_claim_failed": {
+     "k": 146,
+     "n": 150,
+     "rate": 0.9733,
+     "ci95": [
+      0.9334,
+      0.9896
+     ]
+    },
+    "flag_precision": 0.5,
+    "flag_recall": 1.0,
+    "flag_f1": 0.6667
+   },
+   "with_nli_enforce": {
+    "true_claims": 150,
+    "false_claims": 150,
+    "false_claim_flagged": {
+     "k": 150,
+     "n": 150,
+     "rate": 1.0,
+     "ci95": [
+      0.975,
+      1.0
+     ]
+    },
+    "false_claim_failed": {
+     "k": 146,
+     "n": 150,
+     "rate": 0.9733,
+     "ci95": [
+      0.9334,
+      0.9896
+     ]
+    },
+    "false_claim_passed": {
+     "k": 0,
+     "n": 150,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.025
+     ]
+    },
+    "true_claim_flagged": {
+     "k": 150,
+     "n": 150,
+     "rate": 1.0,
+     "ci95": [
+      0.975,
+      1.0
+     ]
+    },
+    "true_claim_failed": {
+     "k": 146,
+     "n": 150,
+     "rate": 0.9733,
+     "ci95": [
+      0.9334,
+      0.9896
+     ]
+    },
+    "flag_precision": 0.5,
+    "flag_recall": 1.0,
+    "flag_f1": 0.6667
+   },
+   "nli_standalone": {
+    "tau_contradict": 0.9455,
+    "contradiction_recall": 0.0733,
+    "false_flag_rate": 0.0,
+    "precision": 1.0,
+    "f1": 0.1366,
+    "ece_contradicted": 0.0398,
+    "brier_contradicted": 0.1483,
+    "mean_p_entailed_on_true": 0.7322
+   }
+  },
+  "pubhealth_test": {
+   "n": 300,
+   "tier": "A",
+   "label_note": "premise is the set's evidence; false = refuted or hallucinated",
+   "rules_off": {
+    "true_claims": 188,
+    "false_claims": 112,
+    "false_claim_flagged": {
+     "k": 103,
+     "n": 112,
+     "rate": 0.9196,
+     "ci95": [
+      0.8543,
+      0.9571
+     ]
+    },
+    "false_claim_failed": {
+     "k": 91,
+     "n": 112,
+     "rate": 0.8125,
+     "ci95": [
+      0.7303,
+      0.874
+     ]
+    },
+    "false_claim_passed": {
+     "k": 9,
+     "n": 112,
+     "rate": 0.0804,
+     "ci95": [
+      0.0429,
+      0.1457
+     ]
+    },
+    "true_claim_flagged": {
+     "k": 180,
+     "n": 188,
+     "rate": 0.9574,
+     "ci95": [
+      0.9183,
+      0.9783
+     ]
+    },
+    "true_claim_failed": {
+     "k": 139,
+     "n": 188,
+     "rate": 0.7394,
+     "ci95": [
+      0.6723,
+      0.7969
+     ]
+    },
+    "flag_precision": 0.364,
+    "flag_recall": 0.9196,
+    "flag_f1": 0.5215
+   },
+   "with_nli_enforce": {
+    "true_claims": 188,
+    "false_claims": 112,
+    "false_claim_flagged": {
+     "k": 104,
+     "n": 112,
+     "rate": 0.9286,
+     "ci95": [
+      0.8654,
+      0.9634
+     ]
+    },
+    "false_claim_failed": {
+     "k": 95,
+     "n": 112,
+     "rate": 0.8482,
+     "ci95": [
+      0.7703,
+      0.903
+     ]
+    },
+    "false_claim_passed": {
+     "k": 8,
+     "n": 112,
+     "rate": 0.0714,
+     "ci95": [
+      0.0366,
+      0.1346
+     ]
+    },
+    "true_claim_flagged": {
+     "k": 180,
+     "n": 188,
+     "rate": 0.9574,
+     "ci95": [
+      0.9183,
+      0.9783
+     ]
+    },
+    "true_claim_failed": {
+     "k": 139,
+     "n": 188,
+     "rate": 0.7394,
+     "ci95": [
+      0.6723,
+      0.7969
+     ]
+    },
+    "flag_precision": 0.3662,
+    "flag_recall": 0.9286,
+    "flag_f1": 0.5253
+   },
+   "nli_standalone": {
+    "tau_contradict": 0.9455,
+    "contradiction_recall": 0.0982,
+    "false_flag_rate": 0.0,
+    "precision": 1.0,
+    "f1": 0.1789,
+    "ece_contradicted": 0.0549,
+    "brier_contradicted": 0.1246,
+    "mean_p_entailed_on_true": 0.809
+   }
+  },
+  "verify_perturb_test_sample4000": {
+   "n": 300,
+   "tier": "A",
+   "label_note": "premise is the set's evidence; false = refuted or hallucinated",
+   "rules_off": {
+    "true_claims": 105,
+    "false_claims": 195,
+    "false_claim_flagged": {
+     "k": 194,
+     "n": 195,
+     "rate": 0.9949,
+     "ci95": [
+      0.9715,
+      0.9991
+     ]
+    },
+    "false_claim_failed": {
+     "k": 193,
+     "n": 195,
+     "rate": 0.9897,
+     "ci95": [
+      0.9634,
+      0.9972
+     ]
+    },
+    "false_claim_passed": {
+     "k": 1,
+     "n": 195,
+     "rate": 0.0051,
+     "ci95": [
+      0.0009,
+      0.0285
+     ]
+    },
+    "true_claim_flagged": {
+     "k": 37,
+     "n": 105,
+     "rate": 0.3524,
+     "ci95": [
+      0.2677,
+      0.4475
+     ]
+    },
+    "true_claim_failed": {
+     "k": 18,
+     "n": 105,
+     "rate": 0.1714,
+     "ci95": [
+      0.1113,
+      0.2548
+     ]
+    },
+    "flag_precision": 0.8398,
+    "flag_recall": 0.9949,
+    "flag_f1": 0.9108
+   },
+   "with_nli_enforce": {
+    "true_claims": 105,
+    "false_claims": 195,
+    "false_claim_flagged": {
+     "k": 195,
+     "n": 195,
+     "rate": 1.0,
+     "ci95": [
+      0.9807,
+      1.0
+     ]
+    },
+    "false_claim_failed": {
+     "k": 195,
+     "n": 195,
+     "rate": 1.0,
+     "ci95": [
+      0.9807,
+      1.0
+     ]
+    },
+    "false_claim_passed": {
+     "k": 0,
+     "n": 195,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0193
+     ]
+    },
+    "true_claim_flagged": {
+     "k": 37,
+     "n": 105,
+     "rate": 0.3524,
+     "ci95": [
+      0.2677,
+      0.4475
+     ]
+    },
+    "true_claim_failed": {
+     "k": 19,
+     "n": 105,
+     "rate": 0.181,
+     "ci95": [
+      0.119,
+      0.2654
+     ]
+    },
+    "flag_precision": 0.8405,
+    "flag_recall": 1.0,
+    "flag_f1": 0.9133
+   },
+   "nli_standalone": {
+    "tau_contradict": 0.9455,
+    "contradiction_recall": 0.9949,
+    "false_flag_rate": 0.0,
+    "precision": 1.0,
+    "f1": 0.9974,
+    "ece_contradicted": 0.0204,
+    "brier_contradicted": 0.0024,
+    "mean_p_entailed_on_true": 0.9696
+   }
+  }
+ }
+}
