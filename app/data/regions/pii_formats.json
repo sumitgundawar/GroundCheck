@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "checked": "2026-11-28",
+  "note": "How gc-pii-synth makes each identifier. Every value is generated and invented. `basis` says what keeps a generated value from being a real person's: reserved_unissued (the issuer documents the range as never issued), published_example (a value the issuer publishes as an example), constructed_unissued (built so that one component is one no issuer uses; reasoned, not documented), random_valid (a random value with a valid check digit; no unissued range was found, so a coincidence with an issued number cannot be excluded). A source tier of `primary` is the issuing body; `secondary` is a reference or an independent implementation.",
+  "formats": {
+    "ssn": {
+      "label": "US Social Security number", "gold_kind": "SSN", "regions": ["US"], "basis": "reserved_unissued",
+      "basis_note": "Area 900-999 and 000 are never assigned; generated values use area 900-999. The de-identifier's own SSN check also rejects these ranges, so they are tested with a cue word beside them.",
+      "checksum": "none (structure only)", "needs_label": true,
+      "cues": ["SSN", "social security number", "Social Security No."],
+      "forms": ["dashed", "compact", "spaced"],
+      "sources": [{"url": "https://www.ssa.gov/employer/randomization.html", "tier": "primary"}]
+    },
+    "mrn": {
+      "label": "Medical record number", "gold_kind": "ID", "regions": ["US"], "basis": "constructed_unissued",
+      "basis_note": "A local hospital number with no registry and no check digit; generated as a letter prefix reserved here (ZZ) and digits, so it names nobody's real record system.",
+      "checksum": "none", "needs_label": true,
+      "cues": ["MRN", "medical record number", "record number"],
+      "forms": ["compact", "prefixed"],
+      "sources": []
+    },
+    "npi": {
+      "label": "US National Provider Identifier", "gold_kind": "ID", "regions": ["US"], "basis": "reserved_unissued",
+      "basis_note": "NPIs start with 1 or 2; generated values start with 3 to 9, so none can be issued, and carry a valid Luhn check digit with the 80840 prefix.",
+      "checksum": "Luhn with the 80840 prefix", "needs_label": false,
+      "cues": ["NPI", "provider number", "prescriber NPI"],
+      "forms": ["compact"],
+      "sources": [{"url": "https://www.cms.gov/files/document/npi-fact-sheet.pdf", "tier": "secondary"}]
+    },
+    "mbi": {
+      "label": "US Medicare Beneficiary Identifier", "gold_kind": "ID", "regions": ["US"], "basis": "random_valid",
+      "basis_note": "CMS publishes one example (1EG4-TE5-MK73), which is always included in the generator's values; the others are random draws from the documented structure, which is about 1e14 values against about 7e7 issued.",
+      "checksum": "none (structure and excluded letters)", "needs_label": false,
+      "cues": ["MBI", "Medicare number", "Medicare Beneficiary Identifier"],
+      "forms": ["compact", "dashed", "lower"],
+      "sources": [{"url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/Understanding-the-MBI-052918.pdf", "tier": "secondary"}]
+    },
+    "nhs_number": {
+      "label": "NHS number (England, Wales, Isle of Man)", "gold_kind": "NHS NUMBER", "regions": ["UK"], "basis": "reserved_unissued",
+      "basis_note": "NHS England reserves 999 000 0000 to 999 999 9999 for test use: the numbers are valid and are never issued.",
+      "checksum": "modulus 11", "needs_label": false,
+      "cues": ["NHS number", "NHS No.", "NHS no"],
+      "forms": ["compact", "spaced", "dashed"],
+      "sources": [{"url": "https://en.wikipedia.org/wiki/NHS_number", "tier": "secondary", "note": "search results quoted NHS England e-RS guidance and the Faker documentation for the 999 range; those pages were not opened"}, {"url": "https://rubydoc.info/github/faker-ruby/faker/Faker/NationalHealthService", "tier": "secondary"}]
+    },
+    "chi_number": {
+      "label": "CHI number (Scotland)", "gold_kind": "ID", "regions": ["UK"], "basis": "random_valid",
+      "basis_note": "Six digits of a date of birth and four more; no reserved range was found. Values use a random date of birth between 1930 and 2004.",
+      "checksum": "modulus 11 (Luhn also accepted by the detector)", "needs_label": false,
+      "cues": ["CHI number", "CHI", "Community Health Index"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://code.publichealthscotland.scot/phsmethods/reference/chi_check.html", "tier": "primary"}]
+    },
+    "hc_number": {
+      "label": "Health and Care number (Northern Ireland)", "gold_kind": "ID", "regions": ["UK"], "basis": "random_valid",
+      "basis_note": "Ten digits starting 32 to 39 with a modulus 11 check; no reserved range was found.",
+      "checksum": "modulus 11", "needs_label": false,
+      "cues": ["H&C number", "Health and Care number", "H&C"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://archive.datadictionary.nhs.uk/DD%20Release%20May%202024/attributes/nhs_number.html", "tier": "primary"}]
+    },
+    "ni_number": {
+      "label": "UK National Insurance number", "gold_kind": "ID", "regions": ["UK"], "basis": "reserved_unissued",
+      "basis_note": "HMRC does not use the prefixes BG, GB, KN, NK, NT, TN and ZZ; generated values use BG, GB, KN, NK, NT or ZZ (not TN, which was used for temporary numbers).",
+      "checksum": "none (prefix, six digits, suffix A to D)", "needs_label": false,
+      "cues": ["NI number", "National Insurance number", "NINO"],
+      "forms": ["compact", "spaced", "lower"],
+      "sources": [{"url": "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110", "tier": "primary"}]
+    },
+    "uk_postcode": {
+      "label": "UK postcode", "gold_kind": "POSTCODE", "regions": ["UK"], "basis": "random_valid",
+      "basis_note": "A random draw from the postcode pattern with the letters Royal Mail does not use left out; it can match a real postcode, which names a street, not a person.",
+      "checksum": "none", "needs_label": false,
+      "cues": ["postcode", "lives at postcode", "address postcode"],
+      "forms": ["spaced", "compact", "lower"],
+      "sources": []
+    },
+    "iban": {
+      "label": "IBAN", "gold_kind": "ID", "regions": ["UK", "EU"], "basis": "constructed_unissued",
+      "basis_note": "ISO 13616 modulus 97 for GB, DE, FR, ES, IT, NL and BE. The bank identifier is all zeros (or ZZZZ for letters) and the account starts with zeros, so no bank holds it. National check digits are not computed except for BE. Not a documented test range.",
+      "checksum": "ISO 13616 modulus 97", "needs_label": false,
+      "cues": ["IBAN", "bank account", "account number"],
+      "forms": ["compact", "grouped"],
+      "sources": [{"url": "https://www.swift.com/standards/data-standards/iban", "tier": "primary", "note": "the registry defines the formats; the example values here are not taken from it"}]
+    },
+    "de_idnr": {
+      "label": "German tax identification number (Steuer-ID)", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "Eleven digits with the documented digit-repeat rule and ISO 7064 MOD 11,10 check; no reserved range was found.",
+      "checksum": "ISO 7064 MOD 11,10", "needs_label": false,
+      "cues": ["Steuer-ID", "Steueridentifikationsnummer", "IdNr"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf", "tier": "secondary"}]
+    },
+    "fr_nir": {
+      "label": "French NIR (numero de securite sociale)", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "Thirteen digits and a key of 97 minus the number modulo 97; no reserved range was found. Corsican 2A and 2B departments are included.",
+      "checksum": "key = 97 - (13 digits mod 97)", "needs_label": false,
+      "cues": ["NIR", "numero de securite sociale", "INSEE"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://www.insee.fr/en/metadonnees/definition/c1409", "tier": "primary"}]
+    },
+    "es_dni": {
+      "label": "Spanish DNI", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "Eight digits and the mod-23 control letter; no reserved range was found.",
+      "checksum": "letter = TRWAGMYFPDXBNJZSQVHLCKE[n mod 23]", "needs_label": false,
+      "cues": ["DNI", "NIF", "documento de identidad"],
+      "forms": ["compact", "dashed", "lower"],
+      "sources": [{"url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/", "tier": "primary"}]
+    },
+    "es_nie": {
+      "label": "Spanish NIE", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "X, Y or Z, seven digits and the mod-23 control letter; no reserved range was found.",
+      "checksum": "as DNI with X/Y/Z read as 0/1/2", "needs_label": false,
+      "cues": ["NIE", "NIF", "numero de extranjero"],
+      "forms": ["compact", "dashed", "lower"],
+      "sources": [{"url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/", "tier": "primary"}]
+    },
+    "it_codice_fiscale": {
+      "label": "Italian codice fiscale", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "Sixteen characters with the odd/even table check letter, including omocodia variants; the characters are random, not derived from a person.",
+      "checksum": "check letter, sum mod 26", "needs_label": false,
+      "cues": ["codice fiscale", "CF", "tax code"],
+      "forms": ["compact", "lower"],
+      "sources": [{"url": "https://en.wikipedia.org/wiki/Italian_fiscal_code", "tier": "secondary"}]
+    },
+    "nl_bsn": {
+      "label": "Dutch BSN", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "Nine digits passing the elfproef; the Dutch test BSNs are not published, so no reserved range was used.",
+      "checksum": "elfproef (11-proof)", "needs_label": false,
+      "cues": ["BSN", "burgerservicenummer", "sofinummer"],
+      "forms": ["compact", "dotted", "spaced"],
+      "sources": [{"url": "https://www.rijksoverheid.nl/onderwerpen/persoonsgegevens/burgerservicenummer-bsn", "tier": "secondary"}]
+    },
+    "be_insz": {
+      "label": "Belgian national register number (INSZ)", "gold_kind": "ID", "regions": ["EU"], "basis": "random_valid",
+      "basis_note": "Date of birth, a serial and the 97 check, with the 2000 prefix rule; no reserved range was found.",
+      "checksum": "97 - (nine digits mod 97), 2 prefixed from 2000", "needs_label": false,
+      "cues": ["INSZ", "rijksregisternummer", "RRN"],
+      "forms": ["compact", "dotted", "spaced"],
+      "sources": [{"url": "https://www.rijksregister.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf", "tier": "primary"}]
+    },
+    "in_aadhaar": {
+      "label": "Indian Aadhaar number", "gold_kind": "ID", "regions": ["IN"], "basis": "reserved_unissued",
+      "basis_note": "Generated values start with 0 or 1, which a secondary reference gives as never issued (first digit 2-9); the UIDAI page was not found stating it, so this is reasoned. Verhoeff valid. The checksum detector accepts only 2-9, so these are tested with a cue word beside them.",
+      "checksum": "Verhoeff", "needs_label": true,
+      "cues": ["Aadhaar", "Aadhaar number", "UIDAI number"],
+      "forms": ["spaced", "compact", "dashed"],
+      "sources": [{"url": "https://docs-dr.trellix.com/data-and-email/docs/indian-aadhaar-number", "tier": "secondary"}]
+    },
+    "in_pan": {
+      "label": "Indian PAN", "gold_kind": "ID", "regions": ["IN"], "basis": "random_valid",
+      "basis_note": "AAAAA9999A with a valid holder-type letter. There is no check digit and no reserved range, so a coincidence with an issued PAN cannot be excluded.",
+      "checksum": "none (structure only)", "needs_label": false,
+      "cues": ["PAN", "permanent account number", "PAN card"],
+      "forms": ["compact", "lower"],
+      "sources": [{"url": "https://pypi.org/project/python-stdnum/", "tier": "secondary"}]
+    },
+    "au_medicare": {
+      "label": "Australian Medicare card number", "gold_kind": "ID", "regions": ["AU"], "basis": "random_valid",
+      "basis_note": "Ten digits with the documented weighted check; no test range was found. A search for a Services Australia test number found none.",
+      "checksum": "weights 1,3,7,9,1,3,7,9 mod 10", "needs_label": false,
+      "cues": ["Medicare number", "Medicare card", "medicare no"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://developer.digitalhealth.gov.au/namespaces/id/medicare-number/index.html", "tier": "primary"}]
+    },
+    "au_tfn": {
+      "label": "Australian tax file number", "gold_kind": "ID", "regions": ["AU"], "basis": "random_valid",
+      "basis_note": "Nine digits with the weighted check; the ATO supplies the algorithm to developers on request and no public test range was found.",
+      "checksum": "weights 1,4,3,7,5,8,6,9,10 mod 11", "needs_label": false,
+      "cues": ["TFN", "tax file number", "tax file no"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://softwaredevelopers.ato.gov.au/", "tier": "secondary", "note": "the ATO says the TFN algorithm is supplied to software developers on request; no public test range was found"}]
+    }
+  },
+  "contacts": {
+    "phone": {
+      "basis": "reserved_unissued",
+      "note": "US 555-0100 to 555-0199 (NANPA keeps them for fiction); UK Ofcom drama ranges 07700 900000-900999 and 020 7946 0000-0999, and 01632 960000-960999 for other areas.",
+      "sources": [{"url": "https://nanpa.com/numbering/555-line-numbers", "tier": "primary"}, {"url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama", "tier": "primary"}]
+    },
+    "email": {
+      "basis": "reserved_unissued",
+      "note": "Domains example.com, example.net, example.org and the .test top-level name are reserved for examples (RFC 2606).",
+      "sources": [{"url": "https://www.rfc-editor.org/rfc/rfc2606", "tier": "primary"}]
+    }
+  }
+}

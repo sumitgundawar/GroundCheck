@@ -32,3 +32,8 @@ eval/heldout*
 build/
 sbom.json
 soup.md
+
+# models/ above ignores trained weights; the code package under app/ is source.
+!app/models/
+data/external/
+data/backup-*/

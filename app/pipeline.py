@@ -16,9 +16,9 @@ import unicodedata
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
 
-from . import (audit, config, governance, guards_input, guards_output, llm, monitoring, patient_checks, proposal, retrieval,
+from . import (audit, config, governance, guards_input, guards_output, llm, monitoring, patient_checks, proposal, regions, retrieval,
                tracing)
-from .schemas import (AskResponse, Claim, ClaimSupport, Explanation, LLMAnswer, LLMClaim, PatientContext, PatientFinding, Redaction, Review, Settings,
+from .schemas import (AskResponse, Claim, ClaimSupport, Explanation, LLMAnswer, LLMClaim, PatientContext, PatientFinding, Redaction, Notice, Review, Settings,
                       Source, TraceStep)
 
 # The full ordered set of stage names, used to render skipped stages after an
@@ -154,12 +154,13 @@ def _finish(
         redaction=extras.get("redaction") or Redaction(),
         proposal_check=extras.get("proposal_check"),
         reason_params=reason_params or {},
+        notices=extras.get("notices") or [],
     )
     if extras.get("check_only"):
         return response
     saved = {k: v for k, v in extras.items()
              if k not in ("user_id", "review", "check_only", "remember", "raw_query", "redaction", "site_id", "api_key_id",
-                                 "proposal_check")}
+                                 "proposal_check", "notices")}
     key = extras.get("remember")
     if key and not any(step.name == "rate limit" and step.status == "fail" for step in trace):
         _remember_answer(key, response, saved)
@@ -179,9 +180,10 @@ def _finish(
 
 
 def _recover(query: str, report: dict, results: list, cfg: "Settings") -> list:
-    """A question term the retrieved passages lack but the index has: one more
-    search aimed at it. Only passages about the topic the question names are
-    kept, so a word found in another medicine's passage can never cover it."""
+    """A question term the retrieved passages lack but the index has: more passages aimed at it. Only passages
+    of the topic the question names are kept, so a word found in another medicine's passage can never cover
+    it. A real label has dozens of passages and four are retrieved, so the topic's own passages are also
+    searched for the term, best match first."""
     terms = [t for t in report.get("uncovered", []) if retrieval.document_frequency(t) > 0]
     named = retrieval.topics_mentioned(query)
     if not terms or not named:
@@ -189,7 +191,12 @@ def _recover(query: str, report: dict, results: list, cfg: "Settings") -> list:
     have = {r["id"] for r, _ in results}
     topics = set(named.values())
     hits = retrieval.search(" ".join(terms) + " " + " ".join(named), cfg.top_k)
-    return [(r, s) for r, s in hits if r["id"] not in have and r.get("topic", "").lower() in topics]
+    found = [(r, s) for r, s in hits if r["id"] not in have and r.get("topic", "").lower() in topics]
+    own = [r for r in retrieval.topic_records(topics) if r["id"] not in have
+           and any(guards_output._covered(t, guards_output._source_vocabulary(r.get("text", ""))) for t in terms)]
+    scores = retrieval.passage_scores(query, [r["id"] for r in own]) if own else {}
+    extra = sorted(((r, scores.get(r["id"], 0.0)) for r in own), key=lambda x: -x[1])[:cfg.top_k]
+    return found + [(r, s) for r, s in extra if r["id"] not in {f["id"] for f, _ in found}]
 
 
 _EXPLAIN_SUMMARY = {
@@ -209,6 +216,8 @@ _EXPLAIN_SUMMARY = {
     "unsupported_language": "The question is in a language this installation cannot check against its sources.",
     "proposal_unverifiable": "The question proposes a regimen that cannot be checked against the sources.",
     "source_conflict": "Two approved documents give different doses of the same medicine.",
+    "source_other_region": "A source the answer relies on comes from another region's authority.",
+    "not_in_region_register": "The medicine is not in this region's approval register, so the regimen cannot be checked.",
 }
 _EXPLAIN_SUGGESTION = {
     "term_not_covered": ["Check the spelling of the name.", "Ask about the medicine or condition by its listed name."],
@@ -221,6 +230,8 @@ _EXPLAIN_SUGGESTION = {
     "input_blocked": ["Rephrase the question as a plain clinical question."],
     "unsupported_language": ["Ask the question in English, or in a language this installation supports."],
     "source_conflict": ["Ask the documents' owners to reconcile them; the conflict has been flagged."],
+    "source_other_region": ["Ask the site's administrator to approve a source from this region's authority."],
+    "not_in_region_register": ["Check the medicine's name and whether it is authorised in this region."],
     "proposal_unverifiable": ["Name one medicine and give each amount with its unit and period, for example "
                               "'15 mg twice daily for 7 days'.",
                               "Ask what the source gives to see the documented regimen."],
@@ -340,7 +351,7 @@ _answer_lock = threading.Lock()
 
 
 def _cache_key(raw_query: str, cfg: "Settings") -> str:
-    material = json.dumps([raw_query.strip(), cfg.model_dump(), retrieval.index_version()],
+    material = json.dumps([raw_query.strip(), cfg.model_dump(), retrieval.index_version(), _region(None).code],
                           sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
@@ -394,7 +405,7 @@ def run(raw_query: str, settings: "Settings | None" = None,
     # generated test question must never be served a real user's answer, or
     # counted as use.
     cacheable = (config.ANSWER_CACHE_SECONDS > 0 and review and (patient is None or patient.is_empty())
-                 and not llm.llm_available())
+                 and not llm.llm_available() and not regions.site_regions_configured())
     if not cacheable:
         return _run(raw_query, settings, client_id, user_id, review, patient, False, service=service)
     retrieval.ensure_loaded()      # the key names the index, so load it first
@@ -673,9 +684,34 @@ def _decimal_commas(text: str) -> str:
     return text
 
 
+def _region(site_id: int | None):
+    """The region profile for a question: its site's when sites are mapped to regions, else the installation's."""
+    if site_id is not None and regions.site_regions_configured():
+        from . import db
+
+        if db.ready():
+            try:
+                with db.session() as s:
+                    site = s.get(db.Site, int(site_id))
+                    return regions.profile_for(site.key if site is not None else None)
+            except Exception:  # noqa: BLE001 - a lookup failure only means the installation default
+                pass
+    return regions.default_profile()
+
+
 def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: int | None,
          review: bool, patient: PatientContext | None, check_only: bool, remember: str | None = None,
          service: "ServiceCaller | None" = None) -> AskResponse:
+    from . import sites
+
+    site_id = service.site_id if service is not None else (sites.of_user(user_id) if regions.site_regions_configured() else None)
+    with regions.use(_region(site_id)):
+        return _run_in_region(raw_query, settings, client_id, user_id, review, patient, check_only, remember, service)
+
+
+def _run_in_region(raw_query: str, settings: "Settings | None", client_id: str, user_id: int | None,
+                   review: bool, patient: PatientContext | None, check_only: bool, remember: str | None = None,
+                   service: "ServiceCaller | None" = None) -> AskResponse:
     # Effective settings: an explicit object, or the configured defaults.
     cfg = settings or Settings()
     # Turning a guard off is a demonstration, not a request option. Unless the
@@ -788,7 +824,7 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
             id=r["id"], title=r["title"], snippet=r["text"], score=round(s, 4),
             topic=r.get("topic", ""), section=r.get("section", ""),
             kind=r.get("kind", "condition"), rank=i + 1,
-            above_gate=s >= cfg.retrieval_min_score,
+            above_gate=s >= cfg.retrieval_min_score, **_labels(r),
         )
         for i, (r, s) in enumerate(results)
     ]
@@ -832,6 +868,8 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
         ms=timer.lap_ms(), data=gate_data,
     ))
 
+    extras["notices"] = _register_notices(query)
+
     # --- 4. Source coverage -----------------------------------------------
     if not cfg.enable_coverage_guard:
         covered, cover_detail, cover_code, cover_report = True, "guard disabled", None, {}
@@ -849,7 +887,7 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
                     Source(id=r["id"], title=r["title"], snippet=r["text"], score=round(s, 4),
                            topic=r.get("topic", ""), section=r.get("section", ""),
                            kind=r.get("kind", "condition"), rank=len(sources) + i + 1,
-                           above_gate=s >= cfg.retrieval_min_score)
+                           above_gate=s >= cfg.retrieval_min_score, **_labels(r))
                     for i, (r, s) in enumerate(added)
                 ]
                 extras["retrieved"] = [{"id": r["id"], "score": s} for r, s in results]
@@ -911,8 +949,10 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
         if unusable:
             message = proposed.message or proposal.unverifiable_message(proposed.check, None)
             _skip_after(trace, "source coverage")
+            unregistered = any(d.code == "not_in_region_register" for d in proposed.check.dimensions)
             return _finish(decision="refuse", answer_text=REFUSAL_PREFIX + message, refused_reason=message,
-                           reason_code="proposal_unverifiable", claims=[], sources=sources, trace=trace,
+                           reason_code="not_in_region_register" if unregistered else "proposal_unverifiable",
+                           claims=[], sources=sources, trace=trace,
                            llm_used=False, timer=timer, extras=extras,
                            reason_params={"dimensions": [{"name": d.name, "code": d.code, "reason": d.reason}
                                                          for d in proposed.check.dimensions
@@ -947,7 +987,7 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
             sources.append(Source(id=sid, title=record["title"], snippet=record["text"], score=round(score, 4),
                                   topic=record.get("topic", ""), section=record.get("section", ""),
                                   kind=record.get("kind", "condition"), rank=len(sources) + 1,
-                                  above_gate=score >= cfg.retrieval_min_score))
+                                  above_gate=score >= cfg.retrieval_min_score, **_labels(record)))
     trace.append(TraceStep(
         name="generate",
         status="pass" if llm_used else "info",
@@ -990,6 +1030,15 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
                        extras=extras, patient_findings=verdict.findings if verdict.reason_code == "patient_unsafe" else None,
                        reason_params=_verdict_params(verdict))
     claims, findings = verdict.claims, verdict.findings
+    foreign = _foreign_sources(claims, source_records)
+    if foreign:
+        profile = regions.current()
+        reason = ("an answer source comes from another region's authority: "
+                  + ", ".join(f"{f['authority'] or f['id']} ({'/'.join(f['regions'])})" for f in foreign))
+        return _finish(decision="refuse", answer_text=REFUSAL_PREFIX + reason[0].upper() + reason[1:] + ".",
+                       refused_reason=reason, reason_code="source_other_region", claims=claims, sources=sources,
+                       trace=trace, llm_used=llm_used, timer=timer, extras=extras,
+                       reason_params={"region": profile.code, "sources": foreign})
 
     # --- Answer ------------------------------------------------------------
     answer_text = _assemble_answer(claims)
@@ -1001,8 +1050,40 @@ def _run(raw_query: str, settings: "Settings | None", client_id: str, user_id: i
                    patient_findings=findings)
 
 
+def _labels(record: dict) -> dict:
+    return {"authority": str(record.get("authority") or ""), "region": str(record.get("region") or "")}
+
+
+def _foreign_sources(claims, records: list[dict]) -> list[dict]:
+    """The cited sources that name a region other than the active profile's. A source that names none is not touched."""
+    profile = regions.current()
+    by_id = {r["id"]: r for r in records}
+    out, seen = [], set()
+    for claim in claims:
+        for sid in claim.source_ids:
+            record = by_id.get(sid) or retrieval.record_for(sid)
+            if record is None or sid in seen:
+                continue
+            other = profile.foreign_regions(record)
+            if other:
+                seen.add(sid)
+                out.append({"id": sid, "authority": str(record.get("authority") or ""), "regions": sorted(other)})
+    return out
+
+
+def _register_notices(query: str) -> list[Notice]:
+    profile = regions.current()
+    out = []
+    for drug in proposal.drugs_named(query):
+        if profile.register_status(drug) == "not_registered":
+            out.append(Notice(code="not_in_region_register",
+                              message=f"{drug} is not listed in the {profile.approval_register} register for this region.",
+                              params={"drug": drug, "register": profile.approval_register, "region": profile.code}))
+    return out
+
+
 def _doses_by_name() -> dict[str, dict[str, set[str]]]:
-    """For each word of a topic title, the dose values (number and unit) each topic with that word gives."""
+    """For the first word of each topic title, the dose values (number and unit) each topic with that word gives."""
     cache = retrieval._view().cache
     if "doses_by_name" not in cache:
         found: dict[str, dict[str, set[str]]] = {}
@@ -1011,9 +1092,11 @@ def _doses_by_name() -> dict[str, dict[str, set[str]]]:
             if not pairs:
                 continue
             topic = record.get("topic", "")
-            for word in set(retrieval.tokenize(topic)):
-                if len(word) >= 5:
-                    found.setdefault(word, {}).setdefault(topic, set()).update(pairs)
+            words = retrieval.tokenize(topic)
+            # The name is the topic's first word, as in retrieval._topic_names. A salt, a form or a
+            # route later in a label's title ("hydrochloride", "capsule") is shared by unrelated medicines.
+            if words and len(words[0]) >= 5:
+                found.setdefault(words[0], {}).setdefault(topic, set()).update(pairs)
         cache["doses_by_name"] = found
     return cache["doses_by_name"]
 

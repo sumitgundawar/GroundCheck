@@ -228,8 +228,64 @@ _INTENTS = [
     ("cause", re.compile(r"\bcaus(?:e|es|ed)\b|\baetiology\b|\bwhy does\b", re.I), {"Causes"},
      re.compile(r"caus|arises|associated with|driver|due to", re.I)),
 ]
+# The sections of a published drug label. A question that names one is answered from it; the sections
+# do not exist in a corpus of conditions, where these patterns therefore change nothing. Kept apart from
+# _INTENTS, which verify.py reads for what an answer addresses.
+_LABEL_INTENTS = [
+    ("warnings", re.compile(r"\bwarnings?\b|\bprecautions?\b|\bsafety (?:warnings?|concerns?)\b|\bwatch for\b", re.I),
+     {"Warnings and Precautions", "Warnings", "Precautions"}, re.compile(r"warning|caution|monitor|risk|serious", re.I)),
+    ("boxed warning", re.compile(r"\bboxed\b|\bblack[- ]box\b|\bin the box\b", re.I), {"Boxed Warning"},
+     re.compile(r"warning|risk|death|fatal|serious", re.I)),
+    ("forms and strengths", re.compile(r"\b(?:dosage forms?|forms? and strengths?|strengths?|presentations?|manufactured)\b", re.I),
+     {"Dosage Forms and Strengths"}, re.compile(r"\d\s*(?:mg|mcg|g|mL|%)|tablets?|capsules?|injection|solution|supplied", re.I)),
+    ("overdosage", re.compile(r"\boverdos\w*|\bpoisoning\b|\btoo much\b", re.I), {"Overdosage"},
+     re.compile(r"overdos|toxic|symptom|treat|manage|dialysis|supportive", re.I)),
+    ("pregnancy", re.compile(r"\bpregnan\w*|\bfetal\b|\bfetus\b", re.I), {"Use in Specific Populations", "Pregnancy"},
+     re.compile(r"pregnan|fetal|fetus|teratogen|embryo", re.I)),
+    ("lactation", re.compile(r"\bbreast\w*|\blactat\w*|\bnursing\b", re.I), {"Use in Specific Populations", "Lactation"},
+     re.compile(r"breast|milk|lactat|nursing", re.I)),
+    ("pediatric", re.compile(r"\bpediatric\b|\bpaediatric\b|\bchild(?:ren)?\b", re.I),
+     {"Use in Specific Populations", "Pediatric Use"}, re.compile(r"pediatric|paediatric|child|infant|neonat", re.I)),
+    ("geriatric", re.compile(r"\bgeriatric\b|\belderly\b|\bolder (?:adults?|patients?|people)\b", re.I),
+     {"Use in Specific Populations", "Geriatric Use"}, re.compile(r"geriatric|elderly|older|65", re.I)),
+    ("supplied", re.compile(r"\bsupplied\b|\bstor(?:ed|age|e)\b|\bkept\b|\bpackag\w*", re.I), {"How Supplied"},
+     re.compile(r"supplied|stor|package|bottle|carton|temperature", re.I)),
+    ("pharmacology", re.compile(r"\bmechanism\b|\bpharmacokinetic\w*|\bpharmacodynamic\w*|\bhalf-life\b|\bhow does \S+ work\b|"
+                               r"\bmetaboli[sz]ed\b|\babsorbed\b|\beliminated\b", re.I), {"Clinical Pharmacology"},
+     re.compile(r"mechanism|absorb|metaboli|eliminat|half-life|bioavailab|clearance|inhibit|bind", re.I)),
+    ("description", re.compile(r"\bmolecular (?:formula|weight)\b|\bchemical\b|\bcomposition\b|\bstructure\b|"
+                              r"\bmade of\b|\bwhat kind of drug\b|\bdescribe\b|\bdescription\b", re.I), {"Description"},
+     re.compile(r"molecular|chemical|formula|white|crystalline|powder|structure|each", re.I)),
+]
+# A question for the forms and strengths is not a question for the dose.
+_EXCLUSIVE = {"forms and strengths": {"dose"}, "overdosage": {"dose", "management"},
+              "boxed warning": {"adverse effects", "contraindications", "description", "indication", "dose", "management",
+                                "cause", "symptoms", "warnings"}}
+# Passages that mention a population in passing: a trial, an overdose, a product's own data.
+_NOT_ABOUT_POPULATIONS = {"Overdosage", "Clinical Studies", "Nonclinical Toxicology", "Product Information"}
 _SPLIT_PARTS = re.compile(r"\?\s+(?=\S)|;\s*|,?\s+and\s+(?=(?:can|could|is|are|does|do|should|how|what|when|which|who)\b)|"
                           r",\s*(?=(?:can|could|is|are|does|do|should|how|what|when|which|who)\b)", re.I)
+
+
+# A question for one of these label sections is answered from that section, or, for a population, from a
+# sentence about that population. Without one the label has nothing to say, and the nearest sentence of
+# another section ("Darunavir contains Darunavir") is not an answer to "what is the boxed warning?".
+_STRICT_SECTION = {"boxed warning", "forms and strengths", "overdosage", "supplied"}
+_STRICT_CUE = {"pregnancy", "lactation", "pediatric", "geriatric"}
+
+
+def _label_section_filter(text: str):
+    """A test a sentence must pass to answer a question that asks only for label sections, or None."""
+    matched = [item for item in _INTENTS + _LABEL_INTENTS if item[1].search(text)]
+    dropped = set().union(*(_EXCLUSIVE.get(item[0], set()) for item in matched)) if matched else set()
+    matched = [item for item in matched if item[0] not in dropped]
+    if not matched or any(item[0] not in _STRICT_SECTION | _STRICT_CUE for item in matched):
+        return None
+
+    def passes(sentence: str, section: str) -> bool:
+        return any((name in _STRICT_SECTION and section in found) or (name in _STRICT_CUE and section not in _NOT_ABOUT_POPULATIONS and cue.search(sentence))
+                   for name, _p, found, cue in matched)
+    return passes
 
 
 def classify_intent(text: str) -> set[str]:
@@ -240,8 +296,10 @@ def classify_intent(text: str) -> set[str]:
 def _intent(text: str) -> tuple[set[str], list[re.Pattern]]:
     sections: set[str] = set()
     cues: list[re.Pattern] = []
-    for _name, pattern, found, cue in _INTENTS:
-        if pattern.search(text):
+    matched = [item for item in _INTENTS + _LABEL_INTENTS if item[1].search(text)]
+    dropped = set().union(*(_EXCLUSIVE.get(item[0], set()) for item in matched)) if matched else set()
+    for name, _pattern, found, cue in matched:
+        if name not in dropped:
             sections |= found
             cues.append(cue)
     if not sections and re.search(r"\bwhat is\b|\btell me about\b|\bwhat are\b", text, re.I):
@@ -267,6 +325,11 @@ def _select(part: str, pool: list[dict], skip: set[str], limit: int = 3) -> list
     if not pool:
         return []
     intent, cues = _intent(part)
+    label_only = _label_section_filter(part)
+    if label_only:
+        pool = [x for x in pool if label_only(x["sentence"], x["section"])]
+        if not pool:
+            return []
     # The topic's own name is in every one of its sentences: it cannot tell them apart.
     from .deid import _FUNCTION
 

@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
-from . import guards_output, retrieval
+from . import guards_output, regions, retrieval
 from .schemas import LLMClaim, ProposalCheck, ProposalDimension
 
 _NW = guards_output._NUMWORD_ALT
@@ -643,7 +643,8 @@ _CODES = (("misspelt", "misspelt_word"), ("comma", "ambiguous_separator"), ("rel
           ("state no", "source_missing"), ("do not give a daily total", "source_missing"),
           ("nothing about food", "source_missing"), ("no time of day", "source_missing"),
           ("one dose a day or a total", "ambiguous_daily"), ("not a fixed number", "not_exact"),
-          ("a maximum of their own", "source_maximum"), ("not the same instruction", "not_equivalent"))
+          ("a maximum of their own", "source_maximum"), ("not the same instruction", "not_equivalent"),
+          ("register for this region", "not_in_region_register"))
 
 
 def _code(status: str, reason: str | None) -> str:
@@ -955,6 +956,12 @@ def _claims(dims: list[ProposalDimension], doc: Documented) -> list[LLMClaim]:
     return [LLMClaim(text=s, source_ids=[i]) for i, s in seen]
 
 
+def drugs_named(question: str) -> list[str]:
+    """The medicines of the sources that a question names, by topic name."""
+    names = _drug_topics()
+    return sorted({names[w] for w in set(retrieval.tokenize(question)) if w in names})
+
+
 def evaluate(question: str) -> Outcome | None:
     reading = read(question)
     if reading is None:
@@ -984,6 +991,11 @@ def evaluate(question: str) -> Outcome | None:
         if reading.misspelt:
             w, near = reading.misspelt[0]
             dims.append(_dim("drug", "unverifiable", w, reason=f"'{w}' is not a medicine in the sources"))
+        profile = regions.current()
+        if profile.register_status(drug_name) == "not_registered":
+            dims.append(_dim("drug", "unverifiable", drug_name,
+                             reason=f"'{drug_name}' is not listed in the {profile.approval_register} register for this "
+                                    f"region, so a regimen cannot be checked for it"))
     if reading.negated:
         dims.append(_dim("proposal", "unverifiable", None,
                          reason="the question is phrased negatively, so a yes or no would be ambiguous; ask it "

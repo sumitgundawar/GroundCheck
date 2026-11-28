@@ -1,0 +1,61 @@
+{
+  "code": "EU",
+  "name": "European Union",
+  "_sources": [
+    "Drug names: see the header of synonyms.tsv (RxNorm, WHO INN, USAN, BAN).",
+    "Laboratory units: see units.json.",
+    "Identifier formats: see the header of app/deid_regions.py.",
+    "This file records settings a deployment may choose and makes no legal or regulatory claim."
+  ],
+  "drug_synonyms": "synonyms.tsv",
+  "preferred_names": {
+    "acetaminophen": "paracetamol",
+    "epinephrine": "adrenaline",
+    "norepinephrine": "noradrenaline",
+    "albuterol": "salbutamol",
+    "meperidine": "pethidine",
+    "glyburide": "glibenclamide",
+    "rifampin": "rifampicin",
+    "isoproterenol": "isoprenaline",
+    "cyclosporine": "ciclosporin",
+    "acyclovir": "aciclovir",
+    "metaproterenol": "orciprenaline",
+    "torsemide": "torasemide",
+    "frusemide": "furosemide",
+    "amoxycillin": "amoxicillin",
+    "lignocaine": "lidocaine",
+    "furosemide": "furosemide"
+  },
+  "lab_units": {
+    "glucose": "mmol/L",
+    "creatinine": "umol/L",
+    "hba1c": "mmol/mol",
+    "cholesterol": "mmol/L",
+    "urea": "mmol/L",
+    "bilirubin": "umol/L",
+    "haemoglobin": "g/L"
+  },
+  "date_order": "DMY",
+  "decimal_separator": ",",
+  "pii_formats": [
+    "iban",
+    "de_idnr",
+    "fr_nir",
+    "es_dni",
+    "es_nie",
+    "it_codice_fiscale",
+    "nl_bsn",
+    "be_insz"
+  ],
+  "source_authority": [
+    "EMA SmPC (EPAR)",
+    "Ph. Eur.",
+    "national competent authority SmPC"
+  ],
+  "approval_register": "EMA EPAR and national registers",
+  "claim_wording": "supports region profiles (EU)",
+  "notes": [
+    "SI units are the expected display. Several member states report mg/dL (for example DE, ES, IT) and a number with an explicit unit in either system is accepted; country overlays are not yet provided.",
+    "The decimal separator varies by country; a comma is the continental default."
+  ]
+}

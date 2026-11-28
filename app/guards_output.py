@@ -10,7 +10,7 @@ from functools import lru_cache
 import re
 
 
-from . import config, retrieval
+from . import config, regions, retrieval
 
 # --------------------------------------------------------------------------
 # Source-coverage check
@@ -197,6 +197,50 @@ def _salient(word: str) -> bool:
     return not _is_common(word)
 
 
+# The salt or ester part of a medicine's name is shared by unrelated medicines ("dimethyl fumarate" is not
+# "tenofovir disoproxil fumarate"), so it can never show that the corpus has the medicine the question names.
+_COUNTER_IONS = {
+    "hydrochloride", "hydrobromide", "sodium", "potassium", "calcium", "magnesium", "sulfate", "sulphate", "phosphate",
+    "acetate", "citrate", "maleate", "fumarate", "tartrate", "succinate", "mesylate", "besylate", "tosylate", "bromide",
+    "chloride", "nitrate", "lactate", "gluconate", "oxalate", "carbonate", "hcl", "disoproxil", "propionate", "valerate",
+    "dipropionate", "bitartrate", "hydrate", "monohydrate", "anhydrous", "dihydrate", "sesquihydrate", "stearate",
+    "palmitate", "benzoate", "salicylate", "pamoate", "cypionate", "enanthate", "decanoate", "hemifumarate", "napsylate",
+    "edisylate", "etabonate", "axetil", "medoxomil", "pivoxil", "mofetil", "alafenamide",
+}
+
+
+def _name_like(word: str) -> bool:
+    """A word that names a medicine or a condition rather than a general idea: not ordinary English, and
+    not a form, a qualifier or a unit."""
+    return (not _is_common(word) and word not in _COUNTER_IONS and word not in _FORM_TERMS and word not in _QUALIFIER_TERMS
+            and word not in _ABSENT_FACT_TERMS and word not in _SHORT_SALIENT)
+
+
+@lru_cache(maxsize=8)
+def _subject_stems(names: frozenset[str]) -> frozenset[str]:
+    return frozenset(s for n in names for s in _stems(n))
+
+
+def _unnamed_subjects(terms: list[str], covered: list[str], sources: list[dict]) -> list[str]:
+    """Name-like question terms found in the sources, when none of the question's name-like terms is a
+    subject of any passage. "What is bosentan used for?" is not answered by another medicine's passage
+    that says "avoid bosentan": the word is there, but the corpus has nothing about it."""
+    named = [t for t in terms if _name_like(t)]
+    if not named:
+        return []
+    subjects = retrieval.subject_names()
+    if not subjects:
+        return []
+    own = {m.group(0).lower() for r in sources
+           for m in _WORD.finditer(f"{r.get('title', '').split(':')[0]} {r.get('topic', '')}")}
+    stems = _subject_stems(subjects)
+    for t in named:
+        if (t in subjects or t in own or _stems(t) & stems or any(_stems(t) & _stems(w) for w in own)
+                or regions.current().covers(t, subjects) or regions.current().covers(t, own)):
+            return []
+    return [t for t in named if t in covered]
+
+
 def _salient_terms(query: str) -> list[str]:
     from .deid import PLACEHOLDER
 
@@ -291,7 +335,7 @@ _SYNONYM_GROUPS = [
     {"prescribe", "prescribed", "prescription", "indication", "indications", "indicated", "used", "use", "uses",
      "usage", "treats", "treat"},
     {"monitor", "monitored", "monitoring", "review", "reviewed", "check", "checked", "follow-up", "followup"},
-    {"side", "effects", "adverse", "reactions", "harms", "unwanted"},
+    {"side", "effects", "adverse", "reactions", "harms", "unwanted", "undesirable"},
     {"interaction", "interactions", "interacts", "combined", "combination", "together", "with"},
     {"contraindication", "contraindications", "contraindicated", "avoid", "avoided", "must", "not"},
     {"symptom", "symptoms", "signs", "presentation", "presents", "features"},
@@ -304,9 +348,15 @@ _SYNONYM_GROUPS = [
     {"duration", "course", "length", "long", "period"},
     {"renal", "kidney", "kidneys", "egfr", "creatinine", "clearance"},
     {"hepatic", "liver", "child-pugh"},
-    {"elderly", "older", "old", "age", "aged", "years", "year"},
+    {"elderly", "older", "old", "age", "aged", "years", "year", "geriatric"},
     {"paediatric", "pediatric", "child", "children", "infant", "infants", "baby"},
     {"pregnancy", "pregnant", "gestation", "expecting"},
+    {"breastfeeding", "breastfeed", "breastfed", "breast", "lactation", "lactating", "nursing"},
+    {"overdose", "overdosage", "overdosed", "overdoses", "poisoning"},
+    {"metabolised", "metabolized", "metabolise", "metabolize", "metabolism", "metabolic", "metabolites"},
+    {"pharmacokinetic", "pharmacokinetics", "pharmacodynamic", "pharmacodynamics", "half-life", "halflife",
+     "absorbed", "absorption", "eliminated", "elimination", "clearance"},
+    {"storage", "stored", "store", "storing", "kept", "keep"},
 ]
 _SYNONYMS = {word: group for group in _SYNONYM_GROUPS for word in group}
 
@@ -317,7 +367,7 @@ def _covered(term: str, vocab: set[str]) -> bool:
     term_stems = _stems(term)
     if any(term_stems & _stems(word) for word in vocab if abs(len(word) - len(term)) <= 6 and word[:3] == term[:3]):
         return True
-    return bool(_SYNONYMS.get(term, frozenset()) & vocab)
+    return bool(_SYNONYMS.get(term, frozenset()) & vocab) or regions.current().covers(term, vocab)
 
 
 # Qualifiers that change what a correct answer is. When one of these is
@@ -461,6 +511,8 @@ def coverage_report(query: str, sources: list[dict]) -> dict:
     terms = _salient_terms(query)
     covered = [t for t in terms if _covered(t, vocab)]
     uncovered = _prioritise([t for t in terms if not _covered(t, vocab)], query)
+    unnamed = _unnamed_subjects(terms, covered, sources) if not uncovered else []
+    uncovered = uncovered or unnamed
 
     # A form or route the question names has to be described by a source about
     # the medicine it names. Without this, "Caloradine XR" was answered with
@@ -502,6 +554,7 @@ def coverage_report(query: str, sources: list[dict]) -> dict:
         "checked_terms": terms,
         "covered": covered,
         "uncovered": uncovered,
+        "unnamed_subject": bool(unnamed),
         "in_index": {t: retrieval.document_frequency(t) > 0 for t in uncovered},
         "question_values": question_values,
         "unsupported_values": unsupported_values,
@@ -538,6 +591,9 @@ def coverage_verdict(query: str, sources: list[dict],
     if report["uncovered"]:
         term = report["uncovered"][0]
         where = "retrieved" if report.get("in_index", {}).get(term) else "trusted"
+        if report.get("unnamed_subject"):
+            return False, (f"the term '{term}' appears only in passages about other medicines; "
+                           f"no trusted source is about it"), "term_not_covered"
         return False, f"the term '{term}' does not appear in any {where} source", "term_not_covered"
     if report["unanswerable_request"]:
         detail = report["unanswerable_request"]

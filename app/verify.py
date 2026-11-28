@@ -28,7 +28,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from . import config, guards_input, guards_output, pipeline, retrieval
+from . import config, guards_input, guards_output, pipeline, regions, retrieval
 from .schemas import (Claim, ClaimSupport, DoseIssue, Explanation, LLMClaim, PatientContext, Settings,
                       VerifiedClaim, VerifyRedaction, VerifyResponse, VerifySource)
 
@@ -215,7 +215,8 @@ def _critical_sequence(words) -> list[str]:
 
 
 def _same(a: str, b: str) -> bool:
-    return a == b or (not _is_name(a) and bool(guards_output._stems(a) & guards_output._stems(b)))
+    return (a == b or (not _is_name(a) and bool(guards_output._stems(a) & guards_output._stems(b)))
+            or regions.current().synonyms.same(a, b))
 
 
 def _in_order(claim: list[str], window: list[str]) -> str | None:
@@ -281,6 +282,8 @@ def _windows(source_id: str, text: str) -> tuple[_Window, ...]:
 
 def _has(word: str, window: _Window) -> bool:
     if word in window.words:
+        return True
+    if regions.current().synonyms_of(word) & window.words:
         return True
     if _is_name(word):
         return False

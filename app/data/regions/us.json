@@ -1,0 +1,52 @@
+{
+  "code": "US",
+  "name": "United States",
+  "_sources": [
+    "Drug names: see the header of synonyms.tsv (RxNorm, WHO INN, USAN, BAN).",
+    "Laboratory units: see units.json.",
+    "Identifier formats: see the header of app/deid_regions.py.",
+    "This file records settings a deployment may choose and makes no legal or regulatory claim."
+  ],
+  "drug_synonyms": "synonyms.tsv",
+  "preferred_names": {
+    "paracetamol": "acetaminophen",
+    "adrenaline": "epinephrine",
+    "noradrenaline": "norepinephrine",
+    "salbutamol": "albuterol",
+    "pethidine": "meperidine",
+    "glibenclamide": "glyburide",
+    "rifampicin": "rifampin",
+    "isoprenaline": "isoproterenol",
+    "ciclosporin": "cyclosporine",
+    "aciclovir": "acyclovir",
+    "orciprenaline": "metaproterenol",
+    "torasemide": "torsemide",
+    "frusemide": "furosemide",
+    "amoxycillin": "amoxicillin",
+    "lignocaine": "lidocaine"
+  },
+  "lab_units": {
+    "glucose": "mg/dL",
+    "creatinine": "mg/dL",
+    "hba1c": "%",
+    "cholesterol": "mg/dL",
+    "bun": "mg/dL",
+    "bilirubin": "mg/dL",
+    "haemoglobin": "g/dL"
+  },
+  "date_order": "MDY",
+  "decimal_separator": ".",
+  "pii_formats": [
+    "ssn",
+    "mrn",
+    "npi",
+    "mbi"
+  ],
+  "source_authority": [
+    "FDA labeling (DailyMed SPL)",
+    "USP",
+    "RxNorm"
+  ],
+  "approval_register": "FDA NDC Directory",
+  "claim_wording": "supports region profiles (US)"
+}

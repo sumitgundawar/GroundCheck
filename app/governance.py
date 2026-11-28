@@ -65,6 +65,8 @@ _CODE_CATEGORY = {
     "unsupported_language": "language not supported",
     "proposal_unverifiable": "proposal not verifiable",
     "source_conflict": "sources conflict",
+    "source_other_region": "source from another region",
+    "not_in_region_register": "not in region register",
 }
 
 

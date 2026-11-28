@@ -28,7 +28,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from . import config, vectorstore
+from . import config, regions, vectorstore
 
 
 @dataclass
@@ -410,6 +410,22 @@ def _cosine(value: float) -> float:
 
 def search(query: str, k: int | None = None,
            hybrid: bool | None = None) -> list[tuple[dict, float]]:
+    """Search, and when the active region profile lists other names for a
+    medicine in the question, search again with those names added and keep the
+    best score per record. A question without such a name searches once, as before."""
+    results = _search(query, k, hybrid)
+    expanded = regions.current().expand_query(query)
+    if expanded == query:
+        return results
+    best: dict[str, tuple[dict, float]] = {}
+    for record, score in results + _search(expanded, k, hybrid):
+        if record["id"] not in best or score > best[record["id"]][1]:
+            best[record["id"]] = (record, score)
+    return sorted(best.values(), key=lambda pair: -pair[1])[:k or config.TOP_K]
+
+
+def _search(query: str, k: int | None = None,
+            hybrid: bool | None = None) -> list[tuple[dict, float]]:
     """Return up to k (record, cosine_score) pairs.
 
     Embedding-only search is ordered by cosine score. Hybrid search ranks by a
@@ -641,6 +657,26 @@ def _topic_names() -> dict[str, str]:
         words = tokenize(topic)
         if words and len(words[0]) >= 4:
             names.setdefault(words[0], topic)
+    return names
+
+
+def subject_names() -> frozenset[str]:
+    """Every word a document's title or topic gives the subject, plus the words of a label's own statement of
+    what the product contains ("Zestril contains lisinopril"). A word found only in the running text of other
+    passages, such as an interacting medicine, is not a subject the corpus has."""
+    state = _view()
+    cached = state.cache.get("subject_names")
+    if cached is not None:
+        return cached
+    words: set[str] = set()
+    for record in state.metadata:
+        if record.get("kind") == "reference":
+            continue
+        # The topic is the document's title; a passage's own title adds its section ("...: Overdosage").
+        words.update(tokenize(f"{record.get('title', '').split(':')[0]} {record.get('topic', '')}"))
+        if record.get("section") == "Product Information":
+            words.update(tokenize(record.get("text", "").split(".", 1)[0]))
+    state.cache["subject_names"] = names = frozenset(words)
     return names
 
 

@@ -1,0 +1,146 @@
+# GroundCheck drug-name synonym seed for region profiles.
+#
+# Each row says two spellings or names are the SAME single ingredient (same
+# moiety, same salt-free name). It is a seed, not an exhaustive list.
+# Salts, esters and combinations are never merged: a salt word such as
+# "sulfate" or "hydrochloride" is left as written, and a pair is only listed when
+# both names are used for the identical substance (for example amfetamine and
+# dexamfetamine are different ingredients and are separate rows).
+#
+# Columns: name_a, name_b, kind, rxcui, rxnorm_name, rxnorm_check
+#   kind          inn_usan | ban_usan | inn_ban | inn_oldban | oldban_inn | usan_inn |
+#                 usan_oldban | ban_inn | inn_oldname | inn_common | spelling
+#   rxcui         RxNorm ingredient (TTY=IN) concept id; both names must map to this id
+#   rxnorm_check  both = RxNorm normalized lookup returned the same IN for both names
+#                 one  = only one name is in RxNorm; the id is that name's; the other name
+#                        is from the BAN/INN sources below
+#
+# Sources (all checked 2026-11-28):
+#   RxNorm, US National Library of Medicine (public domain), RxNav REST API
+#     https://rxnav.nlm.nih.gov/REST/rxcui.json?name=<name>&search=2
+#   WHO International Nonproprietary Names, and USAN differences from the INN
+#     https://en.wikipedia.org/wiki/United_States_Adopted_Name (table of INN/USAN differences)
+#     https://en.wikipedia.org/wiki/International_Nonproprietary_Name
+#   British Approved Names (BANs now equal INNs except adrenaline/epinephrine; older BANs kept as variants)
+#     https://en.wikipedia.org/wiki/British_Approved_Name
+#   Adrenaline/epinephrine BNF note (2026): epinephrine kept as a synonym of adrenaline
+#     https://bnf.nice.org.uk
+#
+# This file never decides that a medicine is approved or safe; it only lets the
+# same ingredient be found under its other name.
+
+paracetamol	acetaminophen	inn_usan	161	acetaminophen	both
+adrenaline	epinephrine	ban_usan	3992	epinephrine	both
+noradrenaline	norepinephrine	ban_usan	7512	norepinephrine	both
+salbutamol	albuterol	inn_usan	435	albuterol	both
+pethidine	meperidine	inn_usan	6754	meperidine	both
+glibenclamide	glyburide	inn_usan	4815	glyburide	both
+rifampicin	rifampin	inn_usan	9384	rifampin	both
+isoprenaline	isoproterenol	inn_usan	6054	isoproterenol	both
+orciprenaline	metaproterenol	inn_usan	7688	metaproterenol	both
+torasemide	torsemide	inn_usan	38413	torsemide	both
+moracizine	moricizine	inn_usan	40169	moricizine	both
+retigabine	ezogabine	inn_usan	1112990	ezogabine	both
+ciclosporin	cyclosporine	inn_usan	3008	cyclosporine	both
+ciclosporin	cyclosporin	inn_oldname	3008	cyclosporine	both
+furosemide	frusemide	inn_oldban	4603	furosemide	both
+amoxicillin	amoxycillin	inn_oldban	723	amoxicillin	both
+cefalexin	cephalexin	inn_usan	2231	cephalexin	both
+cefradine	cephradine	inn_usan	2239	cephradine	both
+cefalotin	cephalothin	inn_usan	2236	cephalothin	both
+aciclovir	acyclovir	inn_usan	281	acyclovir	both
+sulfasalazine	sulphasalazine	inn_oldban	9524	sulfasalazine	both
+sulfamethoxazole	sulphamethoxazole	inn_oldban	10180	sulfamethoxazole	both
+sulfadiazine	sulphadiazine	inn_oldban	10171	sulfadiazine	both
+sulfinpyrazone	sulphinpyrazone	inn_oldban	10205	sulfinpyrazone	both
+lidocaine	lignocaine	inn_ban	6387	lidocaine	both
+phenobarbital	phenobarbitone	inn_oldban	8134	phenobarbital	both
+amobarbital	amylobarbitone	inn_oldban	719	amobarbital	both
+pentobarbital	pentobarbitone	inn_oldban	8004	pentobarbital	both
+secobarbital	quinalbarbitone	inn_oldban	9624	secobarbital	both
+thiopental	thiopentone	inn_oldban	10493	thiopental	both
+methicillin	meticillin	oldban_inn	2181306	methicillin	both
+chlorpheniramine	chlorphenamine	usan_inn	2400	chlorpheniramine	both
+hydroxyurea	hydroxycarbamide	usan_inn	5552	hydroxyurea	both
+mitoxantrone	mitozantrone	usan_oldban	7005	mitoxantrone	both
+dothiepin	dosulepin	oldban_inn	3634	dothiepin	both
+indomethacin	indometacin	usan_inn	5781	indomethacin	both
+flucloxacillin	floxacillin	inn_usan	4448	floxacillin	both
+colecalciferol	cholecalciferol	inn_usan	2418	cholecalciferol	both
+tetracosactide	cosyntropin	inn_usan	2890	cosyntropin	both
+thiamazole	methimazole	inn_usan	6835	methimazole	both
+bendroflumethiazide	bendrofluazide	inn_oldban	1369	bendroflumethiazide	both
+chlortalidone	chlorthalidone	inn_usan	2409	chlorthalidone	both
+amfetamine	amphetamine	inn_usan	725	amphetamine	both
+dexamfetamine	dextroamphetamine	inn_usan	3288	dextroamphetamine	both
+oestradiol	estradiol	ban_usan	4083	estradiol	both
+ethinylestradiol	ethinyloestradiol	inn_oldban	4124	ethinyl estradiol	both
+oestriol	estriol	ban_usan	4094	estriol	both
+alimemazine	trimeprazine	inn_usan	10825	trimeprazine	both
+dicycloverine	dicyclomine	inn_usan	3361	dicyclomine	both
+mepyramine	pyrilamine	inn_usan	9009	pyrilamine	both
+nicotinamide	niacinamide	inn_usan	7405	niacinamide	both
+riboflavin	riboflavine	inn_ban	9346	riboflavin	both
+levothyroxine	thyroxine	inn_common	10582	levothyroxine	both
+beclometasone	beclomethasone	inn_usan	1347	beclomethasone	both
+benzatropine	benztropine	inn_usan	1424	benztropine	both
+clomifene	clomiphene	inn_usan	2596	clomiphene	both
+dextropropoxyphene	propoxyphene	inn_usan	8785	propoxyphene	both
+amfepramone	diethylpropion	inn_usan	3389	diethylpropion	both
+simeticone	simethicone	inn_usan	9796	simethicone	both
+dimeticone	dimethicone	inn_usan	324072	dimethicone	both
+guaifenesin	guaiphenesin	inn_ban	5032	guaifenesin	both
+methylergometrine	methylergonovine	inn_usan	6883	methylergonovine	both
+ergometrine	ergonovine	inn_usan	4021	ergonovine	both
+tiabendazole	thiabendazole	inn_usan	10450	thiabendazole	both
+cinchocaine	dibucaine	inn_usan	3339	dibucaine	both
+mesalazine	mesalamine	inn_usan	52582	mesalamine	both
+carbocisteine	carbocysteine	inn_usan	2023	carbocysteine	both
+tioguanine	thioguanine	inn_usan	10485	thioguanine	both
+clomethiazole	chlormethiazole	inn_oldban	2372	chlormethiazole	both
+hexamine	methenamine	ban_inn	6832	methenamine	both
+tetracaine	amethocaine	inn_ban	10391	tetracaine	both
+phenazone	antipyrine	inn_usan	1001	antipyrine	both
+sulfate	sulphate	spelling	1426598	sulfate ion	both
+aluminium	aluminum	spelling	1311504	aluminum	both
+sulfur	sulphur	spelling	10223	sulfur	both
+benzhexol	trihexyphenidyl	ban_inn	10811	trihexyphenidyl	one
+glycerol	glycerin	inn_usan	4910	glycerin	both
+suxamethonium	succinylcholine	inn_usan	10154	succinylcholine	both
+eformoterol	formoterol	oldban_inn	25255	formoterol	both
+oxybuprocaine	benoxinate	inn_usan	18889	benoxinate	both
+proxymetacaine	proparacaine	inn_usan	34905	proparacaine	both
+levomepromazine	methotrimeprazine	inn_usan	6852	methotrimeprazine	both
+pipotiazine	pipothiazine	inn_oldban	8348	pipothiazine	both
+flupentixol	flupenthixol	inn_oldban	4495	flupenthixol	both
+phytomenadione	phytonadione	inn_usan	8308	vitamin K1	both
+colestyramine	cholestyramine	inn_usan	2447	cholestyramine resin	both
+chlormethine	mechlorethamine	inn_usan	6674	mechlorethamine	both
+sulfadimidine	sulfamethazine	inn_usan	10178	sulfamethazine	both
+norethisterone	norethindrone	inn_usan	7514	norethindrone	both
+oestrone	estrone	ban_usan	4103	estrone	both
+dienoestrol	dienestrol	ban_usan	3368	dienestrol	one
+corticotrophin	corticotropin	ban_usan	376	corticotropin	both
+thyrotrophin	thyrotropin	ban_usan	10579	thyrotropin	both
+pizotifen	pizotyline	inn_usan	8373	pizotyline	both
+tiotixene	thiotixene	inn_usan	10510	thiothixene	one
+valaciclovir	valacyclovir	inn_usan	73645	valacyclovir	both
+latamoxef	moxalactam	inn_usan	7069	moxalactam	both
+cefaloridine	cephaloridine	inn_usan	2233	cephaloridine	both
+cefapirin	cephapirin	inn_usan	2238	cephapirin	both
+mepacrine	quinacrine	inn_usan	9061	quinacrine	both
+proguanil	chloroguanide	inn_usan	2382	proguanil	both
+oxpentifylline	pentoxifylline	ban_inn	8013	pentoxifylline	both
+naftidrofuryl	nafronyl	inn_usan	7236	nafronyl	both
+moxisylyte	thymoxamine	inn_ban	10561	moxisylyte	both
+acenocoumarol	nicoumalone	inn_ban	154	acenocoumarol	both
+etamsylate	ethamsylate	inn_ban	4112	ethamsylate	both
+azapropazone	apazone	inn_usan	1029	apazone	both
+sulfafurazole	sulfisoxazole	inn_usan	10207	sulfisoxazole	both
+metixene	methixene	inn_usan	29682	methixene	both
+leuprorelin	leuprolide	inn_usan	42375	leuprolide	both
+desferrioxamine	deferoxamine	ban_inn	3131	deferoxamine	both
+aminophenazone	aminopyrine	inn_usan	695	aminopyrine	both
+metamizole	dipyrone	inn_usan	3523	dipyrone	both
+lisuride	lysuride	inn_usan	6446	lisuride	both
+mecillinam	amdinocillin	inn_usan	626	amdinocillin	both

@@ -23,7 +23,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import formulary
+from . import formulary, regions
 from .formulary import Dose, Medicine
 from .schemas import Claim, PatientContext, PatientFinding
 
@@ -177,6 +177,10 @@ def review(query: str, claims: list[Claim], patient: PatientContext | None, subj
     kidney = patient.egfr if patient.egfr is not None else crcl
     if crcl is not None:
         result.derived["creatinine_clearance"] = crcl
+    if patient.creatinine_umol_l is not None:
+        shown = regions.current().display("creatinine", patient.creatinine_umol_l, "umol/L")
+        if shown is not None:
+            result.derived["creatinine_display"] = {"value": round(shown[0], 2), "unit": shown[1]}
     # EHRs write medicines with strength and form ("Tessorin 10 mg tablet"), so
     # a formulary name inside the text counts.
     current = [(text, idx.find(text) or next(iter(idx.mentioned(text)), None)) for text in patient.medicines]

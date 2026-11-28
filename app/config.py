@@ -370,3 +370,16 @@ def llm_configured() -> bool:
     from . import providers
 
     return bool(LLM_PROVIDER_EFFECTIVE) and providers.configured(LLM_PROVIDER_EFFECTIVE) and not FORCE_EXTRACTIVE
+
+
+# --- Trained models (optional, see app/models/) ----------------------------
+# GC_MODEL_<NAME> is off (default), shadow (logs what the model would change,
+# alters nothing) or enforce (the model may only make a result stricter).
+# Read at call time so a change takes effect without a restart.
+MODEL_NAMES = ("nli", "deid_ner", "rerank", "intent", "sig", "langid", "dicom_text")
+MODEL_MODES = ("off", "shadow", "enforce")
+
+
+def model_mode(name: str) -> str:
+    value = os.environ.get(f"GC_MODEL_{name.upper()}", "").strip().lower()
+    return value if value in MODEL_MODES else "off"

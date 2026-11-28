@@ -1,0 +1,23 @@
+[project]
+name = "groundcheck"
+version = "3.0.0"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.5",
+  "transformers>=5.10,<6",
+  "datasets>=3",
+  "onnxruntime>=1.20",
+  "optimum>=1.23",
+  "seqeval>=1.2",
+  "pytorch-crf>=0.7",
+  "huggingface_hub>=0.30",
+]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["app*"]

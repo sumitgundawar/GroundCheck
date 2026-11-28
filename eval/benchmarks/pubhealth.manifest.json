@@ -1,0 +1,37 @@
+{
+ "name": "pubhealth",
+ "url": "https://huggingface.co/datasets/ImperialCollegeLondon/health_fact",
+ "version": "7f898a16838e708a4597986e3fab8af05b710ba4",
+ "sha256": "c28e7d69c5d5da335c2c1131f53c155a9f27d84b5493c2334dd58bb2b18674b4",
+ "licence": "MIT",
+ "licence_text": "Card licence: ['mit']\nCard: https://huggingface.co/datasets/ImperialCollegeLondon/health_fact\n",
+ "licence_source_url": "https://huggingface.co/datasets/ImperialCollegeLondon/health_fact",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T13:07:58Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 600,
+   "sha256": "2f005a35795b005f6326a5b1e2ea1201aba5eb96d96bbda0c9972399783b58e1"
+  },
+  {
+   "path": "default/test/0000.parquet",
+   "size": 4044144,
+   "sha256": "ccbb9040748d73db51cb2fd9e78fa18e69e5afc79b3d90697a62e7aaab579096"
+  },
+  {
+   "path": "default/train/0000.parquet",
+   "size": 31889253,
+   "sha256": "d0a064b56264f86a7ea5ae7824a1fadd70c16dd451e9db69d58ab63195c295ec"
+  },
+  {
+   "path": "default/validation/0000.parquet",
+   "size": 3969321,
+   "sha256": "c78e70220c579c808bc2d55fd82672b2fc1635e395750ce209b04b864b2687eb"
+  }
+ ],
+ "note": "The repository holds a loading script only; data is read from the Hub parquet conversion.",
+ "tool_version": 1
+}

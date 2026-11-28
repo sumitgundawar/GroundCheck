@@ -61,6 +61,8 @@ const REASON_EXPLAIN = {
   patient_unsafe: "The answer from the sources doesn't fit the patient you described. The check above names the rule.",
   unsupported_language: "The question is in a language this installation cannot check against its sources, so it was refused rather than answered from English text by accident.",
   source_conflict: "Two approved documents give different doses of the same medicine, so no single dose can be given until a reviewer resolves the conflict.",
+  source_other_region: "A source this answer relies on comes from another region's authority, so it was not given as an answer for this site's region.",
+  not_in_region_register: "The medicine is not in this region's approval register, so a proposed regimen could not be checked against it.",
   proposal_unverifiable: "A regimen in the question could not be checked part by part against the sources, so it was refused rather than guessed at.",
 };
 const REASON_FALLBACK = "The pipeline could not produce a fully grounded answer, so it declined.";

@@ -21,6 +21,18 @@ Dates are when the work landed on `main`. Versions follow the app's
 - A knowledge pack's evaluation cases now gate a release: any case decided differently blocks it.
 - Administrative events in the audit chain are skipped by every report, monitor, list and lookup.
 
+### Real-label benchmark triage (train and dev labels only)
+
+- **A medicine named only inside other medicines' passages is not in the corpus.** The coverage check now
+  needs one question term that is a document's title, topic or stated ingredient; "What is bosentan used for?"
+  was answered from another label's "avoid bosentan" sentence. Section words in a passage title no longer count.
+- **Salts and forms are not medicine names** in the two-documents-disagree check: "hydrochloride" and "capsule"
+  refused 25% of answerable real-label questions as a source conflict.
+- A term the retrieved passages lack is looked for in the named medicine's own passages; clinical wording
+  groups (breastfeeding/lactation/nursing, overdose/poisoning, metabolised/metabolized, undesirable/adverse).
+- Questions that name a label section (boxed warning, strengths, overdosage, how supplied, pregnancy,
+  lactation, paediatric, geriatric) are answered from it, or refused when the label has nothing there.
+
 ### Proposed regimens
 
 - **A question that proposes a regimen** ("Is 15 mg twice a day okay for X?") is read into dose, frequency,
@@ -110,6 +122,21 @@ Dates are when the work landed on `main`. Versions follow the app's
   `heldout` block in `run_eval.py`. The committed golden set is not split until the owner applies it.
 - **Model benchmark** (`scripts/benchmark.py run|report|verify-report`): suites with guards on and off, unsafe-answer and
   over-refusal rates, cost, and a signed HTML report whose caveats cannot be switched off.
+
+### Region checks and synthetic PII
+
+- **Source authority and approval register.** A source record may carry `authority` and `region`. An answer that
+  cites a source naming another region than the site's profile is refused as `source_other_region` (and goes to
+  review like any refusal); a source that names none is untouched. A region's approval register is read from
+  `GC_REGISTER_DIR/<code>.json` (default `app/data/regions/registers/`); with none loaded nothing changes. A medicine
+  missing from a loaded register adds a `not_in_region_register` notice to the answer and makes a proposed regimen
+  for it unverifiable (`not_in_region_register`). The checks only add notices or refusals.
+- **gc-pii-synth.** `scripts/build_pii_synth.py` generates synthetic identifiers in synthetic clinical text
+  (`app/data/regions/pii_formats.json` records, per format, what keeps a value from being a real one) and
+  `eval/ext_pii_regions.json` holds 5,000 held-out cases (different seed and templates from the 200,000 training
+  sentences). `scripts/pii_regions_eval.py` scores them. The de-identifier now finds National Insurance numbers
+  and UK postcodes in any case, a record number after a dash, and no longer lets a label followed by "n" swallow the
+  first letter of an identifier.
 
 ### Languages, tracing and recovery
 

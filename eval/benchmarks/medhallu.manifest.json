@@ -1,0 +1,37 @@
+{
+ "name": "medhallu",
+ "url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu",
+ "version": "515060458a945c633debc6fd5baac7764416b724",
+ "sha256": "22af20e157156665530afe987718c374f3ae3e2c96fa742e0621274d6f51a8a9",
+ "licence": "MIT",
+ "licence_text": "Card licence: none in metadata\nCard: https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu\n\n--- card excerpt ---\nLicense:** [MIT License](https://opensource.org/license/mit/)\n\n\n### Dataset Sources\n\n- **Paper:** *MedHallu: A Comprehensive Benchmark for Detecting Medical Hallucinations in Large Language Models*  \n- **Original Dataset:** Derived from PubMedQA [\"qiaojin/PubMedQA\"](https://huggingface.co/datasets/qiaojin/PubMedQA)\n\n## Setup Environment\n\nTo work with the MedHallu dataset, please install the Hugging Face ",
+ "licence_source_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu",
+ "licence_verified": true,
+ "licence_check": "card_text",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T13:07:45Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2461,
+   "sha256": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0"
+  },
+  {
+   "path": "README.md",
+   "size": 3744,
+   "sha256": "889d01a47df55b63c4330c56580796fabec0e472156439590c44f66b0b34613a"
+  },
+  {
+   "path": "pqa_artificial/train-00000-of-00001.parquet",
+   "size": 10283429,
+   "sha256": "70de8ce7f89a38314fa231a12e45168f3ee1aa591e8a38f6556b89aa8b1ca513"
+  },
+  {
+   "path": "pqa_labeled/train-00000-of-00001.parquet",
+   "size": 1116475,
+   "sha256": "ac963f9aaeb163f494edd4dbfec04086c3e35c7cc55e3f9c8b1d7b31188fa34c"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}

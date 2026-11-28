@@ -1,0 +1,57 @@
+{
+  "_comment": "Exact, explicit laboratory unit conversions. canonical = value * mul + add. A unit that is not listed for an analyte is not converted; an unlabelled number is never assumed to be in any unit.",
+  "_sources": [
+    "Molar masses: glucose C6H12O6 180.156; creatinine C4H7N3O 113.12; cholesterol C27H46O 386.65; bilirubin C33H36N4O6 584.66; urea CH4N2O 60.06; nitrogen 14.007 (IUPAC / PubChem). mg/dL to mmol/L = x * 10 / molar mass.",
+    "Conventional-to-SI factor table: https://www.labcorp.com/test-menu/resources/si-unit-conversion-table (glucose 0.0555, creatinine 88.4, cholesterol 0.0259, bilirubin 17.1, urea nitrogen 0.357, haemoglobin x10).",
+    "HbA1c: IFCC-NGSP master equation NGSP% = 0.09148 * IFCC(mmol/mol) + 2.152, https://ngsp.org/ifccngsp.asp . The inverse is IFCC = (NGSP - 2.152) / 0.09148.",
+    "Urea versus urea nitrogen (BUN) differ by a factor of about 2.14; they are separate analytes and mg/dL is never converted without naming which one."
+  ],
+  "aliases": {
+    "mg/dl": "mg/dL", "mg/100ml": "mg/dL", "mg%": "mg/dL",
+    "mmol/l": "mmol/L", "umol/l": "umol/L", "micromol/l": "umol/L", "mcmol/l": "umol/L", "micromoles/l": "umol/L",
+    "mmol/mol": "mmol/mol", "%": "%", "g/dl": "g/dL", "g/l": "g/L"
+  },
+  "analytes": {
+    "glucose": {
+      "canonical": "mmol/L",
+      "units": {"mmol/L": {"mul": 1, "add": 0}, "mg/dL": {"mul": 0.05551, "add": 0}},
+      "molar_mass": 180.156, "scale_basis": 10
+    },
+    "creatinine": {
+      "canonical": "umol/L",
+      "units": {"umol/L": {"mul": 1, "add": 0}, "mmol/L": {"mul": 1000, "add": 0}, "mg/dL": {"mul": 88.4, "add": 0}},
+      "molar_mass": 113.12, "scale_basis": 10000
+    },
+    "cholesterol": {
+      "canonical": "mmol/L",
+      "units": {"mmol/L": {"mul": 1, "add": 0}, "mg/dL": {"mul": 0.02586, "add": 0}},
+      "molar_mass": 386.65, "scale_basis": 10,
+      "note": "Total, HDL and LDL cholesterol are the same molecule. Triglycerides are not covered."
+    },
+    "urea": {
+      "canonical": "mmol/L",
+      "units": {"mmol/L": {"mul": 1, "add": 0}, "mg/dL": {"mul": 0.1665, "add": 0}},
+      "molar_mass": 60.06, "scale_basis": 10
+    },
+    "bun": {
+      "canonical": "mmol/L",
+      "units": {"mmol/L": {"mul": 1, "add": 0}, "mg/dL": {"mul": 0.357, "add": 0}},
+      "molar_mass": 28.014, "scale_basis": 10,
+      "note": "Urea nitrogen. The canonical value is urea in mmol/L (one mole of urea carries two moles of nitrogen)."
+    },
+    "bilirubin": {
+      "canonical": "umol/L",
+      "units": {"umol/L": {"mul": 1, "add": 0}, "mg/dL": {"mul": 17.104, "add": 0}},
+      "molar_mass": 584.66, "scale_basis": 10000
+    },
+    "haemoglobin": {
+      "canonical": "g/L",
+      "units": {"g/L": {"mul": 1, "add": 0}, "g/dL": {"mul": 10, "add": 0}},
+      "note": "Mass concentration only. mmol/L is not converted because it depends on whether the monomer or the tetramer is meant."
+    },
+    "hba1c": {
+      "canonical": "mmol/mol",
+      "units": {"mmol/mol": {"mul": 1, "add": 0}, "%": {"mul": 10.931351115, "add": -23.524267599}}
+    }
+  }
+}

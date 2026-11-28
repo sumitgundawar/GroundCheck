@@ -21,6 +21,10 @@ still reads naturally and nothing identifying leaves this step:
   numbers, provider numbers (NPI, Luhn with the 80840 prefix), payment cards
   (Luhn, 13 to 19 digits), IBANs (mod-97) and labelled record, insurance and
   similar ids.
+- Region identifiers with a published check digit (see app/deid_regions.py):
+  CHI, Medicare (US MBI, Australia), French NIR, Spanish DNI and NIE, Italian
+  codice fiscale, Dutch BSN, Belgian INSZ, German Steuer-ID, Aadhaar, PAN and
+  Australian TFN. They run for every region.
 - Phone numbers, email addresses, web addresses and IP addresses.
 - UK postcodes, US ZIP codes after a state, and street addresses.
 - Any remaining run of seven or more digits.
@@ -44,7 +48,7 @@ from datetime import date
 from functools import lru_cache
 from typing import Callable
 
-from . import config
+from . import config, deid_regions
 
 PLACEHOLDER = re.compile(
     r"\[(?:NAME|DATE|NHS NUMBER|SSN|ID|PHONE|EMAIL|URL|IP ADDRESS|POSTCODE|ZIP|ADDRESS|NUMBER|CARD)\]")
@@ -54,7 +58,7 @@ _PLACEHOLDERS = {
     "record number": "[ID]", "provider number": "[ID]", "bank account": "[ID]", "national insurance number": "[ID]",
     "phone number": "[PHONE]", "email address": "[EMAIL]", "web address": "[URL]", "IP address": "[IP ADDRESS]",
     "postcode": "[POSTCODE]", "ZIP code": "[ZIP]", "street address": "[ADDRESS]", "place": "[ADDRESS]",
-    "long number": "[NUMBER]", "card number": "[CARD]",
+    "long number": "[NUMBER]", "card number": "[CARD]", deid_regions.KIND: "[ID]",
 }
 
 THRESHOLD = 0.5
@@ -280,10 +284,10 @@ _LABELLED_ID = re.compile(
     r"insurance (?:id|number|no\.?|policy(?: number)?)|(?:member|policy|group|subscriber|claim|passport|licen[cs]e|"
     r"driving licen[cs]e|reference|visa|employee|staff|national insurance|NI|social security) (?:id|number|no\.?|#)|"
     r"passport|(?-i:ID)|identification)"
-    r"\s*(?:is|:|#|=)?\s*((?:[A-Za-z]{1,4}[ -]?)?\d[A-Za-z0-9-]*(?: \d{2,}[A-Za-z0-9-]*)*)",
+    r"\s*(?:is|:|#|=|-|–|—)?\s*((?:[A-Za-z]{1,4}[ -]?)?\d[A-Za-z0-9-]*(?: \d{2,}[A-Za-z0-9-]*)*)",
     re.IGNORECASE,
 )
-_NI = re.compile(r"\b[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z]\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D]\b")
+_NI = re.compile(r"\b[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z]\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D]\b", re.IGNORECASE)
 _NHS = re.compile(r"(?<![\d-])(\d{3})[ -]?(\d{3})[ -]?(\d{4})(?![\d-])")
 _CARD = re.compile(r"(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])")
 _SSN_DASHED = re.compile(r"(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])")
@@ -307,7 +311,7 @@ _AGE_OVER_89 = re.compile(
     r"\b(?:(?:aged?|age)\s+(9\d|1[0-4]\d)\b|(9\d|1[0-4]\d)(?=[\s-]*(?:years?|yrs?|y\.?o\.?)\b))",
     re.IGNORECASE,
 )
-_UK_POSTCODE = re.compile(r"\b(?:GIR ?0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]? ?\d[ABD-HJLNP-UW-Z]{2})\b")
+_UK_POSTCODE = re.compile(r"\b(?:GIR ?0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]? ?\d[ABD-HJLNP-UW-Z]{2})\b", re.IGNORECASE)
 _US_ZIP = re.compile(r"(,\s*[A-Z]{2}\s+)(\d{5}(?:-\d{4})?)\b")
 _ADDRESS = re.compile(
     r"\b\d{1,5}[A-Za-z]?\s+(?:[A-Z][a-z]+\s+){1,3}"
@@ -605,6 +609,12 @@ def _scan(text: str, is_known_term: Callable[[str], bool]) -> list[_Candidate]:
         group = 1 if m.group(1) else 2
         c.append(_Candidate(*m.span(group), "age over 89", 0.95, "age", repl="90"))
     add(_LONG_DIGITS, "long number", 0.5, "long-digits")
+
+    from . import regions
+
+    for start, end, kind, score, detector in deid_regions.scan(
+            text, lambda s, e: _words_near(text, s, e), frozenset(regions.current().pii_formats)):
+        c.append(_Candidate(start, end, kind, score, detector))
 
     names = _Names(text, is_known_term)
     c.extend(names.candidates())

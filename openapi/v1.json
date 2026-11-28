@@ -39,6 +39,14 @@
             "title": "Llm Used",
             "type": "boolean"
           },
+          "notices": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "title": "Notices",
+            "type": "array"
+          },
           "outcome": {
             "default": "refused",
             "enum": [
@@ -86,7 +94,9 @@
                   "patient_unsafe",
                   "unsupported_language",
                   "proposal_unverifiable",
-                  "source_conflict"
+                  "source_conflict",
+                  "source_other_region",
+                  "not_in_region_register"
                 ],
                 "type": "string"
               },
@@ -343,6 +353,32 @@
           }
         },
         "title": "Explanation",
+        "type": "object"
+      },
+      "Notice": {
+        "description": "Something to know about an answer that did not stop it. `code` is stable,\n`message` is English prose and `params` carries the values for localised text.",
+        "properties": {
+          "code": {
+            "const": "not_in_region_register",
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Params",
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Notice",
         "type": "object"
       },
       "PatientContext": {
@@ -737,6 +773,11 @@
             "title": "Above Gate",
             "type": "boolean"
           },
+          "authority": {
+            "default": "",
+            "title": "Authority",
+            "type": "string"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -750,6 +791,11 @@
             "default": 0,
             "title": "Rank",
             "type": "integer"
+          },
+          "region": {
+            "default": "",
+            "title": "Region",
+            "type": "string"
           },
           "score": {
             "title": "Score",

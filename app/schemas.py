@@ -25,7 +25,7 @@ ReasonCode = Literal[
     "population_not_covered", "stated_value_unsupported", "form_unsupported",
     "limit_not_stated", "combination_forbidden", "insufficient_context",
     "claim_ungrounded", "dose_unsupported", "patient_unsafe", "unsupported_language", "proposal_unverifiable",
-    "source_conflict",
+    "source_conflict", "source_other_region", "not_in_region_register",
 ]
 
 
@@ -126,6 +126,8 @@ class Source(BaseModel):
     kind: str = "condition"
     rank: int = 0
     above_gate: bool = True
+    authority: str = ""
+    region: str = ""
 
 
 class ClaimSupport(BaseModel):
@@ -200,6 +202,15 @@ class ProposalCheck(BaseModel):
     drug: str | None = None
 
 
+class Notice(BaseModel):
+    """Something to know about an answer that did not stop it. `code` is stable,
+    `message` is English prose and `params` carries the values for localised text."""
+
+    code: Literal["not_in_region_register"]
+    message: str
+    params: dict = {}
+
+
 class AskResponse(BaseModel):
     decision: Decision
     # `decision` collapses "refused after checking" and "never checked" into
@@ -221,6 +232,7 @@ class AskResponse(BaseModel):
     redaction: Redaction = Redaction()
     proposal_check: ProposalCheck | None = None
     reason_params: dict = {}
+    notices: list[Notice] = []
 
 
 # --- The structured output the LLM is required to return -------------------

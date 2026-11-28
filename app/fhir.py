@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from . import config, fhir_profiles
+from . import config, fhir_profiles, regions
 from .schemas import PatientContext
 
 LOINC = "http://loinc.org"
@@ -212,11 +212,8 @@ def _quantity(kind: str, obs: dict) -> float | None:
         return None
     u = unit.lower().replace("μ", "u").replace("µ", "u").replace(" ", "")
     if kind == "creatinine":
-        if u == "mg/dl":
-            return round(value * 88.42, 1)
-        if u == "mmol/l":
-            return round(value * 1000, 1)
-        return float(value) if u in ("umol/l", "micromol/l") else None
+        converted = regions.convert_lab("creatinine", value, unit)
+        return None if converted is None else round(converted, 1)
     if kind == "weight":
         if u in ("kg",):
             return float(value)

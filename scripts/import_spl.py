@@ -62,6 +62,8 @@ SECTIONS = {
     "34076-0": "Information for Patients",
 }
 IGNORED_CODES = {"48780-1", "51945-4", "34093-5", "42229-5"}   # listing data, package label, references, unclassified
+# Real labels put numbered sub-sections (2.1, 5.3 ...) under a known section as "unclassified"; they are kept there.
+NESTED_KEPT_CODES = {"42229-5"}
 
 
 class SplError(ValueError):
@@ -471,7 +473,7 @@ def _heading(section: ET.Element, parent_code: str) -> tuple[str, str]:
 def _walk_sections(section: ET.Element, parent: str, out: list[LabelSection], parent_code: str = "",
                    top: str = "") -> None:
     code, name = _heading(section, parent_code)
-    if code in IGNORED_CODES:
+    if code in IGNORED_CODES and not (code in NESTED_KEPT_CODES and parent):
         return
     heading = f"{parent}: {name}" if parent and name else (name or parent or "Other")
     text_el = _child(section, "text")

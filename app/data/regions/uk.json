@@ -1,0 +1,56 @@
+{
+  "code": "UK",
+  "name": "United Kingdom",
+  "_sources": [
+    "Drug names: see the header of synonyms.tsv (RxNorm, WHO INN, USAN, BAN).",
+    "Laboratory units: see units.json.",
+    "Identifier formats: see the header of app/deid_regions.py.",
+    "This file records settings a deployment may choose and makes no legal or regulatory claim."
+  ],
+  "drug_synonyms": "synonyms.tsv",
+  "preferred_names": {
+    "acetaminophen": "paracetamol",
+    "epinephrine": "adrenaline",
+    "norepinephrine": "noradrenaline",
+    "albuterol": "salbutamol",
+    "meperidine": "pethidine",
+    "glyburide": "glibenclamide",
+    "rifampin": "rifampicin",
+    "isoproterenol": "isoprenaline",
+    "cyclosporine": "ciclosporin",
+    "acyclovir": "aciclovir",
+    "metaproterenol": "orciprenaline",
+    "torsemide": "torasemide",
+    "frusemide": "furosemide",
+    "amoxycillin": "amoxicillin",
+    "lignocaine": "lidocaine",
+    "furosemide": "furosemide"
+  },
+  "lab_units": {
+    "glucose": "mmol/L",
+    "creatinine": "umol/L",
+    "hba1c": "mmol/mol",
+    "cholesterol": "mmol/L",
+    "urea": "mmol/L",
+    "bilirubin": "umol/L",
+    "haemoglobin": "g/L"
+  },
+  "date_order": "DMY",
+  "decimal_separator": ".",
+  "pii_formats": [
+    "nhs_number",
+    "chi_number",
+    "hc_number",
+    "ni_number",
+    "uk_postcode",
+    "iban"
+  ],
+  "source_authority": [
+    "MHRA SmPC",
+    "eMC SmPC",
+    "BNF (licensed, customer-supplied)",
+    "dm+d"
+  ],
+  "approval_register": "dm+d",
+  "claim_wording": "supports region profiles (UK)"
+}

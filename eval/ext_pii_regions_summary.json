@@ -1,0 +1,233 @@
+{
+ "dataset": "eval/ext_pii_regions.json",
+ "notice": "synthetic identifiers in synthetic text",
+ "seed": 777001,
+ "cases": 5000,
+ "negatives": {
+  "n": 869,
+  "touched": 6,
+  "long_digit_n": 131,
+  "long_digit_touched": 88
+ },
+ "negative_false_positive_rate": 0.0069,
+ "per_format": {
+  "au_medicare": {
+   "n": 225,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.9867,
+   "basis": "random_valid"
+  },
+  "au_tfn": {
+   "n": 211,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.9953,
+   "basis": "random_valid"
+  },
+  "be_insz": {
+   "n": 231,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "chi_number": {
+   "n": 218,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.2523,
+   "basis": "random_valid"
+  },
+  "de_idnr": {
+   "n": 223,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "es_dni": {
+   "n": 225,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "es_nie": {
+   "n": 220,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "fr_nir": {
+   "n": 224,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "hc_number": {
+   "n": 223,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.0,
+   "basis": "random_valid"
+  },
+  "iban": {
+   "n": 214,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "constructed_unissued"
+  },
+  "in_aadhaar": {
+   "n": 216,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.1991,
+   "basis": "reserved_unissued"
+  },
+  "in_pan": {
+   "n": 225,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "it_codice_fiscale": {
+   "n": 217,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "mbi": {
+   "n": 221,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "mrn": {
+   "n": 217,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.9862,
+   "basis": "constructed_unissued"
+  },
+  "nhs_number": {
+   "n": 224,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "reserved_unissued"
+  },
+  "ni_number": {
+   "n": 231,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "reserved_unissued"
+  },
+  "nl_bsn": {
+   "n": 224,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.9911,
+   "basis": "random_valid"
+  },
+  "npi": {
+   "n": 216,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.9352,
+   "basis": "reserved_unissued"
+  },
+  "ssn": {
+   "n": 227,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.0,
+   "basis": "reserved_unissued"
+  },
+  "uk_postcode": {
+   "n": 226,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  }
+ },
+ "per_kind": {
+  "DATE": {
+   "n": 1370,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0
+  },
+  "EMAIL": {
+   "n": 923,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0
+  },
+  "ID": {
+   "n": 3981,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.8538,
+   "basis": "constructed_unissued"
+  },
+  "NAME": {
+   "n": 4000,
+   "covered": 0.9107,
+   "found": 0.919,
+   "kind": 0.919
+  },
+  "NHS NUMBER": {
+   "n": 224,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "reserved_unissued"
+  },
+  "PHONE": {
+   "n": 915,
+   "covered": 0.9967,
+   "found": 1.0,
+   "kind": 0.9923
+  },
+  "POSTCODE": {
+   "n": 226,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 1.0,
+   "basis": "random_valid"
+  },
+  "SSN": {
+   "n": 227,
+   "covered": 1.0,
+   "found": 1.0,
+   "kind": 0.0,
+   "basis": "reserved_unissued"
+  }
+ },
+ "by_basis": {
+  "constructed_unissued": {
+   "n": 431,
+   "covered": 1.0
+  },
+  "random_valid": {
+   "n": 3113,
+   "covered": 1.0
+  },
+  "reserved_unissued": {
+   "n": 1114,
+   "covered": 1.0
+  }
+ },
+ "target_covered": 0.97,
+ "formats_below_target": {},
+ "targets_met": true
+}

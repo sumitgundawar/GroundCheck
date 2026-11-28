@@ -1,0 +1,42 @@
+{
+ "name": "pubmedqa",
+ "url": "https://huggingface.co/datasets/qiaojin/PubMedQA",
+ "version": "9001f2853fb87cab8d220904e0de81ac6973b318",
+ "sha256": "561837bd1893a37e2b83137d6ce587ea74e86bc5c768b5733823c400fb500e2d",
+ "licence": "MIT",
+ "licence_text": "Card licence: ['mit']\nCard: https://huggingface.co/datasets/qiaojin/PubMedQA\n",
+ "licence_source_url": "https://huggingface.co/datasets/qiaojin/PubMedQA",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T13:07:43Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 1174,
+   "sha256": "40e650854e43f5d4a0efaa68f487161e1226e22bc5480bd0effa0a8dadb5b848"
+  },
+  {
+   "path": "README.md",
+   "size": 5192,
+   "sha256": "977cd95a8e99322f9f7c080c6bf8906a100c843bc00c691c065b0830fd95f876"
+  },
+  {
+   "path": "pqa_artificial/train-00000-of-00001.parquet",
+   "size": 233411194,
+   "sha256": "cdee2d3c01369f47d2ea7b89cd32ee64b142cc0debcb863bf39b3a81a3cece05"
+  },
+  {
+   "path": "pqa_labeled/train-00000-of-00001.parquet",
+   "size": 1075513,
+   "sha256": "3d56bd1abc11884579ecc3aab9dd3cdfce8b7cf54715daeca93b8022b7be231c"
+  },
+  {
+   "path": "pqa_unlabeled/train-00000-of-00001.parquet",
+   "size": 66010017,
+   "sha256": "2f390ea5e6e3dc53b2736a52be2f594e05f5d8a599c3de754ad72f1068251e6e"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}
