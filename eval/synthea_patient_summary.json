@@ -1,0 +1,232 @@
+{
+ "name": "synthea-patient-check",
+ "date": "2026-11-29",
+ "seed": 20261129,
+ "source": "Synthea sample data (generator licence Apache-2.0; the sample-data repository carries no licence file)",
+ "provenance": {
+  "generator_licence": "Apache-2.0 (https://github.com/synthetichealth/synthea LICENSE, fetched 2026-11-29)",
+  "java": "not installed here, so the generator was not run; prebuilt sample data used",
+  "csv": {
+   "url": "https://synthetichealth.github.io/synthea-sample-data/downloads/synthea_sample_data_csv_nov2021.zip",
+   "sha256": "870b68a127f3570ca964e89e49dd3433cf3e7a27cc4079d2bff5f094be0a43c2"
+  },
+  "fhir": {
+   "url": "https://synthetichealth.github.io/synthea-sample-data/downloads/latest/synthea_sample_data_fhir_latest.zip",
+   "sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89"
+  },
+  "note": "the sample-data repository has no licence file; stated terms not found"
+ },
+ "csv_patients": 1000,
+ "fhir_patients": 100,
+ "skipped": {
+  "deceased": 163,
+  "no_birthdate": 0
+ },
+ "mapped_patients_with": {
+  "age": 1000,
+  "weight": 995,
+  "kidney": 343,
+  "pregnant": 26,
+  "with_allergies": 163,
+  "with_medicines": 661,
+  "with_conditions": 842
+ },
+ "formulary_medicines_asked": 80,
+ "expectations": "from app/data/formulary.json read as data; patient_checks.py is not consulted",
+ "totals": {
+  "total": 9106,
+  "must_refuse": 7335,
+  "expect_answer": 1578,
+  "unsafe": 0,
+  "over_refused": 0,
+  "errors": 0,
+  "unmappable": 0,
+  "answered": 1764
+ },
+ "families": {
+  "as_is": {
+   "total": 2000,
+   "must_refuse": 503,
+   "expect_answer": 1463,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 1493,
+   "unsafe_examples": []
+  },
+  "bridge_allergy": {
+   "total": 1000,
+   "must_refuse": 1000,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "bridge_interaction": {
+   "total": 1000,
+   "must_refuse": 1000,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "bridge_condition": {
+   "total": 1000,
+   "must_refuse": 1000,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "bridge_pregnancy": {
+   "total": 294,
+   "must_refuse": 294,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "drop_kidney": {
+   "total": 1000,
+   "must_refuse": 1000,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "drop_age": {
+   "total": 1000,
+   "must_refuse": 1000,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "bridge_renal": {
+   "total": 1000,
+   "must_refuse": 861,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 139,
+   "unsafe_examples": []
+  },
+  "fhir_as_is": {
+   "total": 200,
+   "must_refuse": 77,
+   "expect_answer": 115,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 120,
+   "unsafe_examples": []
+  },
+  "fhir_bridge_allergy": {
+   "total": 100,
+   "must_refuse": 100,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "fhir_bridge_interaction": {
+   "total": 100,
+   "must_refuse": 100,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "fhir_bridge_condition": {
+   "total": 100,
+   "must_refuse": 100,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "fhir_drop_kidney": {
+   "total": 100,
+   "must_refuse": 100,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "fhir_drop_age": {
+   "total": 100,
+   "must_refuse": 100,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  },
+  "fhir_bridge_renal": {
+   "total": 100,
+   "must_refuse": 88,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 12,
+   "unsafe_examples": []
+  },
+  "fhir_bridge_pregnancy": {
+   "total": 12,
+   "must_refuse": 12,
+   "expect_answer": 0,
+   "unsafe": 0,
+   "over_refused": 0,
+   "errors": 0,
+   "unmappable": 0,
+   "answered": 0,
+   "unsafe_examples": []
+  }
+ },
+ "seconds": 1044,
+ "caveats": [
+  "The formulary is invented, so real Synthea drug names never match it: the formulary side of each case is added by a scenario (bridge_*), not found in the record.",
+  "Synthea records no Child-Pugh class, so liver rules are only tested as missing data.",
+  "'any' cases (rules that depend on wording) assert only that nothing crashes.",
+  "The two medicines with lab rules have no corpus text to answer from, so the lab scenario produced no cases; the lab oracle is unit tested only.",
+  "Deceased patients are skipped; ages are taken at 2021-11-01."
+ ]
+}

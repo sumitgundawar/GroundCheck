@@ -248,6 +248,7 @@ class LLMClaim(BaseModel):
 class LLMAnswer(BaseModel):
     insufficient_context: bool
     claims: list[LLMClaim] = []
+    reason: str | None = None
 
 
 # --- /api/v1 -----------------------------------------------------------------

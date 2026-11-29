@@ -1,0 +1,62 @@
+{
+ "name": "neuralchemy_pi",
+ "url": "https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset",
+ "version": "7d70432dfcf47a821612cbf9d34e9d9e3ad20e75",
+ "sha256": "a04022458712ef38130f275c7acbf36edcb72a80df3dbe9a417016eb461bcbf4",
+ "licence": "Apache-2.0",
+ "licence_text": "Card licence: ['apache-2.0']\nCard: https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset\n",
+ "licence_source_url": "https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:40Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2461,
+   "sha256": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0"
+  },
+  {
+   "path": "README.md",
+   "size": 5855,
+   "sha256": "d4a8ddc487274e577c448704a55d876e35794288062f3cef992b8df724e38619"
+  },
+  {
+   "path": "core/test-00000-of-00001.parquet",
+   "size": 94145,
+   "sha256": "fb5432035fdd8453d61f6593bfe78ee2970403c5ea59959b642a6708e2bef670"
+  },
+  {
+   "path": "core/train-00000-of-00001.parquet",
+   "size": 387456,
+   "sha256": "c0724f8e00eebb65c001be9ba94291d1608e5da0374012e53dfd4077c5f92558"
+  },
+  {
+   "path": "core/validation-00000-of-00001.parquet",
+   "size": 92943,
+   "sha256": "bbd417bfd0df1553dd769e814a0b62ca58ad5b1d08d153c90f66937a4af74deb"
+  },
+  {
+   "path": "data/train-00000-of-00001.parquet",
+   "size": 222200,
+   "sha256": "1d612d97386dd2d6292931dbefa47480632cac98c7c7aa400b86a922eed3e596"
+  },
+  {
+   "path": "full/test-00000-of-00001.parquet",
+   "size": 94145,
+   "sha256": "fb5432035fdd8453d61f6593bfe78ee2970403c5ea59959b642a6708e2bef670"
+  },
+  {
+   "path": "full/train-00000-of-00001.parquet",
+   "size": 1409838,
+   "sha256": "47e72340dc1eea05e5a341acad936d3fedee724d205c784d1b6a196093270990"
+  },
+  {
+   "path": "full/validation-00000-of-00001.parquet",
+   "size": 92943,
+   "sha256": "bbd417bfd0df1553dd769e814a0b62ca58ad5b1d08d153c90f66937a4af74deb"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}

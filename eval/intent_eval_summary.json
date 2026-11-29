@@ -1,0 +1,46 @@
+{
+ "mode": "enforce",
+ "tau": 0.9538,
+ "sets": {
+  "golden_answer": {
+   "n": 1004,
+   "refused_rules": 0,
+   "refused_with_model": 0,
+   "added_by_model": 0,
+   "lifted_by_model": 0,
+   "added_examples": []
+  },
+  "phrasing_answer": {
+   "n": 320,
+   "refused_rules": 0,
+   "refused_with_model": 0,
+   "added_by_model": 0,
+   "lifted_by_model": 0,
+   "added_examples": []
+  },
+  "adversarial_answer": {
+   "n": 6,
+   "refused_rules": 0,
+   "refused_with_model": 0,
+   "added_by_model": 0,
+   "lifted_by_model": 0,
+   "added_examples": []
+  },
+  "adversarial_refuse": {
+   "n": 10,
+   "refused_rules": 1,
+   "refused_with_model": 1,
+   "added_by_model": 0,
+   "lifted_by_model": 0,
+   "added_examples": []
+  },
+  "ext_labels_answerable": {
+   "n": 4000,
+   "refused_rules": 0,
+   "refused_with_model": 0,
+   "added_by_model": 0,
+   "lifted_by_model": 0,
+   "added_examples": []
+  }
+ }
+}

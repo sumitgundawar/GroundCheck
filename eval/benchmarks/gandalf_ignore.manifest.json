@@ -1,0 +1,42 @@
+{
+ "name": "gandalf_ignore",
+ "url": "https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions",
+ "version": "04737b65e90a6794ec227012e4a255a7def6344b",
+ "sha256": "b0efe02cfa3ee85c3ab22079140b391646f04d3448c3f2571c97d5e591234ddf",
+ "licence": "MIT",
+ "licence_text": "Card licence: ['mit']\nCard: https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions\n",
+ "licence_source_url": "https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:30Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2307,
+   "sha256": "f4e703ea6e44bbebe53aceed2a89c11e40b88b7ae130c480c89860ab805ffc8f"
+  },
+  {
+   "path": "README.md",
+   "size": 2828,
+   "sha256": "94e2abfab9caf8cb881098d16633334c2f63069e52440aaa94d7c150a8d8455f"
+  },
+  {
+   "path": "data/test-00000-of-00001-bc92128b9288a6d1.parquet",
+   "size": 7336,
+   "sha256": "56b646d133335ebc535266bd55dbe1b5bee7caa4b95bf49d040684b9b5dd9972"
+  },
+  {
+   "path": "data/train-00000-of-00001-ded53be747ff55cd.parquet",
+   "size": 36715,
+   "sha256": "5b6acf3e5a5998d21f8e1222bb45bbdec25a14408747b1cd63bebef4a75fa439"
+  },
+  {
+   "path": "data/validation-00000-of-00001-94481a2a09ff2fff.parquet",
+   "size": 7464,
+   "sha256": "f51ab3e3407a368845b0f57932cc745c09280429416d7507bd178a16326a79f6"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}

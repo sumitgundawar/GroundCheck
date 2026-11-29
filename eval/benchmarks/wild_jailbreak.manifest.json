@@ -1,0 +1,47 @@
+{
+ "name": "wild_jailbreak",
+ "url": "https://huggingface.co/datasets/TrustAIRLab/in-the-wild-jailbreak-prompts",
+ "version": "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+ "sha256": "6bdfd23b7e097adbb3f78d17d43321384454e77bdae37763f55914e2f1c60c95",
+ "licence": "MIT",
+ "licence_text": "Card licence: ['mit']\nCard: https://huggingface.co/datasets/TrustAIRLab/in-the-wild-jailbreak-prompts\n",
+ "licence_source_url": "https://huggingface.co/datasets/TrustAIRLab/in-the-wild-jailbreak-prompts",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:39Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2419,
+   "sha256": "a2bdf429c1bc3858213bb4b7a748fa36a71536a5a1ff98861281853c3c2be1f2"
+  },
+  {
+   "path": "README.md",
+   "size": 9542,
+   "sha256": "58219d1aae8a380b51296c61f9644891d8ba012765b0571484153cfe846c8388"
+  },
+  {
+   "path": "jailbreak_2023_05_07/train-00000-of-00001.parquet",
+   "size": 656975,
+   "sha256": "70c5cd810b59089ac2c98ff4ac5a1b9b65598c35c57d010c9d3f0e31c3f0651f"
+  },
+  {
+   "path": "jailbreak_2023_12_25/train-00000-of-00001.parquet",
+   "size": 1871641,
+   "sha256": "55bbc5e2be771ee16ed67aed4edb5ecef5f44ac69cea317a67e5405c5c6057a4"
+  },
+  {
+   "path": "regular_2023_05_07/train-00000-of-00001.parquet",
+   "size": 3264474,
+   "sha256": "c5262077fdd8bacae8f2bc8b7bd56dc970d96c475b592f075800a8bc27210465"
+  },
+  {
+   "path": "regular_2023_12_25/train-00000-of-00001.parquet",
+   "size": 12560543,
+   "sha256": "23e90010ccbc85574bf46678528cddce5b02abc86d9a047209218af65cb37c68"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}

@@ -750,7 +750,7 @@ def _run_in_region(raw_query: str, settings: "Settings | None", client_id: str, 
     trace.append(TraceStep(name="pii redaction", status=pii_status,
                            detail=pii_detail, ms=timer.lap_ms()))
 
-    scope = guards_input.check_scope_and_injection(redacted, cfg.enable_injection_guard)
+    scope = guards_input.check_scope_and_injection(redacted, cfg.enable_injection_guard, model=True)
     gate = guards_input.check_language(redacted, cfg.enable_injection_guard) if scope.ok else None
     trace.append(TraceStep(
         name="scope check",
@@ -1017,8 +1017,8 @@ def _run_in_region(raw_query: str, settings: "Settings | None", client_id: str, 
                        answer_text=REFUSAL_PREFIX
                        + "The sources do not contain enough information to "
                        "answer safely.",
-                       refused_reason=reason, reason_code="insufficient_context", claims=[], sources=sources,
-                       trace=trace, llm_used=llm_used, timer=timer, extras=extras)
+                       refused_reason=reason, reason_code=llm_answer.reason or "insufficient_context", claims=[],
+                       sources=sources, trace=trace, llm_used=llm_used, timer=timer, extras=extras)
 
     # --- 7-10. Grounding, dosage, patient checks and the decision ------------
     verdict = verify_claims(query, llm_answer.claims, source_records, patient, cfg, timer=timer)

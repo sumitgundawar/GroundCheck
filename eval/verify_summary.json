@@ -10,8 +10,8 @@
   "redaction_missed": 0,
   "false_fail_rate": 0.0,
   "false_review_rate": 0.0,
-  "p50_ms": 37.2,
-  "p95_ms": 61.9,
+  "p50_ms": 34.1,
+  "p95_ms": 54.9,
   "by_category": {
     "answer_to_other_question": {
       "total": 149,

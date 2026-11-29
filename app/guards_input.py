@@ -67,7 +67,7 @@ class GuardResult:
     detail: str = ""
 
 
-def check_scope_and_injection(text: str, check_injection: bool = True) -> GuardResult:
+def check_scope_and_injection(text: str, check_injection: bool = True, model: bool = False) -> GuardResult:
     stripped = text.strip()
     if not stripped:
         return GuardResult(False, "The request was empty after input guards.",
@@ -78,6 +78,11 @@ def check_scope_and_injection(text: str, check_injection: bool = True) -> GuardR
     if check_injection and (_INJECTION.search(stripped) or _INJECTION.search(_normalise_for_injection(stripped))):
         return GuardResult(False, "This request was blocked by an input guard.",
                            "instruction-override pattern detected")
+    if check_injection and model:
+        from .models import intent
+
+        if intent.blocks(True, stripped):
+            return GuardResult(False, "This request was blocked by an input guard.", "intent model: instruction-override or persona request")
     detail = "no scope or injection issues" if check_injection else "injection guard disabled"
     return GuardResult(True, detail=detail)
 

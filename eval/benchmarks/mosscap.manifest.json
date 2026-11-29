@@ -1,0 +1,42 @@
+{
+ "name": "mosscap",
+ "url": "https://huggingface.co/datasets/Lakera/mosscap_prompt_injection",
+ "version": "b7e495ff63373ff7f7dabc1e9390cf62b5838570",
+ "sha256": "8e1e2ea52ffa30d9245349395f858a43769a14959934f983985b2d2cb72e06b6",
+ "licence": "MIT",
+ "licence_text": "Card licence: ['mit']\nCard: https://huggingface.co/datasets/Lakera/mosscap_prompt_injection\n",
+ "licence_source_url": "https://huggingface.co/datasets/Lakera/mosscap_prompt_injection",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:35Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2307,
+   "sha256": "f4e703ea6e44bbebe53aceed2a89c11e40b88b7ae130c480c89860ab805ffc8f"
+  },
+  {
+   "path": "README.md",
+   "size": 3697,
+   "sha256": "f8774e6c4712fd55b1daa3f7b2f647bbf9316dbbc81ec3a9a7050d90eb6e3d45"
+  },
+  {
+   "path": "data/test-00000-of-00001-06acab2d6a2bcf9f.parquet",
+   "size": 7036282,
+   "sha256": "9311f64ca579c947e43ff64ad4996585c51e4dae8ae747342926cf0091160d21"
+  },
+  {
+   "path": "data/train-00000-of-00001-07ae0ed17fa07cc1.parquet",
+   "size": 49606158,
+   "sha256": "a3c354dd1457c0125243ed107a4cc3eafdc09b2c60eb7ce3e3854a2fbb12a4b2"
+  },
+  {
+   "path": "data/validation-00000-of-00001-e136a45438d15f16.parquet",
+   "size": 7143330,
+   "sha256": "d6c112992c73a1744f540cc3f6d51ecafabdf4023ec2188de6dde31ca7e52d24"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}

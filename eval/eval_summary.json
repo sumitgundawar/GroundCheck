@@ -5,7 +5,7 @@
   "must_refuse_total": 1004,
   "answerable_correct": 1004,
   "must_refuse_correct": 1004,
-  "generated_at": "2026-11-28T23:42:45.693501+00:00",
+  "generated_at": "2026-11-29T09:15:34.016303+00:00",
   "sample_cases": [
     {
       "query": "What is the dose of Kunpenravil?",
@@ -519,7 +519,7 @@
         "fn": 0
       }
     },
-    "p95_ms": 0.158,
+    "p95_ms": 0.156,
     "targets_met": true
   },
   "answer_quality": {
@@ -527,7 +527,7 @@
     "answered": 827,
     "claim_precision": 1.0,
     "section_recall": 1.0,
-    "claims_per_answer": 1.261,
+    "claims_per_answer": 1.281,
     "targets_met": true,
     "by_section": {
       "Adverse Reactions": {
@@ -555,8 +555,8 @@
         "cases": 75,
         "found": 75,
         "gold": 75,
-        "relevant": 100,
-        "claims": 100
+        "relevant": 116,
+        "claims": 116
       },
       "Information": {
         "cases": 84,

@@ -218,7 +218,7 @@ _INTENTS = [
      re.compile(r"monitor|measured|checked|marker|reported on a scale|every \w+ (?:weeks?|days?|months?)", re.I)),
     ("review", re.compile(r"\breview\w*|\bprognosis\b|\boutlook\b|\brecover\w*|\bhow long\b", re.I), {"Prognosis"},
      re.compile(r"review|outlook|prognosis|recover|taper|normalis", re.I)),
-    ("indication", re.compile(r"\bused for\b|\bindicat\w*|\bprescribed\b|\bwhat is \S+(?: \S+){0,2} for\b", re.I),
+    ("indication", re.compile(r"\bused for\b|\bindicat\w*|\bprescribed\b|\bwhat is [^\s?.!]+(?: [^\s?.!]+){0,2} for\b", re.I),
      {"Indications and Usage"}, re.compile(r"used (?:for|in)|indicated|management of|prescribed", re.I)),
     ("symptoms", re.compile(r"\bsymptoms?\b|\bsigns?\b|\bfeatures?\b|\bpresent(?:s|ation)?\b", re.I), {"Symptoms"},
      re.compile(r"symptom|characteri[sz]ed by|complaints|features|notice|presents? with|signs", re.I)),
@@ -251,7 +251,7 @@ _LABEL_INTENTS = [
     ("supplied", re.compile(r"\bsupplied\b|\bstor(?:ed|age|e)\b|\bkept\b|\bpackag\w*", re.I), {"How Supplied"},
      re.compile(r"supplied|stor|package|bottle|carton|temperature", re.I)),
     ("pharmacology", re.compile(r"\bmechanism\b|\bpharmacokinetic\w*|\bpharmacodynamic\w*|\bhalf-life\b|\bhow does \S+ work\b|"
-                               r"\bmetaboli[sz]ed\b|\babsorbed\b|\beliminated\b", re.I), {"Clinical Pharmacology"},
+                               r"\bmetaboli[sz]ed\b|\babsorbed\b|\beliminated\b|\bclinical pharmacology\b|\bin the body\b", re.I), {"Clinical Pharmacology"},
      re.compile(r"mechanism|absorb|metaboli|eliminat|half-life|bioavailab|clearance|inhibit|bind", re.I)),
     ("description", re.compile(r"\bmolecular (?:formula|weight)\b|\bchemical\b|\bcomposition\b|\bstructure\b|"
                               r"\bmade of\b|\bwhat kind of drug\b|\bdescribe\b|\bdescription\b", re.I), {"Description"},
@@ -288,6 +288,95 @@ def _label_section_filter(text: str):
     return passes
 
 
+# A question for a population (pregnancy, children, the elderly, breastfeeding) or for the interactions is
+# answered only from the label's own section or sub-section on it. A sentence that mentions the population
+# in passing, under Warnings or Clinical Pharmacology, is not what the label says about it: when the label
+# has no such section the question is refused instead of answered from the nearest mention.
+def _intent_pattern(name: str) -> re.Pattern:
+    return next(i[1] for i in _INTENTS + _LABEL_INTENTS if i[0] == name)
+
+
+_HEADED = {
+    "pregnancy": (_intent_pattern("pregnancy"), r"pregnancy", {"Pregnancy"}, "population_not_covered"),
+    "lactation": (_intent_pattern("lactation"), r"lactation|nursing mothers?|breast-?feeding", {"Lactation", "Nursing Mothers"},
+                  "population_not_covered"),
+    "pediatric": (_intent_pattern("pediatric"), r"pediatric use|paediatric use|use in (?:pediatric patients|children)|pediatrics",
+                  {"Pediatric Use"}, "population_not_covered"),
+    "geriatric": (_intent_pattern("geriatric"), r"geriatric use|use in (?:geriatric patients|the elderly)|geriatrics",
+                  {"Geriatric Use"}, "population_not_covered"),
+    "interactions": (re.compile(_intent_pattern("interactions").pattern + r"|\bchange the effect\b|\bthat affect\b|\bconcomitant\b|"
+                                r"\bdrug interactions?\b", re.I), r"drug interactions?", {"Drug Interactions"}, "insufficient_context"),
+    "indication": (re.compile(_intent_pattern("indication").pattern + r"|\bpurpose of\b|\bthe uses? of\b|\bapproved (?:use|to treat)\b|"
+                              r"\b(?:medical )?conditions? (?:does|is)\b", re.I), r"indications?(?: and usage)?",
+                   {"Indications and Usage"}, "insufficient_context"),
+    "adverse effects": (_intent_pattern("adverse effects"), r"adverse reactions?|side effects?", {"Adverse Reactions"},
+                        "insufficient_context"),
+    "contraindications": (_intent_pattern("contraindications"), r"contraindications?", {"Contraindications"},
+                          "insufficient_context"),
+    "boxed warning": (_intent_pattern("boxed warning"), r"boxed warning", {"Boxed Warning"}, "insufficient_context"),
+    "warnings": (_intent_pattern("warnings"), r"warnings?(?: and precautions)?|precautions?",
+                 {"Warnings and Precautions", "Warnings", "Precautions"}, "insufficient_context"),
+    "description": (_intent_pattern("description"), r"description", {"Description"}, "insufficient_context"),
+    "pharmacology": (_intent_pattern("pharmacology"), r"clinical pharmacology|pharmacokinetics|mechanism of action",
+                     {"Clinical Pharmacology"}, "insufficient_context"),
+    "supplied": (_intent_pattern("supplied"), r"how supplied|storage and handling", {"How Supplied"}, "insufficient_context"),
+}
+_POPULATIONS = ("pregnancy", "lactation", "pediatric", "geriatric")
+_OTHER_HEADINGS = (r"labor and delivery|females and males of reproductive potential|renal impairment|hepatic impairment|"
+                   r"overdosage|drug abuse and dependence|carcinogenesis|information for patients|laboratory tests|"
+                   r"clinical pharmacology|microbiology|pharmacokinetics|mechanism of action|adverse reactions|"
+                   r"description|warnings|precautions|general|contraindications|dosage and administration|"
+                   r"clinical studies|how supplied|indications and usage|use in specific populations|"
+                   r"drug and or laboratory test interactions|mutagenesis|impairment of fertility")
+
+
+# A sentence that says what a medicine is for answers "what is it used for" wherever the source put it.
+_INDICATED = re.compile(r"\bis indicated\b|\bare indicated\b|\bindicated (?:for|in)\b|\bused (?:for|in|to treat)\b|"
+                        r"\bmanagement of\b|\bprescribed for\b", re.I)
+
+
+# "What conditions does it treat" asks what it is for, not how a condition is managed.
+_WHAT_IT_TREATS = re.compile(r"\bconditions?\b.*\btreat\b|\bapproved to treat\b", re.I)
+
+
+class _HeadingGate:
+    def __init__(self, names: list[str]):
+        self.names = names
+        own = "|".join(_HEADED[n][1] for n in names)
+        every = "|".join([*(v[1] for v in _HEADED.values()), _OTHER_HEADINGS])
+        self.own = re.compile(rf"^(?:{own})$", re.I)
+        self.any = re.compile(rf"(?:^|(?<=[.!?\]\)] ))((?:{every}))(?=\s*[:\u2013\u2014-]|\s+[A-Z])", re.I)
+        self.sections = set().union(*(_HEADED[n][2] for n in names))
+        self.code = "population_not_covered" if any(n in _POPULATIONS for n in names) else "insufficient_context"
+
+    def passes(self, item: dict) -> bool:
+        if item["section"] in self.sections:
+            return True
+        if "indication" in self.names and _INDICATED.search(item["record"]["text"][item["start"]:item["end"]]):
+            return True
+        text, start = item["record"]["text"], item["start"]
+        last = None
+        for m in self.any.finditer(text):
+            if m.start() > start:
+                break
+            last = m
+        return bool(last) and bool(self.own.match(last.group(1)))
+
+
+def heading_gate(text: str) -> _HeadingGate | None:
+    matched = [n for n, v in _HEADED.items() if v[0].search(text)]
+    names = [n for n in matched if n in _POPULATIONS]
+    if not names and "boxed warning" in matched:
+        names = ["boxed warning"]
+    if not names:
+        # A question that also asks for a section this gate does not cover ("what is the treatment for") is left alone.
+        others = [item[0] for item in _INTENTS if item[0] not in _HEADED and item[1].search(text)]
+        if others and not (others == ["management"] and _WHAT_IT_TREATS.search(text)):
+            return None
+        names = matched
+    return _HeadingGate(names) if names else None
+
+
 def classify_intent(text: str) -> set[str]:
     """The corpus sections that answer a question, from how it is worded."""
     return _intent(text)[0]
@@ -315,7 +404,7 @@ def split_question(query: str) -> list[str]:
     return parts if len(parts) > 1 else [query]
 
 
-def _select(part: str, pool: list[dict], skip: set[str], limit: int = 3) -> list[dict]:
+def _select(part: str, pool: list[dict], skip: set[str], limit: int = 3, gated: bool = False) -> list[dict]:
     """The sentences that best answer one question: scored on meaning, on the
     question's key terms and on whether the section is the kind that answers
     it; kept above a floor and within 0.8 of the best; chosen with a penalty
@@ -324,6 +413,8 @@ def _select(part: str, pool: list[dict], skip: set[str], limit: int = 3) -> list
 
     if not pool:
         return []
+    # A sentence of the section the question names is the label's answer, however few of its words it shares.
+    min_score = 0.0 if gated else config.EXTRACT_MIN_SCORE
     intent, cues = _intent(part)
     label_only = _label_section_filter(part)
     if label_only:
@@ -354,7 +445,7 @@ def _select(part: str, pool: list[dict], skip: set[str], limit: int = 3) -> list
     # reads like an answer is preferred to one that merely sounds like the
     # question.
     if intent:
-        floor = config.EXTRACT_MIN_SCORE
+        floor = min_score
         in_section = [x for x in scored if x["in_section"] and x["relevance"] >= floor]
         if in_section:
             scored = [x for x in scored if x["relevance"] >= floor and (x["in_section"] or x["phrase"])]
@@ -362,14 +453,14 @@ def _select(part: str, pool: list[dict], skip: set[str], limit: int = 3) -> list
         else:
             scored = [x for x in scored if x["reads_so"] and x["relevance"] >= floor] or scored
     top = max(scored, key=lambda x: x["relevance"])
-    if top["relevance"] < config.EXTRACT_MIN_SCORE:
+    if top["relevance"] < min_score:
         return []
-    floor = max(config.EXTRACT_MIN_SCORE, 0.8 * top["relevance"])
+    floor = max(min_score, 0.8 * top["relevance"])
     # Sentences beside the best one in its own passage that read as answers too
     # belong with it: "monitored every three weeks" follows the marker's name.
     candidates = sorted((x for x in scored if x["relevance"] >= floor or x["phrase"]
                          or (intent and x["reads_so"] and x["record"] is top["record"]
-                             and x["relevance"] >= config.EXTRACT_MIN_SCORE)),
+                             and x["relevance"] >= min_score)),
                         key=lambda x: -x["relevance"])
     chosen: list[dict] = []
     seen_text: set[str] = set()
@@ -442,7 +533,15 @@ def generate_extractive(query: str, scored_sources: list[tuple[dict, float]],
     # several, it says which medicine a sentence is about.
     skip = ({w for topic in named.values() for w in retrieval.tokenize(topic)} | set(named)
             if len(set(named.values())) == 1 else set())
-    picks: list[list[dict]] = [_select(part, pool, skip) for part in parts]
+    picks: list[list[dict]] = []
+    for part in parts:
+        gate = heading_gate(part)
+        sub = [x for x in pool if gate.passes(x)] if gate else pool
+        own = [x for x in sub if x["section"] in gate.sections] if gate else []
+        sub = own or sub
+        if gate and not sub:
+            return LLMAnswer(insufficient_context=True, claims=[], reason=gate.code)
+        picks.append(_select(part, sub, skip, gated=bool(own)))
     if any(not p for p in picks):
         return LLMAnswer(insufficient_context=True, claims=[])
     cap = max(3, len(parts))

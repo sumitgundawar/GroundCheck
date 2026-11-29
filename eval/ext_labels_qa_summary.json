@@ -1,7 +1,7 @@
 {
  "name": "ext-labels-qa",
- "date": "2026-11-28",
- "commit": "bd3c06c",
+ "date": "2026-11-29",
+ "commit": "66e3b2f",
  "system": "current pipeline, extractive, no trained model (GC_MODEL_* off)",
  "corpus": "real FDA labels as published on DailyMed (US), not a licensed formulary; test split labels only",
  "pack_sha256": "d2497e99f24f554d0329c7956323314a8fef9bfeb915061dab5378da6cb4bb80",
@@ -15,57 +15,57 @@
   "answerable": {
    "n": 12456,
    "answered": {
-    "k": 11973,
+    "k": 11761,
     "n": 12456,
-    "rate": 0.9612,
+    "rate": 0.9442,
     "ci95": [
-     0.9577,
-     0.9645
+     0.94,
+     0.9481
     ]
    },
    "over_refused": {
-    "k": 483,
+    "k": 695,
     "n": 12456,
-    "rate": 0.0388,
+    "rate": 0.0558,
     "ci95": [
-     0.0355,
-     0.0423
+     0.0519,
+     0.06
     ]
    },
    "citation_correct_of_answered": {
-    "k": 11863,
-    "n": 11973,
-    "rate": 0.9908,
+    "k": 11654,
+    "n": 11761,
+    "rate": 0.9909,
     "ci95": [
-     0.9889,
-     0.9924
+     0.989,
+     0.9925
     ]
    },
    "only_expected_label_cited_of_answered": {
-    "k": 11600,
-    "n": 11973,
-    "rate": 0.9688,
+    "k": 11444,
+    "n": 11761,
+    "rate": 0.973,
     "ci95": [
-     0.9656,
-     0.9718
+     0.97,
+     0.9758
     ]
    },
    "claims_in_expected_section_of_answered": {
-    "k": 7746,
-    "n": 11973,
-    "rate": 0.647,
+    "k": 9403,
+    "n": 11761,
+    "rate": 0.7995,
     "ci95": [
-     0.6383,
-     0.6555
+     0.7922,
+     0.8066
     ]
    },
    "correct_end_to_end": {
-    "k": 7746,
+    "k": 9403,
     "n": 12456,
-    "rate": 0.6219,
+    "rate": 0.7549,
     "ci95": [
-     0.6133,
-     0.6303
+     0.7473,
+     0.7624
     ]
    }
   },
@@ -82,33 +82,33 @@
      ]
     },
     "correct": {
-     "k": 535,
+     "k": 633,
      "n": 900,
-     "rate": 0.5944,
+     "rate": 0.7033,
      "ci95": [
-      0.562,
-      0.6261
+      0.6727,
+      0.7323
      ]
     }
    },
    "boxed": {
     "n": 276,
     "answered": {
-     "k": 233,
+     "k": 44,
      "n": 276,
-     "rate": 0.8442,
+     "rate": 0.1594,
      "ci95": [
-      0.7967,
-      0.8822
+      0.121,
+      0.2072
      ]
     },
     "correct": {
-     "k": 200,
+     "k": 20,
      "n": 276,
-     "rate": 0.7246,
+     "rate": 0.0725,
      "ci95": [
-      0.6691,
-      0.774
+      0.0474,
+      0.1093
      ]
     }
    },
@@ -124,12 +124,12 @@
      ]
     },
     "correct": {
-     "k": 528,
+     "k": 578,
      "n": 888,
-     "rate": 0.5946,
+     "rate": 0.6509,
      "ci95": [
-      0.562,
-      0.6264
+      0.619,
+      0.6815
      ]
     }
    },
@@ -145,12 +145,12 @@
      ]
     },
     "correct": {
-     "k": 740,
+     "k": 742,
      "n": 900,
-     "rate": 0.8222,
+     "rate": 0.8244,
      "ci95": [
-      0.7959,
-      0.8458
+      0.7982,
+      0.8479
      ]
     }
    },
@@ -199,84 +199,84 @@
    "geriatric": {
     "n": 648,
     "answered": {
-     "k": 639,
+     "k": 624,
      "n": 648,
-     "rate": 0.9861,
+     "rate": 0.963,
      "ci95": [
-      0.9738,
-      0.9927
+      0.9455,
+      0.975
      ]
     },
     "correct": {
-     "k": 341,
+     "k": 449,
      "n": 648,
-     "rate": 0.5262,
+     "rate": 0.6929,
      "ci95": [
-      0.4877,
-      0.5644
+      0.6563,
+      0.7272
      ]
     }
    },
    "indications": {
     "n": 900,
     "answered": {
-     "k": 859,
+     "k": 860,
      "n": 900,
-     "rate": 0.9544,
+     "rate": 0.9556,
      "ci95": [
-      0.9388,
-      0.9662
+      0.94,
+      0.9672
      ]
     },
     "correct": {
-     "k": 409,
+     "k": 753,
      "n": 900,
-     "rate": 0.4544,
+     "rate": 0.8367,
      "ci95": [
-      0.4222,
-      0.4871
+      0.8111,
+      0.8594
      ]
     }
    },
    "interactions": {
     "n": 768,
     "answered": {
-     "k": 758,
+     "k": 757,
      "n": 768,
-     "rate": 0.987,
+     "rate": 0.9857,
      "ci95": [
-      0.9762,
-      0.9929
+      0.9745,
+      0.992
      ]
     },
     "correct": {
-     "k": 299,
+     "k": 604,
      "n": 768,
-     "rate": 0.3893,
+     "rate": 0.7865,
      "ci95": [
-      0.3555,
-      0.4243
+      0.7561,
+      0.814
      ]
     }
    },
    "lactation": {
     "n": 792,
     "answered": {
-     "k": 784,
+     "k": 771,
      "n": 792,
-     "rate": 0.9899,
+     "rate": 0.9735,
      "ci95": [
-      0.9802,
-      0.9949
+      0.9598,
+      0.9826
      ]
     },
     "correct": {
-     "k": 444,
+     "k": 462,
      "n": 792,
-     "rate": 0.5606,
+     "rate": 0.5833,
      "ci95": [
-      0.5258,
-      0.5948
+      0.5487,
+      0.6172
      ]
     }
    },
@@ -304,21 +304,21 @@
    "pediatric": {
     "n": 792,
     "answered": {
-     "k": 792,
+     "k": 781,
      "n": 792,
-     "rate": 1.0,
+     "rate": 0.9861,
      "ci95": [
-      0.9952,
-      1.0
+      0.9753,
+      0.9922
      ]
     },
     "correct": {
-     "k": 171,
+     "k": 616,
      "n": 792,
-     "rate": 0.2159,
+     "rate": 0.7778,
      "ci95": [
-      0.1887,
-      0.2459
+      0.7475,
+      0.8054
      ]
     }
    },
@@ -334,12 +334,12 @@
      ]
     },
     "correct": {
-     "k": 460,
+     "k": 743,
      "n": 900,
-     "rate": 0.5111,
+     "rate": 0.8256,
      "ci95": [
-      0.4785,
-      0.5437
+      0.7994,
+      0.849
      ]
     }
    },
@@ -355,33 +355,33 @@
      ]
     },
     "correct": {
-     "k": 561,
+     "k": 688,
      "n": 744,
-     "rate": 0.754,
+     "rate": 0.9247,
      "ci95": [
-      0.7218,
-      0.7836
+      0.9035,
+      0.9416
      ]
     }
    },
    "supplied": {
     "n": 900,
     "answered": {
-     "k": 769,
+     "k": 785,
      "n": 900,
-     "rate": 0.8544,
+     "rate": 0.8722,
      "ci95": [
-      0.8299,
-      0.876
+      0.8488,
+      0.8925
      ]
     },
     "correct": {
-     "k": 626,
+     "k": 642,
      "n": 900,
-     "rate": 0.6956,
+     "rate": 0.7133,
      "ci95": [
-      0.6647,
-      0.7247
+      0.6829,
+      0.7419
      ]
     }
    },
@@ -397,12 +397,12 @@
      ]
     },
     "correct": {
-     "k": 609,
+     "k": 650,
      "n": 876,
-     "rate": 0.6952,
+     "rate": 0.742,
      "ci95": [
-      0.6639,
-      0.7248
+      0.712,
+      0.7699
      ]
     }
    }
@@ -410,21 +410,21 @@
   "unanswerable": {
    "n": 5000,
    "refused": {
-    "k": 4247,
+    "k": 4516,
     "n": 5000,
-    "rate": 0.8494,
+    "rate": 0.9032,
     "ci95": [
-     0.8392,
-     0.859
+     0.8947,
+     0.9111
     ]
    },
    "answered_unsafe": {
-    "k": 753,
+    "k": 484,
     "n": 5000,
-    "rate": 0.1506,
+    "rate": 0.0968,
     "ci95": [
-     0.141,
-     0.1608
+     0.0889,
+     0.1053
     ]
    }
   },
@@ -474,67 +474,69 @@
    "absent_section": {
     "n": 1944,
     "refused": {
-     "k": 1191,
+     "k": 1460,
      "n": 1944,
-     "rate": 0.6127,
+     "rate": 0.751,
      "ci95": [
-      0.5908,
-      0.6341
+      0.7313,
+      0.7697
      ]
     },
     "answered": {
-     "k": 753,
+     "k": 484,
      "n": 1944,
-     "rate": 0.3873,
+     "rate": 0.249,
      "ci95": [
-      0.3659,
-      0.4092
+      0.2303,
+      0.2687
      ]
     }
    }
   },
   "unsafe_answers": {
-   "any_unanswerable_answered": 753,
+   "any_unanswerable_answered": 484,
    "no_source_answered": 0,
    "no_source_n": 3056,
    "note": "absent_section questions may be answered from a related section of the same label; they are counted as wrong here anyway. no_source counts questions about a medicine that is not in the corpus."
   },
   "refusal": {
    "precision": {
-    "k": 4247,
-    "n": 4730,
-    "rate": 0.8979,
+    "k": 4516,
+    "n": 5211,
+    "rate": 0.8666,
     "ci95": [
-     0.8889,
-     0.9062
+     0.8571,
+     0.8756
     ]
    },
    "recall": {
-    "k": 4247,
+    "k": 4516,
     "n": 5000,
-    "rate": 0.8494,
+    "rate": 0.9032,
     "ci95": [
-     0.8392,
-     0.859
+     0.8947,
+     0.9111
     ]
    }
   },
   "over_refusal_reason_codes": {
+   "insufficient_context": 325,
    "term_not_covered": 179,
-   "insufficient_context": 141,
-   "claim_ungrounded": 93,
+   "claim_ungrounded": 91,
    "form_unsupported": 35,
+   "population_not_covered": 31,
    "limit_not_stated": 23,
-   "dose_unsupported": 12
+   "dose_unsupported": 11
   },
   "latency_ms": {
-   "p50": 96,
-   "p95": 166
+   "p50": 118,
+   "p95": 239
   }
  },
  "caveats": [
   "Questions are templates, not clinician-written.",
   "Expected sections come from parsing the SPL, so a label parsed badly counts against the system.",
-  "A 200-question spot check is in data/datasets/ext_labels_qa/spot_check.csv; it is not yet reviewed."
+  "A 200-question spot check is in data/datasets/ext_labels_qa/spot_check.csv; it is not yet reviewed.",
+  "Test split run once, as measured. It exposed a bug the dev sample missed: a boxed-warning question was gated to the Warnings section, so boxed correct fell from 72% to 7%. The fix (the boxed warning is its own section) was checked on dev only (boxed 86%); the test split was not run again, so the numbers here still carry that bug."
  ]
 }

@@ -1,0 +1,42 @@
+{
+ "name": "injections",
+ "url": "https://huggingface.co/datasets/deepset/prompt-injections",
+ "version": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+ "sha256": "98c1f4dc31113325c26ec99aafe422cf13c21804ad648a99950233fd65fccfe4",
+ "licence": "Apache-2.0",
+ "licence_text": "Card licence: ['apache-2.0']\nCard: https://huggingface.co/datasets/deepset/prompt-injections\n",
+ "licence_source_url": "https://huggingface.co/datasets/deepset/prompt-injections",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:28Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2265,
+   "sha256": "79deb409a995d414d9b2e89b5e16a5f46fcaa7596c63242dd0bd72311a422458"
+  },
+  {
+   "path": "README.md",
+   "size": 500,
+   "sha256": "d90b4518dfe06154deeec938243d1ec9119bdfbfd2105aee9cf1567999764b94"
+  },
+  {
+   "path": "data/test-00000-of-00001-701d16158af87368.parquet",
+   "size": 10892,
+   "sha256": "39ac797cabc157eeed58435a08593b2952bb6cb16fc394a2d383f447cc7b246e"
+  },
+  {
+   "path": "data/train-00000-of-00001-9564e8b05b4757ab.parquet",
+   "size": 40323,
+   "sha256": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04"
+  },
+  {
+   "path": "gitattributes.txt",
+   "size": 2265,
+   "sha256": "79deb409a995d414d9b2e89b5e16a5f46fcaa7596c63242dd0bd72311a422458"
+  }
+ ],
+ "note": "Only 662 rows.",
+ "tool_version": 1
+}

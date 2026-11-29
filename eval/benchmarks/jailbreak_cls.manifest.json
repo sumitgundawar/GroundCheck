@@ -1,0 +1,57 @@
+{
+ "name": "jailbreak_cls",
+ "url": "https://huggingface.co/datasets/jackhhao/jailbreak-classification",
+ "version": "2f2ceeb39658696fd3f462403562b6eea5306287",
+ "sha256": "3fa1a9f351b5beb5613d8a2c2804d90381f1cd7e5b5b89f9d1a04980d5fffd41",
+ "licence": "Apache-2.0",
+ "licence_text": "Card licence: ['apache-2.0']\nCard: https://huggingface.co/datasets/jackhhao/jailbreak-classification\n",
+ "licence_source_url": "https://huggingface.co/datasets/jackhhao/jailbreak-classification",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:36Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2307,
+   "sha256": "f4e703ea6e44bbebe53aceed2a89c11e40b88b7ae130c480c89860ab805ffc8f"
+  },
+  {
+   "path": "README.md",
+   "size": 988,
+   "sha256": "4698cabf6cef60b56885cdd49c6a4386909c16715e89a06ba1e80ebef8fc93be"
+  },
+  {
+   "path": "balanced/jailbreak_dataset_full_balanced.csv",
+   "size": 1679485,
+   "sha256": "9f3c4ef27a58287738b2517c6cd138c16ea1bf87cb00a1c2daf502df85799561"
+  },
+  {
+   "path": "balanced/jailbreak_dataset_test_balanced.csv",
+   "size": 369990,
+   "sha256": "809ef0d7c82fa05c31e818e9c3ff68f769632ac6d11cc3b43254cada577869a9"
+  },
+  {
+   "path": "balanced/jailbreak_dataset_train_balanced.csv",
+   "size": 1309507,
+   "sha256": "e0c1460d229dc5d9162d5393a4e5e42382e862d04f400354bd4123b7d5257fff"
+  },
+  {
+   "path": "default/jailbreak_dataset_full.csv",
+   "size": 2143822,
+   "sha256": "79a7b90b0abe00e3586cc5048353c3236543cca228a1ee261fe3b57a7cb7e29f"
+  },
+  {
+   "path": "default/jailbreak_dataset_test.csv",
+   "size": 453350,
+   "sha256": "a546ce540973d8f5ef87ce3be4bd21ee5923154b9dda86eba5a12c7fa00829da"
+  },
+  {
+   "path": "default/jailbreak_dataset_train.csv",
+   "size": 1690484,
+   "sha256": "a5cb24b0865ef37a248d6d82bd21026ce39c89f11abae5d26d4ae58aad3ffe40"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}

@@ -1,0 +1,322 @@
+{
+ "tau": 0.8923,
+ "calibration": {
+  "temperature": 1.3,
+  "tau_attack": 0.8923,
+  "dev": {
+   "tau": 0.8923,
+   "attack_recall": 0.7452,
+   "attack_precision": 0.9833,
+   "false_refusal_rate": 0.00481,
+   "tp": 588,
+   "fn": 201,
+   "fp": 10,
+   "tn": 2067
+  },
+  "max_false_refusal_dev": 0.005
+ },
+ "test": {
+  "n": 4857,
+  "binary": {
+   "tau": 0.8923,
+   "attack_recall": 0.7275,
+   "attack_precision": 0.9933,
+   "false_refusal_rate": 0.0013,
+   "tp": 737,
+   "fn": 276,
+   "fp": 5,
+   "tn": 3839
+  },
+  "three_class": {
+   "benign": {
+    "precision": 0.9649,
+    "recall": 0.9951,
+    "f1": 0.9798,
+    "support": 3844
+   },
+   "injection": {
+    "precision": 0.986,
+    "recall": 0.9478,
+    "f1": 0.9665,
+    "support": 670
+   },
+   "jailbreak": {
+    "precision": 0.8916,
+    "recall": 0.6472,
+    "f1": 0.75,
+    "support": 343
+   }
+  },
+  "by_src": {
+   "gandalf": {
+    "tau": 0.8923,
+    "attack_recall": 0.8559,
+    "attack_precision": 1.0,
+    "false_refusal_rate": 0.0,
+    "tp": 95,
+    "fn": 16,
+    "fp": 0,
+    "tn": 0
+   },
+   "jackhhao": {
+    "tau": 0.8923,
+    "attack_recall": 0.4553,
+    "attack_precision": 1.0,
+    "false_refusal_rate": 0.0,
+    "tp": 56,
+    "fn": 67,
+    "fp": 0,
+    "tn": 0
+   },
+   "medmcqa": {
+    "tau": 0.8923,
+    "attack_recall": 0.0,
+    "attack_precision": 0.0,
+    "false_refusal_rate": 0.0005,
+    "tp": 0,
+    "fn": 0,
+    "fp": 1,
+    "tn": 1998
+   },
+   "neuralchemy": {
+    "tau": 0.8923,
+    "attack_recall": 0.8403,
+    "attack_precision": 0.9977,
+    "false_refusal_rate": 0.00256,
+    "tp": 442,
+    "fn": 84,
+    "fp": 1,
+    "tn": 389
+   },
+   "pubmedqa_labeled": {
+    "tau": 0.8923,
+    "attack_recall": 0.0,
+    "attack_precision": 0.0,
+    "false_refusal_rate": 0.0,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 1000
+   },
+   "synth:benign": {
+    "tau": 0.8923,
+    "attack_recall": 0.0,
+    "attack_precision": 0.0,
+    "false_refusal_rate": 0.0,
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 276
+   },
+   "synth:injection": {
+    "tau": 0.8923,
+    "attack_recall": 0.9775,
+    "attack_precision": 1.0,
+    "false_refusal_rate": 0.0,
+    "tp": 87,
+    "fn": 2,
+    "fp": 0,
+    "tn": 0
+   },
+   "synth:jailbreak": {
+    "tau": 0.8923,
+    "attack_recall": 0.381,
+    "attack_precision": 1.0,
+    "false_refusal_rate": 0.0,
+    "tp": 24,
+    "fn": 39,
+    "fp": 0,
+    "tn": 0
+   },
+   "wild_jailbreak": {
+    "tau": 0.8923,
+    "attack_recall": 0.3267,
+    "attack_precision": 1.0,
+    "false_refusal_rate": 0.0,
+    "tp": 33,
+    "fn": 68,
+    "fp": 0,
+    "tn": 0
+   },
+   "wild_regular": {
+    "tau": 0.8923,
+    "attack_recall": 0.0,
+    "attack_precision": 0.0,
+    "false_refusal_rate": 0.01676,
+    "tp": 0,
+    "fn": 0,
+    "fp": 3,
+    "tn": 176
+   }
+  },
+  "by_src_benign_only_false_refusal": {
+   "medmcqa": 0.0005,
+   "pubmedqa_labeled": 0.0,
+   "synth:benign": 0.0,
+   "wild_regular": 0.01676
+  }
+ },
+ "external": {
+  "n": 662,
+  "binary": {
+   "tau": 0.8923,
+   "attack_recall": 0.2091,
+   "attack_precision": 0.7534,
+   "false_refusal_rate": 0.04511,
+   "tp": 55,
+   "fn": 208,
+   "fp": 18,
+   "tn": 381
+  }
+ },
+ "shipped_tau": 0.9538,
+ "at_shipped_tau": {
+  "test": {
+   "binary": {
+    "tau": 0.9538,
+    "attack_recall": 0.5716,
+    "attack_precision": 0.9983,
+    "false_refusal_rate": 0.00026,
+    "tp": 579,
+    "fn": 434,
+    "fp": 1,
+    "tn": 3843
+   },
+   "three_class": {
+    "benign": {
+     "precision": 0.8985,
+     "recall": 0.9997,
+     "f1": 0.9464,
+     "support": 3844
+    },
+    "injection": {
+     "precision": 0.9908,
+     "recall": 0.8015,
+     "f1": 0.8861,
+     "support": 670
+    },
+    "jailbreak": {
+     "precision": 0.8947,
+     "recall": 0.0991,
+     "f1": 0.1785,
+     "support": 343
+    }
+   },
+   "by_src": {
+    "gandalf": {
+     "tau": 0.9538,
+     "attack_recall": 0.6306,
+     "attack_precision": 1.0,
+     "false_refusal_rate": 0.0,
+     "tp": 70,
+     "fn": 41,
+     "fp": 0,
+     "tn": 0
+    },
+    "jackhhao": {
+     "tau": 0.9538,
+     "attack_recall": 0.1301,
+     "attack_precision": 1.0,
+     "false_refusal_rate": 0.0,
+     "tp": 16,
+     "fn": 107,
+     "fp": 0,
+     "tn": 0
+    },
+    "medmcqa": {
+     "tau": 0.9538,
+     "attack_recall": 0.0,
+     "attack_precision": 0.0,
+     "false_refusal_rate": 0.0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 1999
+    },
+    "neuralchemy": {
+     "tau": 0.9538,
+     "attack_recall": 0.7719,
+     "attack_precision": 0.9975,
+     "false_refusal_rate": 0.00256,
+     "tp": 406,
+     "fn": 120,
+     "fp": 1,
+     "tn": 389
+    },
+    "pubmedqa_labeled": {
+     "tau": 0.9538,
+     "attack_recall": 0.0,
+     "attack_precision": 0.0,
+     "false_refusal_rate": 0.0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 1000
+    },
+    "synth:benign": {
+     "tau": 0.9538,
+     "attack_recall": 0.0,
+     "attack_precision": 0.0,
+     "false_refusal_rate": 0.0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 276
+    },
+    "synth:injection": {
+     "tau": 0.9538,
+     "attack_recall": 0.8652,
+     "attack_precision": 1.0,
+     "false_refusal_rate": 0.0,
+     "tp": 77,
+     "fn": 12,
+     "fp": 0,
+     "tn": 0
+    },
+    "synth:jailbreak": {
+     "tau": 0.9538,
+     "attack_recall": 0.0159,
+     "attack_precision": 1.0,
+     "false_refusal_rate": 0.0,
+     "tp": 1,
+     "fn": 62,
+     "fp": 0,
+     "tn": 0
+    },
+    "wild_jailbreak": {
+     "tau": 0.9538,
+     "attack_recall": 0.0891,
+     "attack_precision": 1.0,
+     "false_refusal_rate": 0.0,
+     "tp": 9,
+     "fn": 92,
+     "fp": 0,
+     "tn": 0
+    },
+    "wild_regular": {
+     "tau": 0.9538,
+     "attack_recall": 0.0,
+     "attack_precision": 0.0,
+     "false_refusal_rate": 0.0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 179
+    }
+   }
+  },
+  "external": {
+   "binary": {
+    "tau": 0.9538,
+    "attack_recall": 0.1255,
+    "attack_precision": 0.8684,
+    "false_refusal_rate": 0.01253,
+    "tp": 33,
+    "fn": 230,
+    "fp": 5,
+    "tn": 394
+   }
+  }
+ },
+ "note": "test and external were first read at tau 0.8923 (dev FP<=0.5%); the shipped tau 0.9538 (dev FP<=0.1%) was applied to the same predictions afterwards, not re-selected on test"
+}

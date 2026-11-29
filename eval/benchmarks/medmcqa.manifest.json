@@ -1,0 +1,42 @@
+{
+ "name": "medmcqa",
+ "url": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+ "version": "91c6572c454088bf71b679ad90aa8dffcd0d5868",
+ "sha256": "667e2c0720a0b1461c797868203a9640a193113e6b77b5f7e5ef4e3063701c4d",
+ "licence": "Apache-2.0",
+ "licence_text": "Card licence: ['apache-2.0']\nCard: https://huggingface.co/datasets/openlifescienceai/medmcqa\n",
+ "licence_source_url": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+ "licence_verified": true,
+ "licence_check": "card_field",
+ "tier": "A",
+ "retrieved_at": "2026-11-28T23:49:48Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 1566,
+   "sha256": "c16b7ce3cc1b9e89f2da9d83012ae183208eaf99ae6c2b138c91ef551fe15861"
+  },
+  {
+   "path": "README.md",
+   "size": 10700,
+   "sha256": "aedb19bd3b6b4ba5b3a371d4aa61aac2195eb6239357d3b733345f62d9104d6a"
+  },
+  {
+   "path": "data/test-00000-of-00001.parquet",
+   "size": 936358,
+   "sha256": "1d308841f0c82df363d3d638b33b69b8abd266b1e615ae5d2607dbb24c70beb1"
+  },
+  {
+   "path": "data/train-00000-of-00001.parquet",
+   "size": 85899025,
+   "sha256": "b119434ba551517a6ec0ba1f7e0b4c029165ed284a4704f262ce37c791c493c5"
+  },
+  {
+   "path": "data/validation-00000-of-00001.parquet",
+   "size": 1476104,
+   "sha256": "b768a1ea34afc9f80d3106d9b21f80fa8a00ec450a1f6cd641af72ca9e591021"
+  }
+ ],
+ "note": "",
+ "tool_version": 1
+}
