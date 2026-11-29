@@ -1,0 +1,1072 @@
+{
+ "format": 1,
+ "name": "eu_labels_split",
+ "salt": "gc-eu-split-v1",
+ "rule": "bucket = sha256(salt:substance)[:8] % 100; train < 60, dev < 80, test otherwise",
+ "source": "EMA centrally authorised human medicines, English SmPC (Annex I of the EPAR product information)",
+ "built_at": "2026-11-29T11:25:12Z",
+ "pack_sha256": "9397c79bc4c684de86c20e4d8067f662a669093dd7ff2692654fac8e113d327a",
+ "skipped": [
+  "Exdensur: missing 4.1, 4.2 or 4.3",
+  "Trydonis: missing 4.1, 4.2 or 4.3",
+  "Hexacima: missing 4.1, 4.2 or 4.3"
+ ],
+ "splits": {
+  "train": [
+   {
+    "slug": "columvi",
+    "product": "Columvi",
+    "substance": "glofitamab",
+    "ema_number": "EMEA/H/C/005751",
+    "pdf_sha256": "2c5f4e2a70d7830059221b97eb832e6bb8ef846ec2df0243e5154b9f1ae1a38f"
+   },
+   {
+    "slug": "clopidogrel-bgr",
+    "product": "Clopidogrel BGR (previously Zylagren)",
+    "substance": "clopidogrel",
+    "ema_number": "EMEA/H/C/001138",
+    "pdf_sha256": "2175bf409580f587aac82c2a36b07767e3fa81e6ce88fcb5b47bd52ea2f3eef2"
+   },
+   {
+    "slug": "taxotere",
+    "product": "Taxotere",
+    "substance": "docetaxel",
+    "ema_number": "EMEA/H/C/000073",
+    "pdf_sha256": "86f9a078580befdc3c0777884607412ad0691cd6f1709fd4722e134843f9c4ed"
+   },
+   {
+    "slug": "trumenba",
+    "product": "Trumenba",
+    "substance": "meningococcal group b vaccine recombinant adsorbed",
+    "ema_number": "EMEA/H/C/004051",
+    "pdf_sha256": "f58d0764f73e4c0695584dec2e4a4b5d582bca0e12d6fcb6cae2fc046107ca4c"
+   },
+   {
+    "slug": "levetiracetam-accord",
+    "product": "Levetiracetam Accord",
+    "substance": "levetiracetam",
+    "ema_number": "EMEA/H/C/002290",
+    "pdf_sha256": "ec3de1977942bc302d179ba3cf5ac8635c815ee58daca279cdcc4d00ec8f450f"
+   },
+   {
+    "slug": "sunlenca",
+    "product": "Sunlenca",
+    "substance": "lenacapavir",
+    "ema_number": "EMEA/H/C/005638",
+    "pdf_sha256": "5e82373c9638ee4d24450180684e7d233b6a19a1b3755e36a56d1822304f7bda"
+   },
+   {
+    "slug": "ilumetri",
+    "product": "Ilumetri",
+    "substance": "tildrakizumab",
+    "ema_number": "EMEA/H/C/004514",
+    "pdf_sha256": "86efcaa0250417aab1cb7de0c446a3ee39c8fddb8c7c5340f2cdfd3f336bb863"
+   },
+   {
+    "slug": "catiolanze",
+    "product": "Catiolanze",
+    "substance": "latanoprost",
+    "ema_number": "EMEA/H/C/005933",
+    "pdf_sha256": "c0749d1a2aa165797afe68b3f55d2740a3ec8572146ef662a62d39cca9f9000d"
+   },
+   {
+    "slug": "vantavo",
+    "product": "Vantavo (previously Alendronate sodium and colecalciferol, MSD)",
+    "substance": "alendronic acid colecalciferol",
+    "ema_number": "EMEA/H/C/001180",
+    "pdf_sha256": "8af3d625a9b3263c85d9187ef982dc536a575a89ed66495cd9df07321ec43693"
+   },
+   {
+    "slug": "reagila",
+    "product": "Reagila",
+    "substance": "cariprazine",
+    "ema_number": "EMEA/H/C/002770",
+    "pdf_sha256": "9d13d908e239f6368505bfcde6e4381ffb6295f6bc6de049f006e4abed967ec2"
+   },
+   {
+    "slug": "bosulif",
+    "product": "Bosulif",
+    "substance": "bosutinib",
+    "ema_number": "EMEA/H/C/002373",
+    "pdf_sha256": "86c38605c3386630b4591643bb4507bc13ee17f96b594c991ef48865ec55c6c0"
+   },
+   {
+    "slug": "rilutek",
+    "product": "Rilutek",
+    "substance": "riluzole",
+    "ema_number": "EMEA/H/C/000109",
+    "pdf_sha256": "28308676bb4846e6870c25018d4060663e4807dea55f5bd8c86ddbf568ed66d2"
+   },
+   {
+    "slug": "neofordex",
+    "product": "Neofordex",
+    "substance": "dexamethasone",
+    "ema_number": "EMEA/H/C/004071",
+    "pdf_sha256": "fff07af0d09a14f33dceab0b6177d97f69849ec2f806cb72de705e130d39ffc0"
+   },
+   {
+    "slug": "lynozyfic",
+    "product": "Lynozyfic",
+    "substance": "linvoseltamab",
+    "ema_number": "EMEA/H/C/006370",
+    "pdf_sha256": "abc68ad91b4ffcaac949e8d6124c9f1d8b6932ecb5277ee6b053b614039f4ef2"
+   },
+   {
+    "slug": "liraglutide-stada",
+    "product": "Liraglutide STADA",
+    "substance": "liraglutide",
+    "ema_number": "EMEA/H/C/006615",
+    "pdf_sha256": "21c16916de641aed7f1091e9e0cf3278eddbec5024a9dbf3f670268efec1969e"
+   },
+   {
+    "slug": "zynlonta",
+    "product": "Zynlonta",
+    "substance": "loncastuximab tesirine",
+    "ema_number": "EMEA/H/C/005685",
+    "pdf_sha256": "89c1c6bbca58d7907798d7cb2f409b1518936e265d46eadccd86f91b892fabaf"
+   },
+   {
+    "slug": "resolor",
+    "product": "Resolor",
+    "substance": "prucalopride",
+    "ema_number": "EMEA/H/C/001012",
+    "pdf_sha256": "9d121fde11743247f7fc61a891efb3c371472a49dd4a3ef998dac9e57394ee91"
+   },
+   {
+    "slug": "ivabradine-accord",
+    "product": "Ivabradine Accord",
+    "substance": "ivabradine",
+    "ema_number": "EMEA/H/C/004241",
+    "pdf_sha256": "2b81b21fb62f949b67b10250842297003ca287e30d8c0263dd11a89b0e08f230"
+   },
+   {
+    "slug": "darunavir-krka",
+    "product": "Darunavir Krka",
+    "substance": "darunavir",
+    "ema_number": "EMEA/H/C/004273",
+    "pdf_sha256": "42a250050090ba77cfec6bb0ff0fc9dbbb4e1a422df7d45e8efc6fc459616a05"
+   },
+   {
+    "slug": "arsenic-trioxide-medac",
+    "product": "Arsenic trioxide medac",
+    "substance": "arsenic trioxide",
+    "ema_number": "EMEA/H/C/005218",
+    "pdf_sha256": "3908aa9e013bd8df5c75d820dac6bb1ce347f0a85a7aa83ffd9ee2e83af3cf35"
+   },
+   {
+    "slug": "mirvaso",
+    "product": "Mirvaso",
+    "substance": "brimonidine",
+    "ema_number": "EMEA/H/C/002642",
+    "pdf_sha256": "9c7e643a7b3870885a0241d066a8ccdd78ce3d5940f001edca4fc861c64df7e0"
+   },
+   {
+    "slug": "cegfila",
+    "product": "Cegfila (previously Pegfilgrastim Mundipharma)",
+    "substance": "pegfilgrastim",
+    "ema_number": "EMEA/H/C/005312",
+    "pdf_sha256": "d2ed2d8009470076bebaebd041af6c039bf189569b04a1175a422b4b9609acbd"
+   },
+   {
+    "slug": "rivastigmine-sandoz",
+    "product": "Rivastigmine Sandoz",
+    "substance": "rivastigmine",
+    "ema_number": "EMEA/H/C/001183",
+    "pdf_sha256": "15f98a67c45ceb51925143ff48f1e7d8121d52a4a658b6281e33c989f7e1881d"
+   },
+   {
+    "slug": "pramipexole-teva",
+    "product": "Pramipexole Teva",
+    "substance": "pramipexole",
+    "ema_number": "EMEA/H/C/000940",
+    "pdf_sha256": "5d166932f43f2c779defb4b949fcb54f71a25cc3c96586af3caa034b7968230d"
+   },
+   {
+    "slug": "lutetium-177lu-chloride-billev",
+    "product": "Lutetium (177Lu) chloride Billev (previously Illuzyce)",
+    "substance": "lutetium lu",
+    "ema_number": "EMEA/H/C/005859",
+    "pdf_sha256": "50dd769307eefec9562ceca40b660dbf96c6c6e66a203249dfc27e7bdbe32dd8"
+   },
+   {
+    "slug": "cometriq",
+    "product": "Cometriq",
+    "substance": "cabozantinib",
+    "ema_number": "EMEA/H/C/002640",
+    "pdf_sha256": "8bedb98b9e9903007b4df2eee94d354eee57de8187b5df189974dcf7bfb3f217"
+   },
+   {
+    "slug": "fycompa",
+    "product": "Fycompa",
+    "substance": "perampanel",
+    "ema_number": "EMEA/H/C/002434",
+    "pdf_sha256": "b5542bbc20a489b9730fd4bf2ab7b210c2adb03b3f707d2db6edd804a3f94228"
+   },
+   {
+    "slug": "cabazitaxel-accord",
+    "product": "Cabazitaxel Accord",
+    "substance": "cabazitaxel",
+    "ema_number": "EMEA/H/C/005178",
+    "pdf_sha256": "e94990ee8411fa544039e204cf256f3e804b1eb52641ffca9b2a77499ea7c894"
+   },
+   {
+    "slug": "cimzia",
+    "product": "Cimzia",
+    "substance": "certolizumab pegol",
+    "ema_number": "EMEA/H/C/001037",
+    "pdf_sha256": "0f6eddbbe1165f9d8c110c70fb4b4a711b0d7703911d5f6a6d9a9b8d228ad2b2"
+   },
+   {
+    "slug": "caelyx-pegylated-liposomal",
+    "product": "Caelyx pegylated liposomal",
+    "substance": "doxorubicin",
+    "ema_number": "EMEA/H/C/000089",
+    "pdf_sha256": "c7886f3f50305fcb29bfb2c8de51dd65f782908ce31d2fdd422d43a9ccecfc7e"
+   },
+   {
+    "slug": "dasatinib-accord-healthcare",
+    "product": "Dasatinib Accord Healthcare",
+    "substance": "dasatinib",
+    "ema_number": "EMEA/H/C/006251",
+    "pdf_sha256": "5ab572fabe21591ec7272a79188957115bf913680824c6822c68c3536c8cf944"
+   },
+   {
+    "slug": "insulin-aspart-sanofi",
+    "product": "Insulin aspart Sanofi",
+    "substance": "insulin aspart",
+    "ema_number": "EMEA/H/C/005033",
+    "pdf_sha256": "e168205fa93c3ecbd6a562ef2ad75ca6c9f77da5fdccdae4822d68e397197114"
+   },
+   {
+    "slug": "beromun",
+    "product": "Beromun",
+    "substance": "tasonermin",
+    "ema_number": "EMEA/H/C/000206",
+    "pdf_sha256": "1d8e03cf69729e24581d53ad7765a12ebf9c514cb5579bbecff45b29c6141faf"
+   },
+   {
+    "slug": "avamys",
+    "product": "Avamys",
+    "substance": "fluticasone furoate",
+    "ema_number": "EMEA/H/C/000770",
+    "pdf_sha256": "c89a2ed7d1e1a06b5aa0c412d89c867a0a50f9db93f01a9594c0b1433f4200fc"
+   },
+   {
+    "slug": "advate",
+    "product": "Advate",
+    "substance": "octocog alfa",
+    "ema_number": "EMEA/H/C/000520",
+    "pdf_sha256": "1676714d819bb0bd275e9f7e4eb6349a64035cde34acd2a9aa639c8e0ad4123b"
+   },
+   {
+    "slug": "sepalna",
+    "product": "Sepalna",
+    "substance": "senaparib",
+    "ema_number": "EMEA/H/C/006708",
+    "pdf_sha256": "28058a62a81e3bb138804a89b1d39a745dae8310a29f76fca17ee87144c6eb30"
+   },
+   {
+    "slug": "truqap",
+    "product": "Truqap",
+    "substance": "capivasertib",
+    "ema_number": "EMEA/H/C/006017",
+    "pdf_sha256": "b060cde010dec5d14aa99becadb87be90da15add7354e09540675f70797404c4"
+   },
+   {
+    "slug": "protaphane",
+    "product": "Protaphane",
+    "substance": "insulin human rdna",
+    "ema_number": "EMEA/H/C/000442",
+    "pdf_sha256": "96e6f3238059fb60b143a7e42a104dc5b85a7e801c3bcda1c735f95d742e3eef"
+   },
+   {
+    "slug": "tecovirimat-siga",
+    "product": "Tecovirimat SIGA",
+    "substance": "tecovirimat",
+    "ema_number": "EMEA/H/C/005248",
+    "pdf_sha256": "2f227c8bda92cd5ab5eb5a41eaf47fef5f3435276292df885775155534736412"
+   },
+   {
+    "slug": "orencia",
+    "product": "Orencia",
+    "substance": "abatacept",
+    "ema_number": "EMEA/H/C/000701",
+    "pdf_sha256": "ce9a0480f4380df1aa15ea1b0c9b353b2dcacb9b561260949c0eba469079b424"
+   },
+   {
+    "slug": "emcitate",
+    "product": "Emcitate",
+    "substance": "tiratricol",
+    "ema_number": "EMEA/H/C/005220",
+    "pdf_sha256": "f1406017bf71ca6ed21c19c56ad9b2f42db03a6c0c95a8b1a995b810587719f2"
+   },
+   {
+    "slug": "abilify",
+    "product": "Abilify",
+    "substance": "aripiprazole",
+    "ema_number": "EMEA/H/C/000471",
+    "pdf_sha256": "48ec4699460ea38cacf1c891061adc75be0cb67e5657869eb4f756b4f121c005"
+   },
+   {
+    "slug": "lenalidomide-mylan",
+    "product": "Lenalidomide Mylan",
+    "substance": "lenalidomide",
+    "ema_number": "EMEA/H/C/005306",
+    "pdf_sha256": "5647640d35626e3e90a0d6392420442dade24140b5b4c49fa9cbe60b2423c7bd"
+   },
+   {
+    "slug": "bimervax",
+    "product": "Bimervax",
+    "substance": "covid vaccine recombinant adjuvanted",
+    "ema_number": "EMEA/H/C/006058",
+    "pdf_sha256": "9021815ee653b04aa62b8ee1b9ae8cc9cdf72bb8edc2998f5a88fe9d974331b9"
+   },
+   {
+    "slug": "enhertu",
+    "product": "Enhertu",
+    "substance": "trastuzumab deruxtecan",
+    "ema_number": "EMEA/H/C/005124",
+    "pdf_sha256": "3c4c744afc1ef29bbcad254e39bd7fd8b4be34bb4ddecf254258c2ab2c9863c8"
+   },
+   {
+    "slug": "nilemdo",
+    "product": "Nilemdo",
+    "substance": "bempedoic acid",
+    "ema_number": "EMEA/H/C/004958",
+    "pdf_sha256": "e22c45bda49313040ac4a284f068b61ba66ef21d794753c9c1627e320bff57f6"
+   },
+   {
+    "slug": "evra",
+    "product": "Evra",
+    "substance": "norelgestromin ethinyl estradiol",
+    "ema_number": "EMEA/H/C/000410",
+    "pdf_sha256": "08ee5b4a9562d12725bc2847cb5a881102ab4ddbaaf7c1a2e28b65b78fd2ab5d"
+   },
+   {
+    "slug": "renagel",
+    "product": "Renagel",
+    "substance": "sevelamer",
+    "ema_number": "EMEA/H/C/000254",
+    "pdf_sha256": "df52ce5b7ff7e5cee0bb3ecc02e9b51a8d169a413a82f47a77e00432bf9cad77"
+   },
+   {
+    "slug": "xermelo",
+    "product": "Xermelo",
+    "substance": "telotristat ethyl",
+    "ema_number": "EMEA/H/C/003937",
+    "pdf_sha256": "b050847a1da12fffa521696767e61525024c877513e0553101da250dba836dae"
+   },
+   {
+    "slug": "livmarli",
+    "product": "Livmarli",
+    "substance": "maralixibat",
+    "ema_number": "EMEA/H/C/005857",
+    "pdf_sha256": "6b0e36dc2e1b8fd36b4677c6722c33c89038bdfb9776cfa82488acdf8375113a"
+   },
+   {
+    "slug": "neparvis",
+    "product": "Neparvis",
+    "substance": "sacubitril valsartan",
+    "ema_number": "EMEA/H/C/004343",
+    "pdf_sha256": "b54200a97aed6883e6f02f29a8a26158e988280ee09fbb13880ece8bdd2289f5"
+   },
+   {
+    "slug": "nilotinib-accord",
+    "product": "Nilotinib Accord",
+    "substance": "nilotinib",
+    "ema_number": "EMEA/H/C/006315",
+    "pdf_sha256": "ca8b3c65129dcca7ba774e573556ab5b433050bf42219f34bcb5c4a5de1c50de"
+   },
+   {
+    "slug": "piasky",
+    "product": "Piasky",
+    "substance": "crovalimab",
+    "ema_number": "EMEA/H/C/006061",
+    "pdf_sha256": "d5350c36814d09c9900ea5ded3775935ae2e049eadbc00acb47a16e91c3c64e5"
+   },
+   {
+    "slug": "micardisplus",
+    "product": "MicardisPlus",
+    "substance": "telmisartan hydrochlorothiazide",
+    "ema_number": "EMEA/H/C/000413",
+    "pdf_sha256": "33a880286f388c4977ad5f4024de04d276857e11506705f122fa64688952e4a1"
+   },
+   {
+    "slug": "ongentys",
+    "product": "Ongentys",
+    "substance": "opicapone",
+    "ema_number": "EMEA/H/C/002790",
+    "pdf_sha256": "5440c5fa9668dadbdfe2b487d148f72232f8fdbfa654e4a6492429ca5c3f530f"
+   },
+   {
+    "slug": "roteas",
+    "product": "Roteas",
+    "substance": "edoxaban",
+    "ema_number": "EMEA/H/C/004339",
+    "pdf_sha256": "3f405da257c5ec9bc74d6c6145e32a921fc85fdb862228ef748930231e99b887"
+   },
+   {
+    "slug": "lyumjev",
+    "product": "Lyumjev (previously Liumjev)",
+    "substance": "insulin lispro",
+    "ema_number": "EMEA/H/C/005037",
+    "pdf_sha256": "cc13e3d6ccc27c45f5ef3af809287b35f99a7fe17cf285822ff6275b9471e8c7"
+   },
+   {
+    "slug": "enzalutamide-accordpharma",
+    "product": "Enzalutamide Accordpharma",
+    "substance": "enzalutamide",
+    "ema_number": "EMEA/H/C/006612",
+    "pdf_sha256": "097677e94adc2dd5c00f755e30973d9ba22509c419cb56604297ccda5fb92edb"
+   },
+   {
+    "slug": "savene",
+    "product": "Savene",
+    "substance": "dexrazoxane",
+    "ema_number": "EMEA/H/C/000682",
+    "pdf_sha256": "03ad60d30f6868bb116937dbef5ce0b32c0dc2bb4b4d32174d098c462660e73f"
+   },
+   {
+    "slug": "alkindi",
+    "product": "Alkindi",
+    "substance": "hydrocortisone",
+    "ema_number": "EMEA/H/C/004416",
+    "pdf_sha256": "d2da6da7ad0a03de34e570e6f76dcc67f8a8316cf029cfcffa0be09a1b665544"
+   },
+   {
+    "slug": "abasaglar",
+    "product": "Abasaglar (previously Abasria)",
+    "substance": "insulin glargine",
+    "ema_number": "EMEA/H/C/002835",
+    "pdf_sha256": "8a48895fa1a195b1b88589b8cd0ee2e2b7b31cd9b013ed1703865e2f5891fd58"
+   },
+   {
+    "slug": "circadin",
+    "product": "Circadin",
+    "substance": "melatonin",
+    "ema_number": "EMEA/H/C/000695",
+    "pdf_sha256": "3017f870241dac3ebcc1e9e3316286f78f9cbb94c80634571ffcb14a78331107"
+   },
+   {
+    "slug": "genvoya",
+    "product": "Genvoya",
+    "substance": "elvitegravir cobicistat emtricitabine tenofovir alafenamide",
+    "ema_number": "EMEA/H/C/004042",
+    "pdf_sha256": "5b1a306ad5f7dd33700254558ee14691810f4eafdcf9d1256ccc229ad5e01997"
+   },
+   {
+    "slug": "inaqovi",
+    "product": "Inaqovi",
+    "substance": "cedazuridine decitabine",
+    "ema_number": "EMEA/H/C/005823",
+    "pdf_sha256": "9f3fe1d6634283c7c066266820857496d8e5837ab4c6288430480e60227f1b7d"
+   },
+   {
+    "slug": "maapliv",
+    "product": "Maapliv",
+    "substance": "amino acids",
+    "ema_number": "EMEA/H/C/005557",
+    "pdf_sha256": "8d6963eccc4b3ce68bd8bd19d230548fc047e79b1cbc83ca0cbe550c750005cb"
+   },
+   {
+    "slug": "tesavel",
+    "product": "Tesavel",
+    "substance": "sitagliptin",
+    "ema_number": "EMEA/H/C/000910",
+    "pdf_sha256": "8addcb407da8089454371dd22f7432a978ec735825167d238bfcd87dd57f7eb3"
+   },
+   {
+    "slug": "silapo",
+    "product": "Silapo",
+    "substance": "epoetin zeta",
+    "ema_number": "EMEA/H/C/000760",
+    "pdf_sha256": "b64bab2695f111765204ca0695c8777dd4fde4f211eddcb7966b87838f8157cb"
+   },
+   {
+    "slug": "ventavis",
+    "product": "Ventavis",
+    "substance": "iloprost",
+    "ema_number": "EMEA/H/C/000474",
+    "pdf_sha256": "5d47ed2259ef5bba769bbe7ea3d0dcd7a97f55cbf461ed2c9672f6d6834b03fd"
+   },
+   {
+    "slug": "imjudo",
+    "product": "Imjudo",
+    "substance": "tremelimumab",
+    "ema_number": "EMEA/H/C/006016",
+    "pdf_sha256": "6bbbcaef60ab61ceb8573c11cda8455091c8e664288dc073840cd557f6006338"
+   },
+   {
+    "slug": "xadago",
+    "product": "Xadago",
+    "substance": "safinamide",
+    "ema_number": "EMEA/H/C/002396",
+    "pdf_sha256": "48b01ba5b1179c2ba1e43605dbb52f4115246d6aa2dd76fd1814d41eff2382ed"
+   },
+   {
+    "slug": "nucala",
+    "product": "Nucala",
+    "substance": "mepolizumab",
+    "ema_number": "EMEA/H/C/003860",
+    "pdf_sha256": "297766dd530d777167969a87af3c0ff120dce3cd78dcb8c4ddbec012a3bcb033"
+   },
+   {
+    "slug": "lemtrada",
+    "product": "Lemtrada",
+    "substance": "alemtuzumab",
+    "ema_number": "EMEA/H/C/003718",
+    "pdf_sha256": "8652bc7c0f6f3ec92585747cff857d3cbc26c60644c416baad10a5e11adb7254"
+   },
+   {
+    "slug": "teduglutide-viatris",
+    "product": "Teduglutide Viatris",
+    "substance": "teduglutide",
+    "ema_number": "EMEA/H/C/006564",
+    "pdf_sha256": "afa59328ac3481380913b8336173f0b9d2c6effda8327499dcfc1556cdffe20c"
+   },
+   {
+    "slug": "jorveza",
+    "product": "Jorveza",
+    "substance": "budesonide",
+    "ema_number": "EMEA/H/C/004655",
+    "pdf_sha256": "80168fbedb4b00c0a889b8b0862fc6573379497e66db270467d63b263635ec1d"
+   },
+   {
+    "slug": "bylvay",
+    "product": "Bylvay",
+    "substance": "odevixibat",
+    "ema_number": "EMEA/H/C/004691",
+    "pdf_sha256": "766f91183de21b66c29f1c6931f9ce6f188004acb0685dc9b2d7b67afd98d71f"
+   },
+   {
+    "slug": "vaxchora",
+    "product": "Vaxchora",
+    "substance": "cholera vaccine oral live",
+    "ema_number": "EMEA/H/C/003876",
+    "pdf_sha256": "360513c11ff53f06016a27f3181490309bf6324803f28da2601371cae37b7ece"
+   },
+   {
+    "slug": "zeydovio",
+    "product": "Zeydovio",
+    "substance": "glepaglutide",
+    "ema_number": "EMEA/H/C/005855",
+    "pdf_sha256": "9c0ab37a81d4b5a62b7e5ac98b64b0c80a8aae417be83345fc3459ee89476c19"
+   },
+   {
+    "slug": "noxafil",
+    "product": "Noxafil",
+    "substance": "posaconazole",
+    "ema_number": "EMEA/H/C/000610",
+    "pdf_sha256": "bfc2a27f2fb2c982d1e4beb55db11eb1ad163481d32f08c94b54ec38f96ef5b5"
+   },
+   {
+    "slug": "nintedanib-accord",
+    "product": "Nintedanib Accord",
+    "substance": "nintedanib",
+    "ema_number": "EMEA/H/C/006179",
+    "pdf_sha256": "18e9af7a44ac27963aac36d656ee7baabb38eaf18d89e8880b4e326969ad694b"
+   },
+   {
+    "slug": "lumykras",
+    "product": "Lumykras",
+    "substance": "sotorasib",
+    "ema_number": "EMEA/H/C/005522",
+    "pdf_sha256": "3def3e20469c47be2c1e0dc423ffbd7ecccc89e51d789879090c1b435792befd"
+   },
+   {
+    "slug": "inovelon",
+    "product": "Inovelon",
+    "substance": "rufinamide",
+    "ema_number": "EMEA/H/C/000660",
+    "pdf_sha256": "c3344cd944de0a3f8f1f3d26ed33d9cc83deb536f714a448cdd6500e2e0b06d7"
+   },
+   {
+    "slug": "carmustine-medac",
+    "product": "Carmustine medac (previously Carmustine Obvius)",
+    "substance": "carmustine",
+    "ema_number": "EMEA/H/C/004326",
+    "pdf_sha256": "9664762dde397fcc1888249f30543eb5a860303e3ec119e07ff27175b5976fe5"
+   }
+  ],
+  "dev": [
+   {
+    "slug": "daurismo",
+    "product": "Daurismo",
+    "substance": "glasdegib",
+    "ema_number": "EMEA/H/C/004878",
+    "pdf_sha256": "a5bab2a51a25bdd3954f0eb4aaacf9d6015954ce634314a53b6d43ba7cbc61de"
+   },
+   {
+    "slug": "qtern",
+    "product": "Qtern",
+    "substance": "saxagliptin dapagliflozin",
+    "ema_number": "EMEA/H/C/004057",
+    "pdf_sha256": "adc0cc824bf2c49a5cad2b68ab00cf9cf13a60113a97331e7cf649602c36b93e"
+   },
+   {
+    "slug": "ninlaro",
+    "product": "Ninlaro",
+    "substance": "ixazomib",
+    "ema_number": "EMEA/H/C/003844",
+    "pdf_sha256": "b5d62f20bac1da15873bb00c603e5145701b2ac61ab7a386a34e3efdfe1e193f"
+   },
+   {
+    "slug": "entyvio",
+    "product": "Entyvio",
+    "substance": "vedolizumab",
+    "ema_number": "EMEA/H/C/002782",
+    "pdf_sha256": "3d6ba3681a1d0775f0244dea2efe5bbcd88dbb2a6c736f41490947f42cd86c3e"
+   },
+   {
+    "slug": "proquad",
+    "product": "ProQuad",
+    "substance": "measles mumps rubella and varicella vaccine live",
+    "ema_number": "EMEA/H/C/000622",
+    "pdf_sha256": "10f5a1e20845cc2273c111fca146c4950a4ba676fc814ddf4efcc5e150ea48b9"
+   },
+   {
+    "slug": "ammonaps",
+    "product": "Ammonaps",
+    "substance": "phenylbutyrate",
+    "ema_number": "EMEA/H/C/000219",
+    "pdf_sha256": "d7f61481bd5867dc2a2e6b2d769717aac6c87173b44c95193280952f33c87989"
+   },
+   {
+    "slug": "zutectra",
+    "product": "Zutectra",
+    "substance": "human hepatitis b immunoglobulin",
+    "ema_number": "EMEA/H/C/001089",
+    "pdf_sha256": "e332695c0c37bfa7e97b4663e277364e770c0ea63dfa1bb50318ba9bc47dacd1"
+   },
+   {
+    "slug": "atriance",
+    "product": "Atriance",
+    "substance": "nelarabine",
+    "ema_number": "EMEA/H/C/000752",
+    "pdf_sha256": "2bf7668768bd3aa60537f933d45ac392f67c05b63da0a820d6f007a1a923ee2b"
+   },
+   {
+    "slug": "cinacalcet-viatris",
+    "product": "Cinacalcet Viatris (previously Cinacalcet Mylan)",
+    "substance": "cinacalcet",
+    "ema_number": "EMEA/H/C/004014",
+    "pdf_sha256": "218290564750ddf17a6da500c5905eee507a9a8e7b259de18275baa2325373bb"
+   },
+   {
+    "slug": "faslodex",
+    "product": "Faslodex",
+    "substance": "fulvestrant",
+    "ema_number": "EMEA/H/C/000540",
+    "pdf_sha256": "9f45335b79490cb1e57dbbfaec134717af9917dfaedd10e130c460e5e802a055"
+   },
+   {
+    "slug": "recarbrio",
+    "product": "Recarbrio",
+    "substance": "imipenem cilastatin relebactam",
+    "ema_number": "EMEA/H/C/004808",
+    "pdf_sha256": "6df728e843b89ce35ac9f59cc0c71e844e3ab8eb8cf07c38dd787a51bfb82d99"
+   },
+   {
+    "slug": "vaxrabeo",
+    "product": "VaxRabeo",
+    "substance": "rabies vaccine inactivated for human",
+    "ema_number": "EMEA/H/C/006602",
+    "pdf_sha256": "95bbb2b4a6a8626ab6bf3e5e6193db64cd6d4c8ef0a1103bcebb0267481e21cb"
+   },
+   {
+    "slug": "xgeva",
+    "product": "Xgeva",
+    "substance": "denosumab",
+    "ema_number": "EMEA/H/C/002173",
+    "pdf_sha256": "128fc1cc30bb902fd35b573513956c486b321d921f1c9f82cbb86938b613ea4c"
+   },
+   {
+    "slug": "supemtek",
+    "product": "Supemtek",
+    "substance": "trivalent influenza vaccine recombinant prepared in cell culture",
+    "ema_number": "EMEA/H/C/006674",
+    "pdf_sha256": "4db2f6f16b73e995d209712d5731eaaa40b49f8c59cfc19d0ed5e0a9a76cfae7"
+   },
+   {
+    "slug": "verquvo",
+    "product": "Verquvo",
+    "substance": "vericiguat",
+    "ema_number": "EMEA/H/C/005319",
+    "pdf_sha256": "921bd391878edf5937e6cad7fa2d352c9cb07d15028add2981fad732c0a0005d"
+   },
+   {
+    "slug": "otezla",
+    "product": "Otezla",
+    "substance": "apremilast",
+    "ema_number": "EMEA/H/C/003746",
+    "pdf_sha256": "365c3666a09b72aa15c9d192663d7329fba647176510947b026ac739cbfdc4a3"
+   },
+   {
+    "slug": "oncaspar",
+    "product": "Oncaspar",
+    "substance": "pegaspargase",
+    "ema_number": "EMEA/H/C/003789",
+    "pdf_sha256": "4d76d10b6657b2bc612235d60db77f1024fa547fd9415b17f369967ca7499e9f"
+   },
+   {
+    "slug": "fuzeon",
+    "product": "Fuzeon",
+    "substance": "enfuvirtide",
+    "ema_number": "EMEA/H/C/000514",
+    "pdf_sha256": "e89d317a43084b88c577a5e2fa9e8f995c2b6672ed7d5ae08eb316c0043e17cf"
+   },
+   {
+    "slug": "pombiliti",
+    "product": "Pombiliti",
+    "substance": "cipaglucosidase alfa",
+    "ema_number": "EMEA/H/C/005703",
+    "pdf_sha256": "69c98b51c74a9013e98a072cc1beba87c9d436bdee16ea14089fbee4e87a95be"
+   },
+   {
+    "slug": "irbesartan-hydrochlorothiazide-zentiva",
+    "product": "Irbesartan Hydrochlorothiazide Zentiva (previously Irbesartan Hydrochlorothiazide Winthrop)",
+    "substance": "irbesartan hydrochlorothiazide",
+    "ema_number": "EMEA/H/C/000783",
+    "pdf_sha256": "a042eb891ea2c5486827adad4aa2697b20f0615135f11f14a4bb7f7559935cbd"
+   },
+   {
+    "slug": "nexviadyme",
+    "product": "Nexviadyme",
+    "substance": "avalglucosidase alfa",
+    "ema_number": "EMEA/H/C/005501",
+    "pdf_sha256": "d207e8dfb06ed51acd5e51512d83009211f6066e688c156197b485f17833d2a0"
+   },
+   {
+    "slug": "ulunar-breezhaler",
+    "product": "Ulunar Breezhaler",
+    "substance": "indacaterol glycopyrronium",
+    "ema_number": "EMEA/H/C/003875",
+    "pdf_sha256": "feb22e21a651dff4c769ae573326fcbecc7ac63f564a25098198df9e6a3e4409"
+   },
+   {
+    "slug": "inijaq",
+    "product": "Inijaq",
+    "substance": "tofacitinib",
+    "ema_number": "EMEA/H/C/006698",
+    "pdf_sha256": "678d218ed20a9df53026bea9b8519ad5559d15e168a50bf376c8a6897de93c83"
+   },
+   {
+    "slug": "pradaxa",
+    "product": "Pradaxa",
+    "substance": "dabigatran etexilate",
+    "ema_number": "EMEA/H/C/000829",
+    "pdf_sha256": "97eb500b7cc10df21603b78297141a9468702d97ae28ea7540713595858adc14"
+   },
+   {
+    "slug": "protopic",
+    "product": "Protopic",
+    "substance": "tacrolimus",
+    "ema_number": "EMEA/H/C/000374",
+    "pdf_sha256": "5825006b3b9f5f6765fd606bf2f8808250e5df6121179a915de3a36fc9e9b9e4"
+   },
+   {
+    "slug": "anagrelide-viatris",
+    "product": "Anagrelide Viatris (previously Anagrelide Mylan)",
+    "substance": "anagrelide",
+    "ema_number": "EMEA/H/C/004585",
+    "pdf_sha256": "41b694c55d3c60ad1b1b7fd6946d98e97b0007bd33db9f104e091d2078ebc4a8"
+   },
+   {
+    "slug": "ngenla",
+    "product": "Ngenla",
+    "substance": "somatrogon",
+    "ema_number": "EMEA/H/C/005633",
+    "pdf_sha256": "b39176b1ae7db8bc33e0c9834cc60cdca45ec5a4dd1bf9edf10d6f3ed87d069c"
+   },
+   {
+    "slug": "ertapenem-sun",
+    "product": "Ertapenem SUN",
+    "substance": "ertapenem",
+    "ema_number": "EMEA/H/C/005815",
+    "pdf_sha256": "23ef85ab7e3d2d418a0c9d9d3bd1ae1f72006f04b4349f11c6849527e0e1bdbb"
+   },
+   {
+    "slug": "sialanar",
+    "product": "Sialanar",
+    "substance": "glycopyrronium",
+    "ema_number": "EMEA/H/C/003883",
+    "pdf_sha256": "8c4b586497425793c583cb17adc935227ac9393efe44af865e60b0e01b19ce71"
+   },
+   {
+    "slug": "pylobactell",
+    "product": "Pylobactell",
+    "substance": "c urea",
+    "ema_number": "EMEA/H/C/000151",
+    "pdf_sha256": "b821c399c04165939b30dc18ddc3ac13801c452d65a0ebb4316ec3a2695c0b5b"
+   },
+   {
+    "slug": "lysakare",
+    "product": "LysaKare",
+    "substance": "arginine lysine",
+    "ema_number": "EMEA/H/C/004541",
+    "pdf_sha256": "4108d4eef8e66632df89febfcf0dd872de2c979d94d656962106af2dc1b38e9e"
+   },
+   {
+    "slug": "methylthioninium-chloride-proveblue",
+    "product": "Methylthioninium chloride Proveblue",
+    "substance": "methylthioninium",
+    "ema_number": "EMEA/H/C/002108",
+    "pdf_sha256": "19c53bf82f55a8d25e4c6a9ce5fce20575d1af796cef659dc721231268971317"
+   },
+   {
+    "slug": "tresiba",
+    "product": "Tresiba",
+    "substance": "insulin degludec",
+    "ema_number": "EMEA/H/C/002498",
+    "pdf_sha256": "b4c099eb5b8b3565c60749a59b5111f9719658ee1e926d19ddcb8806358606fc"
+   },
+   {
+    "slug": "emtricitabine-tenofovir-alafenamide-viatris",
+    "product": "Emtricitabine / Tenofovir alafenamide Viatris",
+    "substance": "emtricitabine tenofovir alafenamide",
+    "ema_number": "EMEA/H/C/006469",
+    "pdf_sha256": "9356fb8bf206d09665510ca9b5425c7ec9066b977a1fb4745bd22abdda340d0b"
+   },
+   {
+    "slug": "prevenar-20",
+    "product": "Prevenar 20 (previously Apexxnar)",
+    "substance": "pneumococcal polysaccharide conjugate vaccine valent adsorbed",
+    "ema_number": "EMEA/H/C/005451",
+    "pdf_sha256": "ffb2fa36591657d05f63c39c430dce6ce7f6d322a72f7cd01541a0ba5f58b602"
+   },
+   {
+    "slug": "prasugrel-viatris",
+    "product": "Prasugrel Viatris (previously Prasugrel Mylan)",
+    "substance": "prasugrel",
+    "ema_number": "EMEA/H/C/004644",
+    "pdf_sha256": "7beae4b62105463f66fe595711eeda85a009d76c25474934e99431a1a655597e"
+   },
+   {
+    "slug": "wezenla",
+    "product": "Wezenla",
+    "substance": "ustekinumab",
+    "ema_number": "EMEA/H/C/006132",
+    "pdf_sha256": "ee8a4a8f48f02ce6abe6b0d6d8b9c74092ca858a6dbb9266fd0c8cbbf48dea12"
+   }
+  ],
+  "test": [
+   {
+    "slug": "jascayd",
+    "product": "Jascayd",
+    "substance": "nerandomilast",
+    "ema_number": "EMEA/H/C/006405",
+    "pdf_sha256": "9b0a2c3d2d975930804b2e276e5b7b9294957943e74d8a125afda96703085979"
+   },
+   {
+    "slug": "orgovyx",
+    "product": "Orgovyx",
+    "substance": "relugolix",
+    "ema_number": "EMEA/H/C/005353",
+    "pdf_sha256": "1a23ed81857a500daa17a19ffe2f7b5fe00548946a5d208f3d1fedb725f560d5"
+   },
+   {
+    "slug": "nepexto",
+    "product": "Nepexto",
+    "substance": "etanercept",
+    "ema_number": "EMEA/H/C/004711",
+    "pdf_sha256": "05419723c9bfe0492dc864dd2e739c274eae9ad0627429beec93284fa87a523e"
+   },
+   {
+    "slug": "respreeza",
+    "product": "Respreeza",
+    "substance": "alpha proteinase inhibitor human",
+    "ema_number": "EMEA/H/C/002739",
+    "pdf_sha256": "5f2ff9700d6bc1683fdfcefe3e3bc988c898da4ec8235101077882e88d43a0d2"
+   },
+   {
+    "slug": "xiliarx",
+    "product": "Xiliarx",
+    "substance": "vildagliptin",
+    "ema_number": "EMEA/H/C/001051",
+    "pdf_sha256": "c3c779825defe3cdfa205addcc4b8b8a94be37db71677d7ad8fe56f9ecb64ea0"
+   },
+   {
+    "slug": "puregon",
+    "product": "Puregon",
+    "substance": "follitropin beta",
+    "ema_number": "EMEA/H/C/000086",
+    "pdf_sha256": "2631d15cb0eb1d3f990121a9c2f9c236250267d1cd75aac811c82af371f84493"
+   },
+   {
+    "slug": "incresync",
+    "product": "Incresync",
+    "substance": "alogliptin pioglitazone",
+    "ema_number": "EMEA/H/C/002178",
+    "pdf_sha256": "cbd1851f0d7bf897be948ef8b74484626964929eb5e4c45499b1be3f0ce7ae66"
+   },
+   {
+    "slug": "vyndaqel",
+    "product": "Vyndaqel",
+    "substance": "tafamidis",
+    "ema_number": "EMEA/H/C/002294",
+    "pdf_sha256": "a950888d9d6283405ccd741c9b3947a2408725723b1cceb6d6b6a85fd1c3a747"
+   },
+   {
+    "slug": "cancidas",
+    "product": "Cancidas (previously Caspofungin MSD)",
+    "substance": "caspofungin",
+    "ema_number": "EMEA/H/C/000379",
+    "pdf_sha256": "6dd11a424b362e655ce61e4c49586bb6e658af1133d504982e2602258f5f83f7"
+   },
+   {
+    "slug": "ucedane",
+    "product": "Ucedane",
+    "substance": "carglumic acid",
+    "ema_number": "EMEA/H/C/004019",
+    "pdf_sha256": "76ff292ea8392397cd0eca8823a55fd8ab260518adbb19a8404d67763240e455"
+   },
+   {
+    "slug": "tecartus",
+    "product": "Tecartus",
+    "substance": "brexucabtagene autoleucel",
+    "ema_number": "EMEA/H/C/005102",
+    "pdf_sha256": "61cc7bd2f48c387ef7f6f56dc4326aac5cdfa4218dfcdc7bbd7be06699db0617"
+   },
+   {
+    "slug": "busulfan-fresenius-kabi",
+    "product": "Busulfan Fresenius Kabi",
+    "substance": "busulfan",
+    "ema_number": "EMEA/H/C/002806",
+    "pdf_sha256": "803007b850189812dae1406bc9fec1c869aaeaaacf0104c26b1fa84613ab3fe2"
+   },
+   {
+    "slug": "pazenir",
+    "product": "Pazenir",
+    "substance": "paclitaxel",
+    "ema_number": "EMEA/H/C/004441",
+    "pdf_sha256": "3813b0b84f80f1c919e14862791a4fe960b22d62ad43d745be3cb0f0baf47968"
+   },
+   {
+    "slug": "vedrop",
+    "product": "Vedrop",
+    "substance": "tocofersolan",
+    "ema_number": "EMEA/H/C/000920",
+    "pdf_sha256": "15bc3d5810e3af668a3eada567994ad5f1d69cab94cfbce20b3809e9853d7b41"
+   },
+   {
+    "slug": "cerezyme",
+    "product": "Cerezyme",
+    "substance": "imiglucerase",
+    "ema_number": "EMEA/H/C/000157",
+    "pdf_sha256": "69a92931d7a6103987781141d4940cde8f41b6089f4bedbec222b039bd029e1e"
+   },
+   {
+    "slug": "deltyba",
+    "product": "Deltyba",
+    "substance": "delamanid",
+    "ema_number": "EMEA/H/C/002552",
+    "pdf_sha256": "01cc4a7c523279dac137078fb80d943fa857902e17db24b4ca24b54d68dbb895"
+   },
+   {
+    "slug": "deferiprone-lipomed",
+    "product": "Deferiprone Lipomed",
+    "substance": "deferiprone",
+    "ema_number": "EMEA/H/C/004710",
+    "pdf_sha256": "fa2700a3cd20039879c4fd1ae88c07b5ebc69e72fa3841164205135f26dc52f6"
+   },
+   {
+    "slug": "zynyz",
+    "product": "Zynyz",
+    "substance": "retifanlimab",
+    "ema_number": "EMEA/H/C/006194",
+    "pdf_sha256": "225414ccffa2cca5fe85b367286d54fd1bf9448cad2dcff9856296df62008adc"
+   },
+   {
+    "slug": "cervarix",
+    "product": "Cervarix",
+    "substance": "human papillomavirus vaccine types recombinant adjuvanted adsorbed",
+    "ema_number": "EMEA/H/C/000721",
+    "pdf_sha256": "8e78cfc800f6b86680049fde9db1c0789745d8e471cb04fab12f5a34fdc1917a"
+   },
+   {
+    "slug": "ilaris",
+    "product": "Ilaris",
+    "substance": "canakinumab",
+    "ema_number": "EMEA/H/C/001109",
+    "pdf_sha256": "dab74bfeca2bcb286b07151a7bc327aaa62f3eb7f0ded500ec062f70f9bdfb5a"
+   },
+   {
+    "slug": "skytrofa",
+    "product": "Skytrofa (previously Lonapegsomatropin Ascendis Pharma)",
+    "substance": "lonapegsomatropin",
+    "ema_number": "EMEA/H/C/005367",
+    "pdf_sha256": "0a5b4e3df5eb4fd3e917f1fe84a5a1d555540ca24ab4f008a8c7ca1a430c473e"
+   },
+   {
+    "slug": "bavencio",
+    "product": "Bavencio",
+    "substance": "avelumab",
+    "ema_number": "EMEA/H/C/004338",
+    "pdf_sha256": "f560adf7edd288792b6bab7ddc310f7fd91bf0a1dac83f52d792a783eade17a3"
+   },
+   {
+    "slug": "neupro",
+    "product": "Neupro",
+    "substance": "rotigotine",
+    "ema_number": "EMEA/H/C/000626",
+    "pdf_sha256": "8c1c13f4377b291e92778d0cf7bf84640db85e338315a5f9bf30e0c0a33c9a3d"
+   },
+   {
+    "slug": "praluent",
+    "product": "Praluent",
+    "substance": "alirocumab",
+    "ema_number": "EMEA/H/C/003882",
+    "pdf_sha256": "6f3a557966433735403c271f4c209bc5a5dfed09df157b3e3075babd7406462f"
+   },
+   {
+    "slug": "abevmy",
+    "product": "Abevmy",
+    "substance": "bevacizumab",
+    "ema_number": "EMEA/H/C/005327",
+    "pdf_sha256": "129c262aac15b98ba71de4c4562c524ad131aaa6127a24070698111c2eac1016"
+   },
+   {
+    "slug": "alhemo",
+    "product": "Alhemo",
+    "substance": "concizumab",
+    "ema_number": "EMEA/H/C/005938",
+    "pdf_sha256": "5fce5f4d770bcf88408c9c2a94dddea27b5aa712b2a9d10509a9386c1322fe98"
+   },
+   {
+    "slug": "zytiga",
+    "product": "Zytiga",
+    "substance": "abiraterone",
+    "ema_number": "EMEA/H/C/002321",
+    "pdf_sha256": "1cd8edc18fae83339cc466c58b27be12ff13a584e8ad30419a21aea3ec2adf1f"
+   },
+   {
+    "slug": "icandra",
+    "product": "Icandra (previously Vildagliptin / metformin hydrochloride Novartis)",
+    "substance": "vildagliptin metformin",
+    "ema_number": "EMEA/H/C/001050",
+    "pdf_sha256": "408a2d37d016f940ec96f3dcc5ef16c97c51fa0910f591b6076840bc586c6bfe"
+   },
+   {
+    "slug": "qdenga",
+    "product": "Qdenga",
+    "substance": "dengue tetravalent vaccine live attenuated",
+    "ema_number": "EMEA/H/C/005155",
+    "pdf_sha256": "f0e1da92d206a9ab00b8eab81d75d970f8b633f9b7c5ab9ec49d461a2b3745c5"
+   },
+   {
+    "slug": "hemgenix",
+    "product": "Hemgenix",
+    "substance": "etranacogene dezaparvovec",
+    "ema_number": "EMEA/H/C/004827",
+    "pdf_sha256": "401706c55058fc08bee543581a5958c55aedec3e84eb254d503c8ac238757ce2"
+   },
+   {
+    "slug": "avtozma",
+    "product": "Avtozma",
+    "substance": "tocilizumab",
+    "ema_number": "EMEA/H/C/006196",
+    "pdf_sha256": "9d92531d46b8548da398ca814add988281604f0d2cf317be167cf3a13a29239a"
+   }
+  ]
+ }
+}

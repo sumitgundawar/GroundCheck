@@ -1,0 +1,67 @@
+{
+ "model": "gc-rerank",
+ "base": "sentence-transformers/all-MiniLM-L6-v2 (Apache-2.0), cross-encoder head",
+ "shipped_pool": 20,
+ "training": {
+  "pairs": 8878,
+  "steps": "about 2,400 of a planned 4,400 (stopped early on a time limit; best dev checkpoint kept)",
+  "device": "MPS, batch 4 queries x 8 passages, max_len 160",
+  "data": "train split labels only"
+ },
+ "selection": "dev (1,500 questions); test (2,000 questions) run once",
+ "dev": {
+  "split": "dev",
+  "baseline_hybrid": {
+   "n": 1500,
+   "recall@1": 0.2853,
+   "recall@2": 0.3987,
+   "recall@4": 0.5233,
+   "recall@10": 0.6853,
+   "mrr@20": 0.4126
+  },
+  "rerank_pool12_as_shipped": {
+   "n": 1500,
+   "recall@1": 0.6087,
+   "recall@2": 0.6667,
+   "recall@4": 0.706,
+   "recall@10": 0.7213,
+   "mrr@20": 0.658
+  },
+  "rerank_pool20": {
+   "n": 1500,
+   "recall@1": 0.636,
+   "recall@2": 0.7153,
+   "recall@4": 0.7647,
+   "recall@10": 0.7987,
+   "mrr@20": 0.6973
+  }
+ },
+ "test": {
+  "split": "test",
+  "baseline_hybrid": {
+   "n": 2000,
+   "recall@1": 0.3345,
+   "recall@2": 0.4525,
+   "recall@4": 0.5715,
+   "recall@10": 0.7265,
+   "mrr@20": 0.4605
+  },
+  "rerank_pool12_as_shipped": {
+   "n": 2000,
+   "recall@1": 0.626,
+   "recall@2": 0.697,
+   "recall@4": 0.738,
+   "recall@10": 0.759,
+   "mrr@20": 0.6826
+  },
+  "rerank_pool20": {
+   "n": 2000,
+   "recall@1": 0.6185,
+   "recall@2": 0.713,
+   "recall@4": 0.778,
+   "recall@10": 0.824,
+   "mrr@20": 0.6932
+  }
+ },
+ "note": "recall@k = a gold passage in the top k of the hybrid candidates. Candidate pools are the top 20 hybrid results; gold outside them counts as a miss for both systems."
+}

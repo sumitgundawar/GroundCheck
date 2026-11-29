@@ -536,6 +536,8 @@ _EXPLAIN = {
                         "a person should check them.",
     "no_checkable_claims": "The answer makes no claim that can be checked, so nothing was verified.",
     "no_relevant_source": "No trusted source is relevant to this question, so the answer cannot be verified.",
+    "source_other_region": "A source the claims rest on comes from another region's authority, so a person "
+                           "should check them against this region's sources.",
 }
 
 
@@ -585,6 +587,17 @@ def _addresses(question: str, claims: list[VerifiedClaim]) -> bool | None:
             if section in sections or ((section not in specific or mixed) and cue.search(body)):
                 return True
     return False
+
+
+def _foreign_claim_sources(claims) -> list[str]:
+    """Ids of cited sources that name a region other than the active profile's. Only a pass is ever held back by this."""
+    profile = regions.current()
+    found = []
+    for c in claims:
+        record = _record(c.source_id) if c.source_id else None
+        if record is not None and profile.foreign_regions(record) and c.source_id not in found:
+            found.append(c.source_id)
+    return found
 
 
 def verify(question: str, answer: str, sources: list[str] | None = None, patient: PatientContext | None = None,
@@ -698,4 +711,6 @@ def verify(question: str, answer: str, sources: list[str] | None = None, patient
         return resolve("review", "answer_off_topic")
     if any(x.status == "review" for x in assessed):
         return resolve("review", "claim_unverified")
+    if _foreign_claim_sources(out):
+        return resolve("review", "source_other_region")
     return resolve("pass", "verified")

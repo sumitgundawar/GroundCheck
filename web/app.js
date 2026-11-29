@@ -791,6 +791,27 @@ function renderDecision(data) {
     renderClaimRows(null);
   }
   renderRedaction(data.redaction);
+  renderNotices(data.notices);
+}
+
+const NOTICE_CODES = ["not_in_region_register"];
+
+function noticeText(n) {
+  const params = n.params || {};
+  if (n.code === "not_in_region_register") return t("msg.notice.not_in_region_register", "{drug} is not listed in the {register} register for this region.", params);
+  return "";
+}
+
+function renderNotices(notices) {
+  const list = $("notices");
+  list.textContent = "";
+  const shown = (notices || []).filter((n) => n && NOTICE_CODES.includes(n.code));
+  list.hidden = shown.length === 0;
+  shown.forEach((n) => {
+    const li = document.createElement("li");
+    li.textContent = noticeText(n);
+    list.appendChild(li);
+  });
 }
 
 // A question that proposes a regimen: the verdict first, then each part of the

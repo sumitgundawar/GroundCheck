@@ -817,7 +817,9 @@ def _run_in_region(raw_query: str, settings: "Settings | None", client_id: str, 
     results = retrieval.search(query, cfg.top_k)
     # Hybrid results are in fused-rank order, so take the best cosine score
     # explicitly rather than the first result's.
-    top_score = max((s for _, s in results), default=0.0)
+    top_score = getattr(results, "gate_score", None)
+    if top_score is None:
+        top_score = max((s for _, s in results), default=0.0)
     source_records = [r for r, _ in results]
     sources = [
         Source(

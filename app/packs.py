@@ -108,6 +108,8 @@ class Manifest(BaseModel):
     effective_from: date | None = None
     expires_on: date | None = None
     synthetic: bool = False
+    authority: str = Field(default="", max_length=120)
+    region: str = Field(default="", max_length=3)
     files: list[FileEntry] = Field(max_length=MAX_FILES)
 
     @field_validator("name")
@@ -115,6 +117,13 @@ class Manifest(BaseModel):
     def _name(cls, v: str) -> str:
         if not _NAME.match(v):
             raise ValueError("use 2 to 64 lower-case letters, digits, '.', '_' or '-', starting with a letter or digit")
+        return v
+
+    @field_validator("region")
+    @classmethod
+    def _region(cls, v: str) -> str:
+        if v and not re.fullmatch(r"[A-Z]{2,3}", v):
+            raise ValueError("must be 2 or 3 capital letters, such as UK or EU")
         return v
 
     @field_validator("version")
@@ -483,7 +492,7 @@ def assemble(meta: dict, files: dict[str, bytes], titles: dict[str, str] | None 
 
 
 META_FIELDS = ("name", "version", "publisher", "licence", "jurisdiction", "description", "effective_from",
-               "expires_on", "synthetic")
+               "expires_on", "synthetic", "authority", "region")
 
 
 def build_pack(src_dir: Path, out_path: Path, private_key: bytes | None = None) -> dict:
@@ -545,6 +554,7 @@ def inspect_pack(source: bytes | Path | str, keys: dict[str, TrustedKey] | None 
     return {
         "name": m.name, "version": m.version, "publisher": m.publisher, "licence": m.licence,
         "jurisdiction": m.jurisdiction, "description": m.description, "synthetic": m.synthetic,
+        "authority": m.authority, "region": m.region,
         "effective_from": m.effective_from.isoformat() if m.effective_from else None,
         "expires_on": m.expires_on.isoformat() if m.expires_on else None,
         "files": [{"path": e.path, "kind": e.kind, "size": e.size, "sha256": e.sha256} for e in m.files],
@@ -687,7 +697,8 @@ def import_pack(source: bytes | Path | str, *, keys: dict[str, TrustedKey] | Non
             try:
                 created.append(knowledge.import_document(
                     filename, archive.files[entry.path], title=title, owner=manifest.publisher,
-                    effective_from=effective, expires_on=expires, uploaded_by=user_id))
+                    effective_from=effective, expires_on=expires, uploaded_by=user_id,
+                    authority=manifest.authority, region=manifest.region))
             except knowledge.KnowledgeError as exc:
                 if "already version" not in str(exc):
                     raise

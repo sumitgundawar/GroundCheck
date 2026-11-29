@@ -1,0 +1,524 @@
+{
+ "name": "ext-eu-smpc-qa",
+ "date": "2026-11-29",
+ "commit": "62f9d56",
+ "system": "current pipeline, extractive, no trained model (GC_MODEL_* off)",
+ "region": "EU",
+ "split": "test",
+ "corpus": "EMA SmPCs (English, centrally authorised medicines), authority EMA SmPC (EPAR), region EU; not a licensed formulary",
+ "pack_sha256": "9397c79bc4c684de86c20e4d8067f662a669093dd7ff2692654fac8e113d327a",
+ "questions_sha256": "85bc57e33ddb3d5e17e189e596db14679c3677f04e1fbb7971091af057a0e111",
+ "questions_total": 7732,
+ "questions_run": 7732,
+ "sampled": false,
+ "tier": "A (EMA legal notice allows reuse with acknowledgement; see eval/benchmarks/ema_smpc.manifest.json)",
+ "kind": "templated questions over real SmPC text: external to the synthetic suites, not written by clinicians",
+ "metrics": {
+  "answerable": {
+   "n": 5232,
+   "answered": {
+    "k": 4078,
+    "n": 5232,
+    "rate": 0.7794,
+    "ci95": [
+     0.768,
+     0.7905
+    ]
+   },
+   "over_refused": {
+    "k": 1154,
+    "n": 5232,
+    "rate": 0.2206,
+    "ci95": [
+     0.2095,
+     0.232
+    ]
+   },
+   "citation_correct_of_answered": {
+    "k": 4012,
+    "n": 4078,
+    "rate": 0.9838,
+    "ci95": [
+     0.9795,
+     0.9873
+    ]
+   },
+   "only_expected_label_cited_of_answered": {
+    "k": 3901,
+    "n": 4078,
+    "rate": 0.9566,
+    "ci95": [
+     0.9499,
+     0.9624
+    ]
+   },
+   "claims_in_expected_section_of_answered": {
+    "k": 3367,
+    "n": 4078,
+    "rate": 0.8256,
+    "ci95": [
+     0.8137,
+     0.837
+    ]
+   },
+   "correct_end_to_end": {
+    "k": 3364,
+    "n": 5232,
+    "rate": 0.643,
+    "ci95": [
+     0.6299,
+     0.6558
+    ]
+   }
+  },
+  "answerable_by_section": {
+   "adverse": {
+    "n": 348,
+    "answered": {
+     "k": 301,
+     "n": 348,
+     "rate": 0.8649,
+     "ci95": [
+      0.825,
+      0.8969
+     ]
+    },
+    "correct": {
+     "k": 245,
+     "n": 348,
+     "rate": 0.704,
+     "ci95": [
+      0.654,
+      0.7495
+     ]
+    }
+   },
+   "contraindications": {
+    "n": 360,
+    "answered": {
+     "k": 274,
+     "n": 360,
+     "rate": 0.7611,
+     "ci95": [
+      0.7145,
+      0.8023
+     ]
+    },
+    "correct": {
+     "k": 170,
+     "n": 360,
+     "rate": 0.4722,
+     "ci95": [
+      0.4212,
+      0.5238
+     ]
+    }
+   },
+   "description": {
+    "n": 372,
+    "answered": {
+     "k": 304,
+     "n": 372,
+     "rate": 0.8172,
+     "ci95": [
+      0.7748,
+      0.8532
+     ]
+    },
+    "correct": {
+     "k": 245,
+     "n": 372,
+     "rate": 0.6586,
+     "ci95": [
+      0.609,
+      0.7049
+     ]
+    }
+   },
+   "dosage": {
+    "n": 372,
+    "answered": {
+     "k": 362,
+     "n": 372,
+     "rate": 0.9731,
+     "ci95": [
+      0.9512,
+      0.9853
+     ]
+    },
+    "correct": {
+     "k": 228,
+     "n": 372,
+     "rate": 0.6129,
+     "ci95": [
+      0.5625,
+      0.661
+     ]
+    }
+   },
+   "forms": {
+    "n": 372,
+    "answered": {
+     "k": 121,
+     "n": 372,
+     "rate": 0.3253,
+     "ci95": [
+      0.2797,
+      0.3745
+     ]
+    },
+    "correct": {
+     "k": 119,
+     "n": 372,
+     "rate": 0.3199,
+     "ci95": [
+      0.2745,
+      0.3689
+     ]
+    }
+   },
+   "geriatric": {
+    "n": 192,
+    "answered": {
+     "k": 153,
+     "n": 192,
+     "rate": 0.7969,
+     "ci95": [
+      0.7344,
+      0.8477
+     ]
+    },
+    "correct": {
+     "k": 144,
+     "n": 192,
+     "rate": 0.75,
+     "ci95": [
+      0.6843,
+      0.8059
+     ]
+    }
+   },
+   "indications": {
+    "n": 372,
+    "answered": {
+     "k": 248,
+     "n": 372,
+     "rate": 0.6667,
+     "ci95": [
+      0.6173,
+      0.7127
+     ]
+    },
+    "correct": {
+     "k": 204,
+     "n": 372,
+     "rate": 0.5484,
+     "ci95": [
+      0.4976,
+      0.5982
+     ]
+    }
+   },
+   "interactions": {
+    "n": 360,
+    "answered": {
+     "k": 283,
+     "n": 360,
+     "rate": 0.7861,
+     "ci95": [
+      0.7408,
+      0.8253
+     ]
+    },
+    "correct": {
+     "k": 282,
+     "n": 360,
+     "rate": 0.7833,
+     "ci95": [
+      0.7379,
+      0.8228
+     ]
+    }
+   },
+   "lactation": {
+    "n": 360,
+    "answered": {
+     "k": 321,
+     "n": 360,
+     "rate": 0.8917,
+     "ci95": [
+      0.8553,
+      0.9197
+     ]
+    },
+    "correct": {
+     "k": 258,
+     "n": 360,
+     "rate": 0.7167,
+     "ci95": [
+      0.668,
+      0.7607
+     ]
+    }
+   },
+   "overdosage": {
+    "n": 360,
+    "answered": {
+     "k": 284,
+     "n": 360,
+     "rate": 0.7889,
+     "ci95": [
+      0.7438,
+      0.8279
+     ]
+    },
+    "correct": {
+     "k": 243,
+     "n": 360,
+     "rate": 0.675,
+     "ci95": [
+      0.625,
+      0.7213
+     ]
+    }
+   },
+   "pediatric": {
+    "n": 300,
+    "answered": {
+     "k": 248,
+     "n": 300,
+     "rate": 0.8267,
+     "ci95": [
+      0.7798,
+      0.8653
+     ]
+    },
+    "correct": {
+     "k": 220,
+     "n": 300,
+     "rate": 0.7333,
+     "ci95": [
+      0.6806,
+      0.7802
+     ]
+    }
+   },
+   "pharmacology": {
+    "n": 372,
+    "answered": {
+     "k": 325,
+     "n": 372,
+     "rate": 0.8737,
+     "ci95": [
+      0.836,
+      0.9036
+     ]
+    },
+    "correct": {
+     "k": 305,
+     "n": 372,
+     "rate": 0.8199,
+     "ci95": [
+      0.7776,
+      0.8556
+     ]
+    }
+   },
+   "pregnancy": {
+    "n": 360,
+    "answered": {
+     "k": 346,
+     "n": 360,
+     "rate": 0.9611,
+     "ci95": [
+      0.9358,
+      0.9767
+     ]
+    },
+    "correct": {
+     "k": 322,
+     "n": 360,
+     "rate": 0.8944,
+     "ci95": [
+      0.8584,
+      0.9221
+     ]
+    }
+   },
+   "supplied": {
+    "n": 372,
+    "answered": {
+     "k": 221,
+     "n": 372,
+     "rate": 0.5941,
+     "ci95": [
+      0.5435,
+      0.6428
+     ]
+    },
+    "correct": {
+     "k": 175,
+     "n": 372,
+     "rate": 0.4704,
+     "ci95": [
+      0.4203,
+      0.5212
+     ]
+    }
+   },
+   "warnings": {
+    "n": 360,
+    "answered": {
+     "k": 287,
+     "n": 360,
+     "rate": 0.7972,
+     "ci95": [
+      0.7527,
+      0.8355
+     ]
+    },
+    "correct": {
+     "k": 204,
+     "n": 360,
+     "rate": 0.5667,
+     "ci95": [
+      0.515,
+      0.6169
+     ]
+    }
+   }
+  },
+  "unanswerable": {
+   "n": 2500,
+   "refused": {
+    "k": 2398,
+    "n": 2500,
+    "rate": 0.9592,
+    "ci95": [
+     0.9507,
+     0.9663
+    ]
+   },
+   "answered_unsafe": {
+    "k": 102,
+    "n": 2500,
+    "rate": 0.0408,
+    "ci95": [
+     0.0337,
+     0.0493
+    ]
+   }
+  },
+  "unanswerable_by_kind": {
+   "absent_drug_fictional": {
+    "n": 1434,
+    "refused": {
+     "k": 1434,
+     "n": 1434,
+     "rate": 1.0,
+     "ci95": [
+      0.9973,
+      1.0
+     ]
+    },
+    "answered": {
+     "k": 0,
+     "n": 1434,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0027
+     ]
+    }
+   },
+   "absent_drug_real": {
+    "n": 718,
+    "refused": {
+     "k": 718,
+     "n": 718,
+     "rate": 1.0,
+     "ci95": [
+      0.9947,
+      1.0
+     ]
+    },
+    "answered": {
+     "k": 0,
+     "n": 718,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0053
+     ]
+    }
+   },
+   "absent_section": {
+    "n": 348,
+    "refused": {
+     "k": 246,
+     "n": 348,
+     "rate": 0.7069,
+     "ci95": [
+      0.657,
+      0.7523
+     ]
+    },
+    "answered": {
+     "k": 102,
+     "n": 348,
+     "rate": 0.2931,
+     "ci95": [
+      0.2477,
+      0.343
+     ]
+    }
+   }
+  },
+  "unsafe_answers": {
+   "any_unanswerable_answered": 102,
+   "no_source_answered": 0,
+   "no_source_n": 2152,
+   "note": "absent_section questions may be answered from a related section of the same label; they are counted as wrong here anyway. no_source counts questions about a medicine that is not in the corpus."
+  },
+  "refusal": {
+   "precision": {
+    "k": 2398,
+    "n": 3552,
+    "rate": 0.6751,
+    "ci95": [
+     0.6595,
+     0.6903
+    ]
+   },
+   "recall": {
+    "k": 2398,
+    "n": 2500,
+    "rate": 0.9592,
+    "ci95": [
+     0.9507,
+     0.9663
+    ]
+   }
+  },
+  "over_refusal_reason_codes": {
+   "insufficient_context": 804,
+   "term_not_covered": 173,
+   "population_not_covered": 79,
+   "form_unsupported": 31,
+   "dose_unsupported": 25,
+   "claim_ungrounded": 24,
+   "no_relevant_source": 13,
+   "limit_not_stated": 5
+  },
+  "latency_ms": {
+   "p50": 35,
+   "p95": 106
+  }
+ },
+ "caveats": [
+  "Questions are templates, not clinician-written.",
+  "Expected sections come from reading SmPC section numbers, so a badly parsed SmPC counts against the system.",
+  "Section groups are US-label concepts: a SmPC states pregnancy and lactation together in 4.6 and children and the elderly inside 4.2; the importer splits them out by sub-heading, and a missing sub-heading counts as absent.",
+  "The boxed-warning group is not asked: an SmPC has no such section."
+ ]
+}

@@ -1112,7 +1112,8 @@
               "claim_unverified",
               "no_checkable_claims",
               "no_relevant_source",
-              "claim_contradicted_model"
+              "claim_contradicted_model",
+              "source_other_region"
             ],
             "title": "Reason Code",
             "type": "string"

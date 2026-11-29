@@ -29,6 +29,7 @@ from functools import lru_cache
 import numpy as np
 
 from . import config, regions, vectorstore
+from .models import rerank
 
 
 @dataclass
@@ -168,6 +169,9 @@ def write_index(records: list[dict], vectors: np.ndarray) -> None:
                       "site_id"):
             if r.get(extra) is not None:
                 entry[extra] = r[extra]
+        for label in ("authority", "region"):
+            if r.get(label):
+                entry[label] = r[label]
         metadata.append(entry)
 
     store = vectorstore.create()
@@ -410,6 +414,14 @@ def _cosine(value: float) -> float:
 
 def search(query: str, k: int | None = None,
            hybrid: bool | None = None) -> list[tuple[dict, float]]:
+    """Search, then let the optional reranker reorder the candidates (default off). Scores stay cosines and the
+    result carries the original gate score, see app/models/rerank.py."""
+    results = _search_expanded(query, k, hybrid)
+    return rerank.apply(query, results, lambda n: _search_expanded(query, n, hybrid), k or config.TOP_K)
+
+
+def _search_expanded(query: str, k: int | None = None,
+                     hybrid: bool | None = None) -> list[tuple[dict, float]]:
     """Search, and when the active region profile lists other names for a
     medicine in the question, search again with those names added and keep the
     best score per record. A question without such a name searches once, as before."""

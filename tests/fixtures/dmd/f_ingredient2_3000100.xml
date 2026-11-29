@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<INGREDIENT_SUBSTANCES>
+  <ING><ISID>1001</ISID><NM>Zorvane</NM></ING>
+  <ING><ISID>1002</ISID><NM>Quellamine hydrochloride</NM></ING>
+  <ING><ISID>1003</ISID><NM>Withdrawnium</NM><INVALID>1</INVALID></ING>
+</INGREDIENT_SUBSTANCES>

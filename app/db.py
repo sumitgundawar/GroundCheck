@@ -354,6 +354,8 @@ class Source(Base):
     media_type: Mapped[str] = mapped_column(String(100), nullable=False, default="")
     content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     owner: Mapped[str] = mapped_column(String(200), nullable=False, default="")
+    authority: Mapped[str] = mapped_column(String(120), nullable=False, default="")
+    region: Mapped[str] = mapped_column(String(3), nullable=False, default="")
     effective_from: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     expires_on: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     uploaded_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

@@ -91,7 +91,8 @@ def _screening_text(findings: list[str]) -> str:
 
 def import_document(filename: str, data: bytes, *, title: str | None = None, owner: str = "",
                     effective_from: datetime | None = None, expires_on: datetime | None = None,
-                    uploaded_by: int | None = None, max_chars: int = 1000, site_id: int | None = None) -> dict:
+                    uploaded_by: int | None = None, max_chars: int = 1000, site_id: int | None = None,
+                    authority: str = "", region: str = "") -> dict:
     """Parse, chunk and store a document as a pending version. A document belongs to the site it is
     uploaded for, or to none, which shares it with every site; versions and duplicates are per site."""
     parsed = documents.parse(filename, data)
@@ -113,7 +114,8 @@ def import_document(filename: str, data: bytes, *, title: str | None = None, own
         source = Source(
             document_key=key, version=latest + 1, title=title, status="pending",
             filename=guards_input.deidentify((filename or "")[:255]).text, media_type=parsed.media_type, content_sha256=digest,
-            owner=owner.strip()[:200], effective_from=effective_from, expires_on=expires_on,
+            owner=owner.strip()[:200], authority=authority.strip()[:120], region=region.strip().upper()[:3],
+            effective_from=effective_from, expires_on=expires_on,
             uploaded_by=uploaded_by, review_note="", site_id=site_id,
         )
         findings = screen([c.text for c in chunks])
@@ -146,6 +148,8 @@ def _summary(source: Source, chunk_count: int | None = None) -> dict:
         "filename": source.filename,
         "media_type": source.media_type,
         "owner": source.owner,
+        "authority": source.authority,
+        "region": source.region,
         "effective_from": source.effective_from.isoformat() if source.effective_from else None,
         "expires_on": source.expires_on.isoformat() if source.expires_on else None,
         "uploaded_by": source.uploaded_by,
@@ -257,6 +261,8 @@ def approved_records(now: datetime | None = None) -> list[dict]:
                 "document_key": source.document_key,
                 "document_title": source.title,
                 "site_id": source.site_id,
+                "authority": source.authority,
+                "region": source.region,
                 "effective_from": source.effective_from.isoformat() if source.effective_from else None,
                 "expires_on": source.expires_on.isoformat() if source.expires_on else None,
             })

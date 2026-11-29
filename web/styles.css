@@ -1644,7 +1644,9 @@ mark.term-miss { background: var(--warn-bg); color: var(--text); box-shadow: ins
 .suggestion-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip.suggestion { text-align: left; }
 .case-link { color: var(--info); font-weight: 600; text-underline-offset: 2px; }
-.routed[hidden], .refuse-suggestions[hidden], .redaction-line[hidden], .answer-summary[hidden], .claim-rows[hidden] { display: none; }
+.notices { list-style: none; margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--info-border); background: var(--info-bg); color: var(--info); border-radius: 8px; font-size: 13px; }
+.notices li + li { margin-top: var(--space-1); }
+.notices[hidden], .routed[hidden], .refuse-suggestions[hidden], .redaction-line[hidden], .answer-summary[hidden], .claim-rows[hidden] { display: none; }
 
 /* ---------- Trace detail ---------- */
 .data-line.data-block { flex-direction: column; align-items: stretch; gap: var(--space-1); }

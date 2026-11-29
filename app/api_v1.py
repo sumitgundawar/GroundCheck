@@ -39,7 +39,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import apikeys, audit, config, db, metering, monitoring, pipeline, retrieval, sites, verify
+from . import apikeys, audit, config, db, metering, monitoring, pipeline, regions, retrieval, sites, verify
 from .schemas import AskResponse, TooLong, V1AskRequest, V1VerifyRequest, VerifyResponse
 
 log = logging.getLogger("groundcheck.api")
@@ -346,7 +346,7 @@ def ask(body: V1AskRequest, call: Call = Depends(current_call)) -> AskResponse:
              summary="Check an answer that another model wrote")
 def verify_answer(body: V1VerifyRequest, call: Call = Depends(current_call)) -> VerifyResponse:
     site_id = resolve_site(call, body.site)
-    with retrieval.site_scope(site_id):
+    with retrieval.site_scope(site_id), regions.use(pipeline._region(site_id)):
         for source_id in body.sources or []:
             if retrieval.record_for(source_id) is None:
                 raise apikeys.ApiKeyError(422, "unknown_source", f"There is no source '{source_id[:64]}'.")

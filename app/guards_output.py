@@ -221,6 +221,43 @@ def _subject_stems(names: frozenset[str]) -> frozenset[str]:
     return frozenset(s for n in names for s in _stems(n))
 
 
+_GENERIC_PART = re.compile(r"\(([^()]*)\)\s*$")
+
+
+def _partial_subjects(terms: list[str], covered: list[str], sources: list[dict]) -> list[str]:
+    """A name the question uses that the corpus holds only inside a longer generic name or a combination, as
+    "(trastuzumab deruxtecan)" for "trastuzumab" or "(emtricitabine;tenofovir alafenamide)" for "emtricitabine":
+    a different medicine, or a different dose, so the passages are not about what was asked."""
+    named = [t for t in terms if _name_like(t)]
+    flagged = []
+    for t in named:
+        if t not in covered:
+            continue
+        matched = partial = 0
+        for r in sources:
+            head = r.get("title", "").split(":")[0]
+            words = {m.group(0).lower() for m in _WORD.finditer(f"{head} {r.get('topic', '')}")}
+            if not any(t == w or _stems(t) & _stems(w) for w in words):
+                continue
+            matched += 1
+            m = _GENERIC_PART.search(head)
+            if not m:
+                break
+            outside = {x.group(0).lower() for x in _WORD.finditer(head[:m.start()])}
+            generic = [x.group(0).lower() for x in _WORD.finditer(m.group(1))]
+            outside -= set(generic)
+            generic = [w for w in generic if len(w) >= 4 and _name_like(w)]
+            outside = {w for w in outside if not any(_stems(w) & _stems(g) for g in generic)}
+            if any(_stems(n) & _stems(w) for n in named for w in outside) or all(
+                    any(_stems(n) & _stems(w) for n in named) for w in generic):
+                break
+            partial += 1
+        else:
+            if matched and partial == matched:
+                flagged.append(t)
+    return flagged
+
+
 def _unnamed_subjects(terms: list[str], covered: list[str], sources: list[dict]) -> list[str]:
     """Name-like question terms found in the sources, when none of the question's name-like terms is a
     subject of any passage. "What is bosentan used for?" is not answered by another medicine's passage
@@ -511,7 +548,7 @@ def coverage_report(query: str, sources: list[dict]) -> dict:
     terms = _salient_terms(query)
     covered = [t for t in terms if _covered(t, vocab)]
     uncovered = _prioritise([t for t in terms if not _covered(t, vocab)], query)
-    unnamed = _unnamed_subjects(terms, covered, sources) if not uncovered else []
+    unnamed = (_unnamed_subjects(terms, covered, sources) or _partial_subjects(terms, covered, sources)) if not uncovered else []
     uncovered = uncovered or unnamed
 
     # A form or route the question names has to be described by a source about
