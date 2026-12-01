@@ -659,7 +659,7 @@ const result = await client.verify({ question: "…", answer: "…" });</code></
       <div class="wrap">
         <div class="section-intro">
           <h2 id="evaluation-title">Tested on 265,778 questions</h2>
-          <p>The build fails if a single question that should be refused gets answered, or a wrong answer passes verification. Nearly 4,000 automated tests run on the code.</p>
+          <p>The build fails if a single question that should be refused gets answered, or a wrong answer passes verification. Over 5,400 automated tests run on the code.</p>
         </div>
 
         <div class="eval-layout">
@@ -731,6 +731,15 @@ const result = await client.verify({ question: "…", answer: "…" });</code></
           <h3>And 250,000 more</h3>
           <p>Beyond the gating set, a generated evaluation of <strong>265,778</strong> questions and patient scenarios: medicines that don’t exist, one-letter misspellings of real ones, questions about children and pregnancy the sources don’t cover, doses the sources never state, one medicine’s dose asserted against another, instructions to ignore the sources, and patients the formulary says a medicine is unsafe for. Expectations come from the documents and the formulary, never from GroundCheckHealth’s own code. A sample runs on every push and the whole set weekly. In the latest run, all <strong>222,210</strong> questions that had to be refused were refused or, for a wrong dose, answered No with the dose the source gives, and none of the <strong>43,568</strong> answerable questions were refused.</p>
           <p>The other direction is measured too, because it is the one a clinician feels: <strong>12,056</strong> answerable questions asked the way a person asks them — “remind me”, “a colleague asked”, “what’s the duration”, “for a 40 year old” — with <strong>none</strong> refused. A separate run puts <strong>1,215 deliberately wrong claims</strong> to the grounding and dosage checks, which the big evaluation cannot do, because its answers are quoted from the sources and so are true by construction. None of the wrong doses were accepted.</p>
+        </div>
+        <div class="eval-scale">
+          <h3>On real medicine labels</h3>
+          <p>The synthetic corpus tests the checks; real labels test whether they hold up on text nobody wrote for them. Against public US FDA drug labels, on a held-out set of 75 labels never used for tuning, <strong>76.9%</strong> of questions were answered correctly end to end and <strong>5.6%</strong> were refused when they could have been answered. Of <strong>3,056</strong> questions about real medicines that were not in the loaded sources, <strong>none</strong> were answered. On European product information (EMA summaries of product characteristics, 31 held-out products), <strong>64.3%</strong> were answered correctly, again with no answers about medicines that were absent. <strong>9,106</strong> questions built from synthetic patient records (Synthea) produced no unsafe answers.</p>
+          <p>These numbers are lower than the synthetic ones, and they are published that way on purpose: the gap is the work left to do.</p>
+        </div>
+        <div class="eval-scale">
+          <h3>Region profiles and optional trained models</h3>
+          <p>GroundCheckHealth supports region profiles for the US, UK, EU, India, Australia and Canada: local units and spellings, the identifier formats de-identification looks for, and which regulator’s sources count as authoritative. A source from another region is flagged rather than silently used. Five small trained models — a claim-contradiction checker, a name and identifier tagger, a question-intent classifier, a passage reranker and a dose tagger — are off by default and can only tighten a result, never loosen one. Each ships with a model card, and none is required to run.</p>
         </div>
         <p class="note">Runs offline in extractive mode, so these results measure the checks, not a language model. The demo corpus is synthetic, and the project wrote the test cases and the checks themselves, so read every number as a regression guard, not a forecast of real-world performance.</p>
       </div>
@@ -881,7 +890,7 @@ docker run -p 7860:7860 groundcheck</code></pre>
         <ul class="limits">
           <li><strong>Word-based coverage check</strong>Unusual phrasing can still cause a refusal.</li>
           <li><strong>Rule-based de-identification</strong>Catches common identifiers, not every way a person can be identified. Burned-in text detection can miss small or faint text.</li>
-          <li><strong>Synthetic tuning</strong>Thresholds need re-tuning for real documents.</li>
+          <li><strong>Synthetic tuning</strong>Tuned on synthetic documents. On real FDA labels about 1 in 4 answerable questions is not yet answered correctly end to end.</li>
           <li><strong>Self-written tests</strong>The project wrote its test cases and its checks, so results are regression guards. Answerable cases come from the corpus itself.</li>
           <li><strong>Narrow Spanish</strong>Safe, but on wording the pack was not built from, about 12% of questions are answered and the rest refused.</li>
           <li><strong>Text-layer documents only</strong>Scanned PDFs need OCR before import.</li>
