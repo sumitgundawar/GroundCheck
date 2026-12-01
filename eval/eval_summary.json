@@ -5,7 +5,7 @@
   "must_refuse_total": 1004,
   "answerable_correct": 1004,
   "must_refuse_correct": 1004,
-  "generated_at": "2026-11-29T13:16:49.557613+00:00",
+  "generated_at": "2026-12-01T16:26:39.186240+00:00",
   "sample_cases": [
     {
       "query": "What is the dose of Kunpenravil?",
@@ -519,7 +519,7 @@
         "fn": 0
       }
     },
-    "p95_ms": 0.158,
+    "p95_ms": 0.173,
     "targets_met": true
   },
   "answer_quality": {

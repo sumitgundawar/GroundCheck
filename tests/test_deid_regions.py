@@ -213,7 +213,7 @@ def test_removal_is_exact_and_idempotent(fmt):
     rng = random.Random(77)
     for _ in range(40):
         ident = G.GENERATORS[fmt](rng)
-        text = f"Reference {ident} was noted today"
+        text = f"Reference {'OHIP ' if fmt == 'ca_ohip' else ''}{ident} was noted today"
         result = deid.deidentify(text)
         assert PLAIN_ID.search(result.text)
         assert ident not in result.text and result.text.startswith("Reference ") and result.text.endswith(" was noted today")
@@ -222,7 +222,7 @@ def test_removal_is_exact_and_idempotent(fmt):
         assert spans, (fmt, ident, result.entities)
 
 
-@pytest.mark.parametrize("fmt", [f for f in FORMATS if f not in ("nhs_number", "hc_number", "chi_number")])
+@pytest.mark.parametrize("fmt", [f for f in FORMATS if f not in ("nhs_number", "hc_number", "chi_number", "ca_ohip")])
 def test_the_format_detector_is_what_fires(fmt):
     rng = random.Random(41)
     name = R.FORMAT_DETECTORS[fmt]
@@ -279,14 +279,14 @@ def corrupt(ident: str, fmt: str, rng: random.Random) -> str:
     return ident[:-1] + rng.choice([c for c in letters if c != ident[-1].upper()])
 
 
-@pytest.mark.parametrize("fmt", [f for f in FORMATS if f not in ("nhs_number", "hc_number", "mbi", "in_pan")])
+@pytest.mark.parametrize("fmt", [f for f in FORMATS if f not in ("nhs_number", "hc_number", "mbi", "in_pan", "ca_ohip")])
 def test_a_wrong_check_digit_is_not_recognised_by_that_format(fmt):
     rng = random.Random(1234)
     validators = {
         "chi_number": lambda s: any(R.chi_ok(s)), "fr_nir": R.nir_ok, "es_dni": lambda s: R.dni_ok(s[:8], s[8]),
         "es_nie": lambda s: R.nie_ok(s[0], s[1:8], s[8]), "it_codice_fiscale": R.codice_fiscale_ok, "nl_bsn": R.bsn_ok,
         "be_insz": R.insz_ok, "de_idnr": R.steuer_id_ok, "in_aadhaar": R.aadhaar_ok, "au_medicare": R.medicare_au_ok,
-        "au_tfn": R.tfn_ok}
+        "au_tfn": R.tfn_ok, "au_ihi": R.ihi_ok, "ca_sin": R.sin_ok, "ca_bc_phn": R.bc_phn_ok}
     name = R.FORMAT_DETECTORS[fmt]
     checked = 0
     for _ in range(80):

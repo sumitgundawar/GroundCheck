@@ -1,0 +1,47 @@
+{
+  "code": "AU",
+  "name": "Australia",
+  "_sources": [
+    "Drug names: TGA international harmonisation of ingredient names; the transitions frusemide to furosemide, lignocaine to lidocaine, amoxycillin to amoxicillin, cephalexin to cefalexin, cyclosporin to ciclosporin and oestradiol to estradiol, adrenaline and noradrenaline kept as the Australian names with the INN-style epinephrine and norepinephrine in brackets, and paracetamol, salbutamol and glibenclamide unchanged. Read 2026-12-01 from https://australianprescriber.tg.org.au/articles/changing-australian-medicine-names.html (Australian Prescriber, 2017). The TGA page itself (https://www.tga.gov.au/products/medicines/labelling-and-advertising/medicines-and-biologicals-labelling-and-packaging/labelling-requirements-international-harmonisation-ingredient-names-project/updating-medicine-ingredient-names-list-affected-ingredients) could not be reached that day, so dual-labelling dates are not recorded here.",
+    "HbA1c mmol/mol: Medical Journal of Australia, Change of HbA1c reporting to the new SI units, https://www.mja.com.au/journal/2011/195/1/change-hba1c-reporting-new-si-units (dual reporting with % existed; whether it has ended was not confirmed). Glucose in mmol/L is the SI unit used in the same article.",
+    "Date order: Australian Government Style Manual, Dates and time, https://www.stylemanual.gov.au/node/140 (day, month, year; numerals d/m/yyyy).",
+    "Source authority: TGA Product Information and the PBS Schedule are listed by name. No ARTG or PBS file ships; both are manual and need permission or a licence check before import.",
+    "Laboratory units: see units.json. Only analytes whose unit was read from a cited source are listed; an analyte not listed is not converted or displayed.",
+    "Identifier formats: see the header of app/deid_regions.py and app/data/regions/pii_formats.json.",
+    "This file records settings a deployment may choose and makes no legal or regulatory claim."
+  ],
+  "drug_synonyms": "synonyms.tsv",
+  "preferred_names": {
+    "acetaminophen": "paracetamol",
+    "albuterol": "salbutamol",
+    "glyburide": "glibenclamide",
+    "epinephrine": "adrenaline",
+    "norepinephrine": "noradrenaline",
+    "frusemide": "furosemide",
+    "lignocaine": "lidocaine",
+    "amoxycillin": "amoxicillin",
+    "cephalexin": "cefalexin",
+    "cyclosporin": "ciclosporin",
+    "oestradiol": "estradiol"
+  },
+  "lab_units": {
+    "glucose": "mmol/L",
+    "hba1c": "mmol/mol"
+  },
+  "date_order": "DMY",
+  "decimal_separator": ".",
+  "pii_formats": [
+    "au_medicare",
+    "au_tfn",
+    "au_ihi"
+  ],
+  "source_authority": [
+    "TGA Product Information",
+    "PBS Schedule"
+  ],
+  "approval_register": "ARTG",
+  "claim_wording": "supports region profiles (AU)",
+  "notes": [
+    "Names, units and identifier formats only. No ARTG register is shipped. The Medicare and TFN rules come from secondary sources (the ATO gives the TFN algorithm to registered developers on request); see the header of app/deid_regions.py."
+  ]
+}

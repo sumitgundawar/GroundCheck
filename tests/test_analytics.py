@@ -333,6 +333,7 @@ def test_feedback_on_an_evaluation_run_is_not_counted(fixture):
 @pytest.fixture()
 def client(fixture, monkeypatch):
     monkeypatch.setattr(config, "AUTH_REQUIRED", True)
+    monkeypatch.setattr(analytics, "utcnow", lambda: NOW)
     A, B, u = fixture
     auth.create_user("admin@example.org", PASSWORD, role="admin")
     auth.create_user("a-admin@example.org", PASSWORD, role="admin", site_id=A)

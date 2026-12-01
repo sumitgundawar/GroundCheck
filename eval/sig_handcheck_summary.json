@@ -1,0 +1,408 @@
+{
+ "n_sentences": 258,
+ "n_fda": 209,
+ "n_questions": 49,
+ "n_gold_spans": 552,
+ "fda": {
+  "rules": {
+   "DOSE": {
+    "precision_l": 0.788,
+    "recall_l": 0.721,
+    "f1_l": 0.753,
+    "precision_s": 0.771,
+    "recall_s": 0.695,
+    "f1_s": 0.731,
+    "gold": 129
+   },
+   "UNIT": {
+    "precision_l": 0.826,
+    "recall_l": 0.738,
+    "f1_l": 0.779,
+    "precision_s": 0.817,
+    "recall_s": 0.73,
+    "f1_s": 0.771,
+    "gold": 122
+   },
+   "FREQ": {
+    "precision_l": 0.778,
+    "recall_l": 0.829,
+    "f1_l": 0.803,
+    "precision_s": 0.642,
+    "recall_s": 0.693,
+    "f1_s": 0.667,
+    "gold": 76
+   },
+   "ROUTE": {
+    "precision_l": 0.657,
+    "recall_l": 0.958,
+    "f1_l": 0.78,
+    "precision_s": 0.657,
+    "recall_s": 0.958,
+    "f1_s": 0.78,
+    "gold": 24
+   },
+   "DUR": {
+    "precision_l": 0.283,
+    "recall_l": 0.938,
+    "f1_l": 0.435,
+    "precision_s": 0.057,
+    "recall_s": 0.188,
+    "f1_s": 0.087,
+    "gold": 16
+   },
+   "MAX": {
+    "precision_l": 1.0,
+    "recall_l": 0.714,
+    "f1_l": 0.833,
+    "precision_s": 0.8,
+    "recall_s": 0.571,
+    "f1_s": 0.667,
+    "gold": 7
+   },
+   "ALL": {
+    "precision_l": 0.741,
+    "recall_l": 0.798,
+    "f1_l": 0.768,
+    "precision_s": 0.653,
+    "recall_s": 0.699,
+    "f1_s": 0.675,
+    "gold": 372
+   }
+  },
+  "tagger": {
+   "DOSE": {
+    "precision_l": 0.786,
+    "recall_l": 0.767,
+    "f1_l": 0.776,
+    "precision_s": 0.762,
+    "recall_s": 0.733,
+    "f1_s": 0.747,
+    "gold": 129
+   },
+   "UNIT": {
+    "precision_l": 0.825,
+    "recall_l": 0.77,
+    "f1_l": 0.797,
+    "precision_s": 0.816,
+    "recall_s": 0.762,
+    "f1_s": 0.788,
+    "gold": 122
+   },
+   "FREQ": {
+    "precision_l": 0.802,
+    "recall_l": 0.867,
+    "f1_l": 0.833,
+    "precision_s": 0.679,
+    "recall_s": 0.733,
+    "f1_s": 0.705,
+    "gold": 75
+   },
+   "ROUTE": {
+    "precision_l": 0.733,
+    "recall_l": 0.917,
+    "f1_l": 0.815,
+    "precision_s": 0.633,
+    "recall_s": 0.792,
+    "f1_s": 0.704,
+    "gold": 24
+   },
+   "DUR": {
+    "precision_l": 0.296,
+    "recall_l": 1.0,
+    "f1_l": 0.457,
+    "precision_s": 0.056,
+    "recall_s": 0.188,
+    "f1_s": 0.086,
+    "gold": 16
+   },
+   "MAX": {
+    "precision_l": 1.0,
+    "recall_l": 0.571,
+    "f1_l": 0.727,
+    "precision_s": 1.0,
+    "recall_s": 0.571,
+    "f1_s": 0.727,
+    "gold": 7
+   },
+   "ALL": {
+    "precision_l": 0.756,
+    "recall_l": 0.833,
+    "f1_l": 0.792,
+    "precision_s": 0.66,
+    "recall_s": 0.72,
+    "f1_s": 0.689,
+    "gold": 371
+   }
+  }
+ },
+ "question": {
+  "rules": {
+   "DOSE": {
+    "precision_l": 0.957,
+    "recall_l": 0.898,
+    "f1_l": 0.926,
+    "precision_s": 0.957,
+    "recall_s": 0.898,
+    "f1_s": 0.926,
+    "gold": 49
+   },
+   "UNIT": {
+    "precision_l": 0.978,
+    "recall_l": 0.918,
+    "f1_l": 0.947,
+    "precision_s": 0.978,
+    "recall_s": 0.918,
+    "f1_s": 0.947,
+    "gold": 49
+   },
+   "FREQ": {
+    "precision_l": 0.977,
+    "recall_l": 0.894,
+    "f1_l": 0.933,
+    "precision_s": 0.93,
+    "recall_s": 0.851,
+    "f1_s": 0.889,
+    "gold": 47
+   },
+   "ROUTE": {
+    "precision_l": 0.938,
+    "recall_l": 0.938,
+    "f1_l": 0.938,
+    "precision_s": 0.875,
+    "recall_s": 0.875,
+    "f1_s": 0.875,
+    "gold": 16
+   },
+   "DUR": {
+    "precision_l": 0.923,
+    "recall_l": 1.0,
+    "f1_l": 0.96,
+    "precision_s": 0.0,
+    "recall_s": 0.0,
+    "f1_s": 0.0,
+    "gold": 12
+   },
+   "MAX": {
+    "precision_l": 1.0,
+    "recall_l": 0.5,
+    "f1_l": 0.667,
+    "precision_s": 1.0,
+    "recall_s": 0.5,
+    "f1_s": 0.667,
+    "gold": 4
+   },
+   "ALL": {
+    "precision_l": 0.988,
+    "recall_l": 0.921,
+    "f1_l": 0.953,
+    "precision_s": 0.873,
+    "recall_s": 0.819,
+    "f1_s": 0.845,
+    "gold": 178
+   }
+  },
+  "tagger": {
+   "DOSE": {
+    "precision_l": 0.96,
+    "recall_l": 0.98,
+    "f1_l": 0.97,
+    "precision_s": 0.96,
+    "recall_s": 0.98,
+    "f1_s": 0.97,
+    "gold": 49
+   },
+   "UNIT": {
+    "precision_l": 0.98,
+    "recall_l": 1.0,
+    "f1_l": 0.99,
+    "precision_s": 0.98,
+    "recall_s": 1.0,
+    "f1_s": 0.99,
+    "gold": 49
+   },
+   "FREQ": {
+    "precision_l": 0.978,
+    "recall_l": 0.957,
+    "f1_l": 0.968,
+    "precision_s": 0.957,
+    "recall_s": 0.936,
+    "f1_s": 0.946,
+    "gold": 47
+   },
+   "ROUTE": {
+    "precision_l": 0.842,
+    "recall_l": 1.0,
+    "f1_l": 0.914,
+    "precision_s": 0.842,
+    "recall_s": 1.0,
+    "f1_s": 0.914,
+    "gold": 16
+   },
+   "DUR": {
+    "precision_l": 1.0,
+    "recall_l": 1.0,
+    "f1_l": 1.0,
+    "precision_s": 0.0,
+    "recall_s": 0.0,
+    "f1_s": 0.0,
+    "gold": 12
+   },
+   "MAX": {
+    "precision_l": 1.0,
+    "recall_l": 0.5,
+    "f1_l": 0.667,
+    "precision_s": 1.0,
+    "recall_s": 0.5,
+    "f1_s": 0.667,
+    "gold": 4
+   },
+   "ALL": {
+    "precision_l": 0.978,
+    "recall_l": 0.983,
+    "f1_l": 0.98,
+    "precision_s": 0.888,
+    "recall_s": 0.898,
+    "f1_s": 0.893,
+    "gold": 178
+   }
+  }
+ },
+ "all": {
+  "rules": {
+   "DOSE": {
+    "precision_l": 0.835,
+    "recall_l": 0.77,
+    "f1_l": 0.801,
+    "precision_s": 0.823,
+    "recall_s": 0.75,
+    "f1_s": 0.785,
+    "gold": 178
+   },
+   "UNIT": {
+    "precision_l": 0.871,
+    "recall_l": 0.789,
+    "f1_l": 0.828,
+    "precision_s": 0.865,
+    "recall_s": 0.784,
+    "f1_s": 0.822,
+    "gold": 171
+   },
+   "FREQ": {
+    "precision_l": 0.847,
+    "recall_l": 0.854,
+    "f1_l": 0.85,
+    "precision_s": 0.742,
+    "recall_s": 0.754,
+    "f1_s": 0.748,
+    "gold": 123
+   },
+   "ROUTE": {
+    "precision_l": 0.745,
+    "recall_l": 0.95,
+    "f1_l": 0.835,
+    "precision_s": 0.725,
+    "recall_s": 0.925,
+    "f1_s": 0.813,
+    "gold": 40
+   },
+   "DUR": {
+    "precision_l": 0.409,
+    "recall_l": 0.964,
+    "f1_l": 0.574,
+    "precision_s": 0.045,
+    "recall_s": 0.107,
+    "f1_s": 0.064,
+    "gold": 28
+   },
+   "MAX": {
+    "precision_l": 1.0,
+    "recall_l": 0.636,
+    "f1_l": 0.778,
+    "precision_s": 0.857,
+    "recall_s": 0.545,
+    "f1_s": 0.667,
+    "gold": 11
+   },
+   "ALL": {
+    "precision_l": 0.813,
+    "recall_l": 0.838,
+    "f1_l": 0.825,
+    "precision_s": 0.718,
+    "recall_s": 0.737,
+    "f1_s": 0.727,
+    "gold": 550
+   }
+  },
+  "tagger": {
+   "DOSE": {
+    "precision_l": 0.835,
+    "recall_l": 0.826,
+    "f1_l": 0.831,
+    "precision_s": 0.818,
+    "recall_s": 0.8,
+    "f1_s": 0.809,
+    "gold": 178
+   },
+   "UNIT": {
+    "precision_l": 0.872,
+    "recall_l": 0.836,
+    "f1_l": 0.854,
+    "precision_s": 0.866,
+    "recall_s": 0.83,
+    "f1_s": 0.848,
+    "gold": 171
+   },
+   "FREQ": {
+    "precision_l": 0.866,
+    "recall_l": 0.902,
+    "f1_l": 0.884,
+    "precision_s": 0.78,
+    "recall_s": 0.811,
+    "f1_s": 0.795,
+    "gold": 122
+   },
+   "ROUTE": {
+    "precision_l": 0.776,
+    "recall_l": 0.95,
+    "f1_l": 0.854,
+    "precision_s": 0.714,
+    "recall_s": 0.875,
+    "f1_s": 0.787,
+    "gold": 40
+   },
+   "DUR": {
+    "precision_l": 0.424,
+    "recall_l": 1.0,
+    "f1_l": 0.596,
+    "precision_s": 0.045,
+    "recall_s": 0.107,
+    "f1_s": 0.064,
+    "gold": 28
+   },
+   "MAX": {
+    "precision_l": 1.0,
+    "recall_l": 0.545,
+    "f1_l": 0.706,
+    "precision_s": 1.0,
+    "recall_s": 0.545,
+    "f1_s": 0.706,
+    "gold": 11
+   },
+   "ALL": {
+    "precision_l": 0.823,
+    "recall_l": 0.882,
+    "f1_l": 0.851,
+    "precision_s": 0.73,
+    "recall_s": 0.777,
+    "f1_s": 0.753,
+    "gold": 549
+   }
+  }
+ },
+ "safety": {
+  "gold_mentions_missed_by_rules": 102,
+  "of_which_tagger_finds": 35,
+  "sentences_flagged_unverifiable": 4,
+  "flagged_where_rules_missed_nothing_per_gold": 1
+ }
+}

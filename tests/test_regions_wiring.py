@@ -121,7 +121,7 @@ def test_real_index_synonym_question_returns_at_least_the_original_hits():
 
 # --- Coverage guard -----------------------------------------------------------------------------
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_covered_accepts_the_same_ingredient_under_another_name(code):
     with regions.use(regions.load(code)):
         assert guards_output._covered("acetaminophen", {"paracetamol", "dose"})
@@ -131,7 +131,7 @@ def test_covered_accepts_the_same_ingredient_under_another_name(code):
         assert guards_output._covered("cyclosporin", {"ciclosporin"})
 
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 @pytest.mark.parametrize("term,vocab", [
     ("carbimazole", {"thiamazole", "methimazole"}), ("amfetamine", {"dexamfetamine"}), ("dexamfetamine", {"amfetamine"}),
     ("adrenaline", {"noradrenaline"}), ("methylergometrine", {"ergometrine"}), ("hydrochloride", {"sulfate", "sulphate"}),

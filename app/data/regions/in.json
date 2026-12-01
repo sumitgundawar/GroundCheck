@@ -1,0 +1,70 @@
+{
+  "code": "IN",
+  "name": "India",
+  "_sources": [
+    "Drug names: preferred_names maps a variant to the spelling that appears in the National List of Essential Medicines 2022 (Ministry of Health and Family Welfare), for pairs where exactly one of the two names occurs in the list. Read 2026-12-01 from https://qps.nhsrcindia.org/sites/default/files/2022-09/nlem2022.pdf (also hosted at https://www.cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/reportnlem2022.pdf). The list mixes British, International and American spellings (for example lignocaine, cyclosporine, succinylcholine), so this is evidence of names in that document, not a national rule.",
+    "Glucose mg/dL and HbA1c %: ICMR Standard Treatment Workflow, type 2 diabetes mellitus, https://icmr.gov.in/icmrobject/uploads/STWs/1726567245_diabetes_mellitus_type_2.pdf (read 2026-12-01 through a search summary; the document is advisory).",
+    "Date order: DD/MM/YYYY and DD-MM-YYYY are the usual short forms (Wikipedia, Date and time notation in India; secondary, no official style guide was read).",
+    "Source authority: CDSCO and the other registers are listed by name only. No CDSCO register file ships; obtaining one is manual and needs permission.",
+    "Laboratory units: see units.json. Only analytes whose unit was read from a cited source are listed; an analyte not listed is not converted or displayed.",
+    "Identifier formats: see the header of app/deid_regions.py and app/data/regions/pii_formats.json.",
+    "This file records settings a deployment may choose and makes no legal or regulatory claim."
+  ],
+  "drug_synonyms": "synonyms.tsv",
+  "preferred_names": {
+    "acetaminophen": "paracetamol",
+    "aciclovir": "acyclovir",
+    "albuterol": "salbutamol",
+    "amoxycillin": "amoxicillin",
+    "benzhexol": "trihexyphenidyl",
+    "chlorphenamine": "chlorpheniramine",
+    "ciclosporin": "cyclosporine",
+    "clomifene": "clomiphene",
+    "colecalciferol": "cholecalciferol",
+    "deferoxamine": "desferrioxamine",
+    "dicycloverine": "dicyclomine",
+    "eformoterol": "formoterol",
+    "epinephrine": "adrenaline",
+    "ethinyloestradiol": "ethinylestradiol",
+    "frusemide": "furosemide",
+    "hydroxycarbamide": "hydroxyurea",
+    "leuprorelin": "leuprolide",
+    "lidocaine": "lignocaine",
+    "mesalamine": "mesalazine",
+    "methylergonovine": "methylergometrine",
+    "niacinamide": "nicotinamide",
+    "norepinephrine": "noradrenaline",
+    "norethindrone": "norethisterone",
+    "phenobarbital": "phenobarbitone",
+    "phytonadione": "phytomenadione",
+    "proxymetacaine": "proparacaine",
+    "riboflavine": "riboflavin",
+    "rifampin": "rifampicin",
+    "sulfadiazine": "sulphadiazine",
+    "sulfamethoxazole": "sulphamethoxazole",
+    "sulphasalazine": "sulfasalazine",
+    "suxamethonium": "succinylcholine",
+    "thiopental": "thiopentone",
+    "thyroxine": "levothyroxine"
+  },
+  "lab_units": {
+    "glucose": "mg/dL",
+    "hba1c": "%"
+  },
+  "date_order": "DMY",
+  "decimal_separator": ".",
+  "pii_formats": [
+    "in_aadhaar",
+    "in_pan"
+  ],
+  "source_authority": [
+    "CDSCO approved prescribing information",
+    "NLEM 2022 (MoHFW)"
+  ],
+  "approval_register": "CDSCO",
+  "claim_wording": "supports region profiles (IN)",
+  "notes": [
+    "Names, units and identifier formats only. No CDSCO register is shipped, so no approval-status check runs until a customer supplies one.",
+    "The Aadhaar rule comes from secondary sources (no UIDAI page was found stating it); see the header of app/deid_regions.py."
+  ]
+}

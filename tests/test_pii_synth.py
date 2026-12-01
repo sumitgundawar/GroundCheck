@@ -129,7 +129,7 @@ def test_catalogue_validation_rejects_the_wrong_shape(bad):
 
 
 def test_the_catalogue_is_not_a_region_profile():
-    assert regions.available() == ["EU", "UK", "US"]
+    assert regions.available() == ["AU", "CA", "EU", "IN", "UK", "US"]
     with pytest.raises(regions.RegionError):
         regions.load("pii_formats")
 
@@ -320,7 +320,7 @@ def test_dates_are_real_calendar_dates():
 
 # --- Corruption ---------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("fmt", [f for f in FORMATS if f not in ("ssn", "mrn", "uk_postcode", "ni_number", "in_pan")])
+@pytest.mark.parametrize("fmt", [f for f in FORMATS if f not in ("ssn", "mrn", "uk_postcode", "ni_number", "in_pan", "ca_ohip")])
 def test_corrupted_values_fail_their_check(fmt):
     rng = random.Random(11)
     made = 0
@@ -333,7 +333,7 @@ def test_corrupted_values_fail_their_check(fmt):
     assert made == 200
 
 
-@pytest.mark.parametrize("fmt", ["ssn", "mrn", "uk_postcode", "ni_number", "in_pan"])
+@pytest.mark.parametrize("fmt", ["ssn", "mrn", "uk_postcode", "ni_number", "in_pan", "ca_ohip"])
 def test_formats_without_a_check_are_not_corrupted(fmt):
     assert B.corrupt(fmt, values(fmt, 1)[0], random.Random(1)) is None
 
@@ -458,7 +458,7 @@ def test_names_come_only_from_the_invented_lists(train_cases):
 
 
 def test_ids_come_in_every_region(train_cases):
-    assert {c["region"] for c in train_cases if c["spans"]} == {"US", "UK", "EU", "IN", "AU"}
+    assert {c["region"] for c in train_cases if c["spans"]} == {"US", "UK", "EU", "IN", "AU", "CA"}
 
 
 def test_a_labelled_format_is_always_labelled():
@@ -555,7 +555,7 @@ def test_false_positives_on_clean_sentences_are_rare(result):
 
 
 def test_basis_is_reported(result):
-    assert set(result["by_basis"]) == {"reserved_unissued", "constructed_unissued", "random_valid"}
+    assert set(result["by_basis"]) == {"reserved_unissued", "constructed_unissued", "random_valid", "published_example"}
     assert all(v["covered"] >= E.TARGET_COVERED for v in result["by_basis"].values())
 
 

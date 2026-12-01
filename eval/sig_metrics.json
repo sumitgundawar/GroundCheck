@@ -1,0 +1,275 @@
+{
+ "tau": 0.8,
+ "note": "test split read once; fda_weak labels come from the rules, so that score measures agreement with them, not correctness",
+ "fda": {
+  "n": 1494,
+  "per_field": {
+   "DOSE": {
+    "precision_s": 0.9669,
+    "recall_s": 0.9412,
+    "f1_s": 0.9539,
+    "precision_l": 0.9692,
+    "recall_l": 0.9434,
+    "f1_l": 0.9561,
+    "support": 901
+   },
+   "UNIT": {
+    "precision_s": 0.9675,
+    "recall_s": 0.9481,
+    "f1_s": 0.9577,
+    "precision_l": 0.9675,
+    "recall_l": 0.9481,
+    "f1_l": 0.9577,
+    "support": 848
+   },
+   "FREQ": {
+    "precision_s": 0.9461,
+    "recall_s": 0.9153,
+    "f1_s": 0.9305,
+    "precision_l": 0.9865,
+    "recall_l": 0.9734,
+    "f1_l": 0.9799,
+    "support": 602
+   },
+   "ROUTE": {
+    "precision_s": 0.9106,
+    "recall_s": 0.8295,
+    "f1_s": 0.8682,
+    "precision_l": 0.9872,
+    "recall_l": 0.9587,
+    "f1_l": 0.9727,
+    "support": 242
+   },
+   "DUR": {
+    "precision_s": 0.9812,
+    "recall_s": 0.9691,
+    "f1_s": 0.9752,
+    "precision_l": 0.9875,
+    "recall_l": 0.9753,
+    "f1_l": 0.9814,
+    "support": 324
+   },
+   "MAX": {
+    "precision_s": 0.6747,
+    "recall_s": 0.7887,
+    "f1_s": 0.7273,
+    "precision_l": 0.7711,
+    "recall_l": 0.8767,
+    "f1_l": 0.8205,
+    "support": 73
+   }
+  },
+  "macro_f1_lenient": 0.9447,
+  "macro_f1_strict": 0.9021
+ },
+ "synth": {
+  "n": 1200,
+  "per_field": {
+   "DOSE": {
+    "precision_s": 1.0,
+    "recall_s": 0.9973,
+    "f1_s": 0.9986,
+    "precision_l": 1.0,
+    "recall_l": 0.9973,
+    "f1_l": 0.9986,
+    "support": 1103
+   },
+   "UNIT": {
+    "precision_s": 1.0,
+    "recall_s": 0.997,
+    "f1_s": 0.9985,
+    "precision_l": 1.0,
+    "recall_l": 0.997,
+    "f1_l": 0.9985,
+    "support": 1000
+   },
+   "FREQ": {
+    "precision_s": 0.9979,
+    "recall_s": 0.9989,
+    "f1_s": 0.9984,
+    "precision_l": 1.0,
+    "recall_l": 1.0,
+    "f1_l": 1.0,
+    "support": 943
+   },
+   "ROUTE": {
+    "precision_s": 1.0,
+    "recall_s": 1.0,
+    "f1_s": 1.0,
+    "precision_l": 1.0,
+    "recall_l": 1.0,
+    "f1_l": 1.0,
+    "support": 658
+   },
+   "DUR": {
+    "precision_s": 1.0,
+    "recall_s": 1.0,
+    "f1_s": 1.0,
+    "precision_l": 1.0,
+    "recall_l": 1.0,
+    "f1_l": 1.0,
+    "support": 491
+   },
+   "MAX": {
+    "precision_s": 0.9902,
+    "recall_s": 0.9806,
+    "f1_s": 0.9854,
+    "precision_l": 1.0,
+    "recall_l": 1.0,
+    "f1_l": 1.0,
+    "support": 204
+   }
+  },
+  "macro_f1_lenient": 0.9995,
+  "macro_f1_strict": 0.9968
+ },
+ "handcheck": {
+  "n_sentences": 258,
+  "n_fda": 209,
+  "n_questions": 49,
+  "n_gold_spans": 552,
+  "safety": {
+   "gold_mentions_missed_by_rules": 102,
+   "of_which_tagger_finds": 35,
+   "sentences_flagged_unverifiable": 4,
+   "flagged_where_rules_missed_nothing_per_gold": 1
+  },
+  "all": {
+   "rules": {
+    "DOSE": {
+     "precision_l": 0.835,
+     "recall_l": 0.77,
+     "f1_l": 0.801,
+     "precision_s": 0.823,
+     "recall_s": 0.75,
+     "f1_s": 0.785,
+     "gold": 178
+    },
+    "UNIT": {
+     "precision_l": 0.871,
+     "recall_l": 0.789,
+     "f1_l": 0.828,
+     "precision_s": 0.865,
+     "recall_s": 0.784,
+     "f1_s": 0.822,
+     "gold": 171
+    },
+    "FREQ": {
+     "precision_l": 0.847,
+     "recall_l": 0.854,
+     "f1_l": 0.85,
+     "precision_s": 0.742,
+     "recall_s": 0.754,
+     "f1_s": 0.748,
+     "gold": 123
+    },
+    "ROUTE": {
+     "precision_l": 0.745,
+     "recall_l": 0.95,
+     "f1_l": 0.835,
+     "precision_s": 0.725,
+     "recall_s": 0.925,
+     "f1_s": 0.813,
+     "gold": 40
+    },
+    "DUR": {
+     "precision_l": 0.409,
+     "recall_l": 0.964,
+     "f1_l": 0.574,
+     "precision_s": 0.045,
+     "recall_s": 0.107,
+     "f1_s": 0.064,
+     "gold": 28
+    },
+    "MAX": {
+     "precision_l": 1.0,
+     "recall_l": 0.636,
+     "f1_l": 0.778,
+     "precision_s": 0.857,
+     "recall_s": 0.545,
+     "f1_s": 0.667,
+     "gold": 11
+    },
+    "ALL": {
+     "precision_l": 0.813,
+     "recall_l": 0.838,
+     "f1_l": 0.825,
+     "precision_s": 0.718,
+     "recall_s": 0.737,
+     "f1_s": 0.727,
+     "gold": 550
+    }
+   },
+   "tagger": {
+    "DOSE": {
+     "precision_l": 0.835,
+     "recall_l": 0.826,
+     "f1_l": 0.831,
+     "precision_s": 0.818,
+     "recall_s": 0.8,
+     "f1_s": 0.809,
+     "gold": 178
+    },
+    "UNIT": {
+     "precision_l": 0.872,
+     "recall_l": 0.836,
+     "f1_l": 0.854,
+     "precision_s": 0.866,
+     "recall_s": 0.83,
+     "f1_s": 0.848,
+     "gold": 171
+    },
+    "FREQ": {
+     "precision_l": 0.866,
+     "recall_l": 0.902,
+     "f1_l": 0.884,
+     "precision_s": 0.78,
+     "recall_s": 0.811,
+     "f1_s": 0.795,
+     "gold": 122
+    },
+    "ROUTE": {
+     "precision_l": 0.776,
+     "recall_l": 0.95,
+     "f1_l": 0.854,
+     "precision_s": 0.714,
+     "recall_s": 0.875,
+     "f1_s": 0.787,
+     "gold": 40
+    },
+    "DUR": {
+     "precision_l": 0.424,
+     "recall_l": 1.0,
+     "f1_l": 0.596,
+     "precision_s": 0.045,
+     "recall_s": 0.107,
+     "f1_s": 0.064,
+     "gold": 28
+    },
+    "MAX": {
+     "precision_l": 1.0,
+     "recall_l": 0.545,
+     "f1_l": 0.706,
+     "precision_s": 1.0,
+     "recall_s": 0.545,
+     "f1_s": 0.706,
+     "gold": 11
+    },
+    "ALL": {
+     "precision_l": 0.823,
+     "recall_l": 0.882,
+     "f1_l": 0.851,
+     "precision_s": 0.73,
+     "recall_s": 0.777,
+     "f1_s": 0.753,
+     "gold": 549
+    }
+   }
+  }
+ },
+ "notes": [
+  "test split was run twice: once after training and once after adding the mid-word span filter to decode (no retraining, threshold unchanged)",
+  "hand sample = 209 random FDA test-split sentences + 49 hand-written questions, annotated by hand; per-field comparison with the rule extractor in eval/sig_handcheck_summary.json",
+  "gates (tagger enforced): run_eval 2008/2008, phrasing 319/320, verify wrong_pass 0 (held-out 0), proposal 0 wrong 0 guessed 0 matches refused, stress 20000 0 unsafe"
+ ]
+}

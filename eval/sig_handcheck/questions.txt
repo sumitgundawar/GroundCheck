@@ -1,0 +1,50 @@
+# Hand-written questions (not from any training text) ;; gold. Same notation as gold_fda.txt.
+Is 15 mg of Caloradine okay once daily? ;; D:15 ;; U:mg ;; F:once daily
+Can I take 500 mg of metformin twice a day for 14 days? ;; D:500 ;; U:mg ;; F:twice a day ;; T:14 days
+My doctor said 10 mg qhs, is that right for amlodipine? ;; D:10 ;; U:mg ;; F:qhs
+Is it ok to take two tablets of ibuprofen every 6 hours? ;; D:two ;; U:tablets ;; F:every 6 hours
+Should warfarin be 5 mg by mouth daily? ;; D:5 ;; U:mg ;; R:by mouth ;; F:daily
+Is 1 g of amoxicillin tid for 7 days correct? ;; D:1 ;; U:g ;; F:tid ;; T:7 days
+Can children get 250 mg of amoxicillin three times a day? ;; D:250 ;; U:mg ;; F:three times a day
+Is a dose of 0.25 mg po bid appropriate for digoxin? ;; D:0.25 ;; U:mg ;; R:po ;; F:bid
+I inject 20 units subcutaneously at bedtime, is that fine for insulin? ;; D:20 ;; U:units ;; R:subcutaneously ;; F:at bedtime
+Is 40 mg of lisinopril IV every 8 hours safe? ;; D:40 ;; U:mg ;; R:IV ;; F:every 8 hours
+Can I take 3 g of paracetamol daily, the maximum? ;; D:3 ;; U:g ;; F:daily ;; M:the maximum
+Is 4 g per day the max for acetaminophen? ;; M:4 g per day the max
+Would 600 mg three times daily for 10 days be right for gabapentin? ;; D:600 ;; U:mg ;; F:three times daily ;; T:10 days
+Is 100 mcg intranasally once daily okay for desmopressin? ;; D:100 ;; U:mcg ;; R:intranasally ;; F:once daily
+Can I use 1 puff by inhalation twice daily? ;; D:1 ;; U:puff ;; R:by inhalation ;; F:twice daily
+Is 5 mL orally every 4 hours right for the syrup? ;; D:5 ;; U:mL ;; R:orally ;; F:every 4 hours
+Is it ok to take 20 mg every other day? ;; D:20 ;; U:mg ;; F:every other day
+Can sertraline 50 mg be taken in the morning? ;; D:50 ;; U:mg ;; F:in the morning
+Is 75 mg q12h for 5 days fine for oseltamivir? ;; D:75 ;; U:mg ;; F:q12h ;; T:5 days
+Is one capsule three times daily with food okay? ;; D:one ;; U:capsule ;; F:three times daily
+Do I take 2 puffs 4x/day for salbutamol? ;; D:2 ;; U:puffs ;; F:4x/day
+Is 300 mg once weekly subcutaneously correct? ;; D:300 ;; U:mg ;; F:once weekly ;; R:subcutaneously
+Can I take 25 mg PRN for anxiety? ;; D:25 ;; U:mg ;; F:PRN
+Is the 800 mg tablet taken tds? ;; D:800 ;; U:mg ;; F:tds
+Does 12.5 mg od sound right for carvedilol? ;; D:12.5 ;; U:mg ;; F:od
+Can I give 10 mg/kg intravenously every 12 hours? ;; D:10 ;; U:mg/kg ;; R:intravenously ;; F:every 12 hours
+Is 2.5 mg sublingually every 5 minutes ok? ;; D:2.5 ;; U:mg ;; R:sublingually ;; F:every 5 minutes
+Is it fine to take 200 mg daily for six months? ;; D:200 ;; U:mg ;; F:daily ;; T:six months
+Is 1000 mg twice a day the limit of 2000 mg a day? ;; D:1000 ;; U:mg ;; F:twice a day ;; M:limit of 2000 mg a day
+Can I apply 1 gram topically twice daily for 2 weeks? ;; D:1 ;; U:gram ;; R:topically ;; F:twice daily ;; T:2 weeks
+Is 15 mg right for rectal use once nightly? ;; D:15 ;; U:mg ;; R:rectal ;; F:once nightly
+Is it OK to take 5 mg PO QD for a month? ;; D:5 ;; U:mg ;; R:PO ;; F:QD ;; T:a month
+Take 10 mg twice-daily as instructed, correct? ;; D:10 ;; U:mg ;; F:twice-daily
+Is 0.5 mg IM stat the right amount of haloperidol? ;; D:0.5 ;; U:mg ;; R:IM ;; F:stat
+Can I take 150 mg every 3 days? ;; D:150 ;; U:mg ;; F:every 3 days
+What if I take 30 mg three times a day for 3 days? ;; D:30 ;; U:mg ;; F:three times a day ;; T:3 days
+Is 50 micrograms daily by mouth right for levothyroxine? ;; D:50 ;; U:micrograms ;; F:daily ;; R:by mouth
+Is 2 tabs bid ok for naproxen? ;; D:2 ;; U:tabs ;; F:bid
+Does taking 400 mg orally once daily with breakfast match the label? ;; D:400 ;; U:mg ;; R:orally ;; F:once daily
+Can an adult have 60 mg a day, not more than 120 mg? ;; D:60 ;; U:mg ;; F:a day ;; M:not more than 120 mg
+Is dosing every morning at 20 mg safe? ;; F:every morning ;; D:20 ;; U:mg
+Will 8 mg once monthly by injection do? ;; D:8 ;; U:mg ;; F:once monthly
+Is the usual 1.5 mL dose given hourly? ;; D:1.5 ;; U:mL ;; F:hourly
+Can I swallow 2 capsules q8h for a week? ;; D:2 ;; U:capsules ;; F:q8h ;; T:a week
+Is it right to take 250 mcg twice daily by nebuliser? ;; D:250 ;; U:mcg ;; F:twice daily
+Is 100 mg every 6 to 8 hours acceptable? ;; D:100 ;; U:mg ;; F:every 6 to 8 hours
+What about 5 mg for 10 days, then 10 mg for 20 days? ;; D:5 ;; U:mg ;; T:10 days ;; D:10 ;; U:mg#2 ;; T:20 days
+Is eight milligrams three times daily right for ondansetron? ;; D:eight ;; U:milligrams ;; F:three times daily
+Can I take a 500 mg tablet in the evening for 5 days? ;; D:500 ;; U:mg ;; F:in the evening ;; T:5 days

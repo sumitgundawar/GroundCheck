@@ -182,6 +182,8 @@ class Parsed:
     relative: bool = False
     consumed: set[str] = field(default_factory=set)
     context: bool = False
+    prepared: str | None = None
+    residual: str = ""
 
     def flag(self, dimension: str, reason: str) -> None:
         self.ambiguities.setdefault(dimension, [])
@@ -250,6 +252,7 @@ def _prepare(text: str, parsed: Parsed) -> str:
 def parse(text: str) -> Parsed:
     parsed = Parsed()
     t = _prepare(text, parsed)
+    prepared_text = t
     if _RELATIVE.search(t):
         parsed.relative = True
         parsed.flag("dose", "a change relative to the usual dose, with no amount stated")
@@ -356,6 +359,7 @@ def parse(text: str) -> Parsed:
             t = _blank(t, m)
 
     parsed.consumed = prepared_words - set(re.findall(r"[a-z]+", t))
+    parsed.prepared, parsed.residual = prepared_text, t
     if re.search(r"\d", t):
         parsed.flag("dose", "a number that could not be placed (no unit, or wording not recognised)")
     if not (parsed.dose or parsed.freq or parsed.duration or parsed.route or parsed.max_daily or parsed.total_daily
@@ -557,10 +561,25 @@ def _is_proposal_question(question: str, parsed: Parsed) -> bool:
     return True
 
 
+def _tagger_hint(question: str, parsed: Parsed) -> None:
+    from .models import sig
+
+    present = {"dose": bool(parsed.dose or parsed.max_daily or parsed.total_daily or parsed.daily_ambiguous
+                            or "dose" in parsed.ambiguities),
+               "frequency": bool(parsed.freq or "frequency" in parsed.ambiguities),
+               "route": bool(parsed.route or "route" in parsed.ambiguities),
+               "duration": bool(parsed.duration or "duration" in parsed.ambiguities),
+               "max_daily": bool(parsed.max_daily or parsed.total_daily or "max_daily" in parsed.ambiguities)}
+    for dim, reason in sig.hint(question, parsed.prepared, parsed.residual, present,
+                                 tuple(parsed.ambiguities)):
+        parsed.flag(dim, reason)
+
+
 def read(question: str) -> Reading | None:
     parsed = parse(question)
     if not _is_proposal_question(question, parsed):
         return None
+    _tagger_hint(question, parsed)
     probe = _NEG_OK.sub(" ", question)
     names = _drug_topics()
     words = set(retrieval.tokenize(question))

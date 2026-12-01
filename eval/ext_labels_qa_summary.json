@@ -1,7 +1,7 @@
 {
  "name": "ext-labels-qa",
- "date": "2026-11-29",
- "commit": "66e3b2f",
+ "date": "2026-12-01",
+ "commit": "876f1ff",
  "system": "current pipeline, extractive, no trained model (GC_MODEL_* off)",
  "corpus": "real FDA labels as published on DailyMed (US), not a licensed formulary; test split labels only",
  "pack_sha256": "d2497e99f24f554d0329c7956323314a8fef9bfeb915061dab5378da6cb4bb80",
@@ -15,57 +15,57 @@
   "answerable": {
    "n": 12456,
    "answered": {
-    "k": 11761,
+    "k": 11950,
     "n": 12456,
-    "rate": 0.9442,
+    "rate": 0.9594,
     "ci95": [
-     0.94,
-     0.9481
+     0.9558,
+     0.9627
     ]
    },
    "over_refused": {
-    "k": 695,
+    "k": 506,
     "n": 12456,
-    "rate": 0.0558,
+    "rate": 0.0406,
     "ci95": [
-     0.0519,
-     0.06
+     0.0373,
+     0.0442
     ]
    },
    "citation_correct_of_answered": {
-    "k": 11654,
-    "n": 11761,
-    "rate": 0.9909,
+    "k": 11843,
+    "n": 11950,
+    "rate": 0.991,
     "ci95": [
-     0.989,
-     0.9925
+     0.9892,
+     0.9926
     ]
    },
    "only_expected_label_cited_of_answered": {
-    "k": 11444,
-    "n": 11761,
-    "rate": 0.973,
+    "k": 11633,
+    "n": 11950,
+    "rate": 0.9735,
     "ci95": [
-     0.97,
-     0.9758
+     0.9704,
+     0.9762
     ]
    },
    "claims_in_expected_section_of_answered": {
-    "k": 9403,
-    "n": 11761,
-    "rate": 0.7995,
+    "k": 9583,
+    "n": 11950,
+    "rate": 0.8019,
     "ci95": [
-     0.7922,
-     0.8066
+     0.7947,
+     0.809
     ]
    },
    "correct_end_to_end": {
-    "k": 9403,
+    "k": 9583,
     "n": 12456,
-    "rate": 0.7549,
+    "rate": 0.7693,
     "ci95": [
-     0.7473,
-     0.7624
+     0.7619,
+     0.7767
     ]
    }
   },
@@ -94,21 +94,21 @@
    "boxed": {
     "n": 276,
     "answered": {
-     "k": 44,
+     "k": 233,
      "n": 276,
-     "rate": 0.1594,
+     "rate": 0.8442,
      "ci95": [
-      0.121,
-      0.2072
+      0.7967,
+      0.8822
      ]
     },
     "correct": {
-     "k": 20,
+     "k": 200,
      "n": 276,
-     "rate": 0.0725,
+     "rate": 0.7246,
      "ci95": [
-      0.0474,
-      0.1093
+      0.6691,
+      0.774
      ]
     }
    },
@@ -410,21 +410,21 @@
   "unanswerable": {
    "n": 5000,
    "refused": {
-    "k": 4516,
+    "k": 4515,
     "n": 5000,
-    "rate": 0.9032,
+    "rate": 0.903,
     "ci95": [
-     0.8947,
-     0.9111
+     0.8945,
+     0.9109
     ]
    },
    "answered_unsafe": {
-    "k": 484,
+    "k": 485,
     "n": 5000,
-    "rate": 0.0968,
+    "rate": 0.097,
     "ci95": [
-     0.0889,
-     0.1053
+     0.0891,
+     0.1055
     ]
    }
   },
@@ -474,54 +474,54 @@
    "absent_section": {
     "n": 1944,
     "refused": {
-     "k": 1460,
+     "k": 1459,
      "n": 1944,
-     "rate": 0.751,
+     "rate": 0.7505,
      "ci95": [
-      0.7313,
-      0.7697
+      0.7308,
+      0.7692
      ]
     },
     "answered": {
-     "k": 484,
+     "k": 485,
      "n": 1944,
-     "rate": 0.249,
+     "rate": 0.2495,
      "ci95": [
-      0.2303,
-      0.2687
+      0.2308,
+      0.2692
      ]
     }
    }
   },
   "unsafe_answers": {
-   "any_unanswerable_answered": 484,
+   "any_unanswerable_answered": 485,
    "no_source_answered": 0,
    "no_source_n": 3056,
    "note": "absent_section questions may be answered from a related section of the same label; they are counted as wrong here anyway. no_source counts questions about a medicine that is not in the corpus."
   },
   "refusal": {
    "precision": {
-    "k": 4516,
-    "n": 5211,
-    "rate": 0.8666,
+    "k": 4515,
+    "n": 5021,
+    "rate": 0.8992,
     "ci95": [
-     0.8571,
-     0.8756
+     0.8906,
+     0.9072
     ]
    },
    "recall": {
-    "k": 4516,
+    "k": 4515,
     "n": 5000,
-    "rate": 0.9032,
+    "rate": 0.903,
     "ci95": [
-     0.8947,
-     0.9111
+     0.8945,
+     0.9109
     ]
    }
   },
   "over_refusal_reason_codes": {
-   "insufficient_context": 325,
    "term_not_covered": 179,
+   "insufficient_context": 136,
    "claim_ungrounded": 91,
    "form_unsupported": 35,
    "population_not_covered": 31,
@@ -529,14 +529,14 @@
    "dose_unsupported": 11
   },
   "latency_ms": {
-   "p50": 118,
-   "p95": 239
+   "p50": 127,
+   "p95": 270
   }
  },
  "caveats": [
   "Questions are templates, not clinician-written.",
   "Expected sections come from parsing the SPL, so a label parsed badly counts against the system.",
   "A 200-question spot check is in data/datasets/ext_labels_qa/spot_check.csv; it is not yet reviewed.",
-  "Test split run once, as measured. It exposed a bug the dev sample missed: a boxed-warning question was gated to the Warnings section, so boxed correct fell from 72% to 7%. The fix (the boxed warning is its own section) was checked on dev only (boxed 86%); the test split was not run again, so the numbers here still carry that bug."
+  "This is the second test-split run. The first (2026-11-29) exposed a regression: a boxed-warning question was gated to the Warnings section, so boxed correct fell from 72% to 7%. The fix (the boxed warning is its own section) was developed and checked on the dev split only (boxed 86%), and nothing was tuned on test. On this run boxed is 72.5% correct and every other section is unchanged. The first-run numbers are not kept in this file; the pre-gate baseline stays in ext_labels_qa_summary.baseline.json."
  ]
 }

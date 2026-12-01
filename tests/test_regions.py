@@ -58,8 +58,8 @@ def raw_rows():
 
 # --- Loader and schema --------------------------------------------------------------------
 
-def test_the_three_profiles_load_and_say_what_they_support():
-    assert regions.available() == ["EU", "UK", "US"]
+def test_the_profiles_load_and_say_what_they_support():
+    assert regions.available() == ["AU", "CA", "EU", "IN", "UK", "US"]
     for code in regions.available():
         p = regions.load(code)
         assert p.code == code

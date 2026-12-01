@@ -1,6 +1,6 @@
 """Region profiles: the names, units and identifier formats a site works in.
 
-A profile is a data file in app/data/regions/ (US, UK, EU). It is selected per
+A profile is a data file in app/data/regions/ (US, UK, EU, IN, AU, CA). It is selected per
 site, or for the whole installation, and it supports region profiles; it is not
 a statement of compliance with any law or approval by any body.
 
@@ -37,7 +37,7 @@ REGION_DIR = config.DATA_DIR / "regions"
 PII_FORMATS = frozenset({
     "ssn", "mrn", "npi", "mbi", "nhs_number", "chi_number", "hc_number", "ni_number", "uk_postcode", "iban",
     "de_idnr", "fr_nir", "es_dni", "es_nie", "it_codice_fiscale", "nl_bsn", "be_insz",
-    "in_aadhaar", "in_pan", "au_medicare", "au_tfn"})
+    "in_aadhaar", "in_pan", "au_medicare", "au_tfn", "au_ihi", "ca_sin", "ca_bc_phn", "ca_ohip"})
 DATE_ORDERS = ("DMY", "MDY", "YMD")
 _REQUIRED = ("code", "name", "drug_synonyms", "preferred_names", "lab_units", "date_order", "decimal_separator",
              "pii_formats", "source_authority", "approval_register", "claim_wording")
@@ -191,7 +191,7 @@ def _synonyms(filename: str) -> Synonyms:
 
 PII_BASES = ("reserved_unissued", "published_example", "constructed_unissued", "random_valid")
 _GOLD_KINDS = frozenset({"SSN", "ID", "NHS NUMBER", "POSTCODE"})
-_CATALOG_REGIONS = frozenset({"US", "UK", "EU", "IN", "AU"})
+_CATALOG_REGIONS = frozenset({"US", "UK", "EU", "IN", "AU", "CA"})
 
 
 def _check_sources(items, where: str) -> None:

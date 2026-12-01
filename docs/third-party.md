@@ -48,3 +48,18 @@ public ones GroundCheckHealth fetches are CC BY, and their citations are written
 Re-generate both files for every release, and run `pip-audit -r
 requirements.txt` to check that nothing in them has a known vulnerability. CI
 does this on every push and weekly.
+
+## Data and model sources
+
+Evaluation data and training data are not software dependencies, but they carry
+licences too. `scripts/fetch_datasets.py` registers each external dataset with a
+tier (A open and commercial use allowed, B non-commercial and local only, C
+credentialed) and reads its licence from the dataset card before downloading.
+Only tier A data trains a shipped model, and the loader refuses a weight file
+whose manifest does not say tier A. Tier A manifests are committed in
+`eval/benchmarks/`; tier B and C data stay under `data/external/`, which is
+gitignored. The licence of DailyMed label text and the reuse terms for EMA SmPCs
+are recorded there as unverified or unconfirmed respectively. The Health Canada
+Drug Product Database, used for Canadian drug names, is published under the Open
+Government Licence - Canada. See the README sections "External evaluation",
+"Region profiles", "Optional models" and "Data tiers and licences".

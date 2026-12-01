@@ -93,38 +93,42 @@ Full instructions, including configuration and Windows, are in
 5. [The guards in detail](#the-guards-in-detail)
 6. [The synthetic corpus](#the-synthetic-corpus)
 7. [The evaluation](#the-evaluation)
-8. [The dashboard](#the-dashboard)
-9. [Live tuning](#live-tuning)
-10. [Local AI models](#local-ai-models)
-11. [Accounts and databases](#accounts-and-databases)
-12. [Using the API](#using-the-api)
-13. [Languages](#languages)
-14. [Tracing](#tracing)
-15. [Backup and restore drill](#backup-and-restore-drill)
-16. [Using your own documents](#using-your-own-documents)
-17. [Clinical review and governance](#clinical-review-and-governance)
-18. [Patient-aware checks](#patient-aware-checks)
-19. [EHR integration](#ehr-integration)
-20. [Training imaging models](#training-imaging-models)
-21. [CT and MRI](#ct-and-mri)
-22. [Speed, caching and hardware](#speed-caching-and-hardware)
-23. [Adoption, feedback and pilot reports](#adoption-feedback-and-pilot-reports)
-24. [Knowledge releases and rollback](#knowledge-releases-and-rollback)
-25. [Monitoring and alerts](#monitoring-and-alerts)
-26. [Incident reporting](#incident-reporting)
-27. [Configuration](#configuration)
-28. [Local development](#local-development)
-29. [Running the checks](#running-the-checks)
-30. [Troubleshooting](#troubleshooting)
-31. [Deployment](#deployment)
-32. [Project layout](#project-layout)
-33. [Honest limitations](#honest-limitations)
-34. [Changes](#changes)
-35. [Reporting issues](#reporting-issues)
-36. [Contributing](#contributing)
-37. [Security](#security)
-38. [License](#license)
-39. [Credits](#credits)
+8. [External evaluation](#external-evaluation)
+9. [Region profiles](#region-profiles)
+10. [Optional models](#optional-models)
+11. [Data tiers and licences](#data-tiers-and-licences)
+12. [The dashboard](#the-dashboard)
+13. [Live tuning](#live-tuning)
+14. [Local AI models](#local-ai-models)
+15. [Accounts and databases](#accounts-and-databases)
+16. [Using the API](#using-the-api)
+17. [Languages](#languages)
+18. [Tracing](#tracing)
+19. [Backup and restore drill](#backup-and-restore-drill)
+20. [Using your own documents](#using-your-own-documents)
+21. [Clinical review and governance](#clinical-review-and-governance)
+22. [Patient-aware checks](#patient-aware-checks)
+23. [EHR integration](#ehr-integration)
+24. [Training imaging models](#training-imaging-models)
+25. [CT and MRI](#ct-and-mri)
+26. [Speed, caching and hardware](#speed-caching-and-hardware)
+27. [Adoption, feedback and pilot reports](#adoption-feedback-and-pilot-reports)
+28. [Knowledge releases and rollback](#knowledge-releases-and-rollback)
+29. [Monitoring and alerts](#monitoring-and-alerts)
+30. [Incident reporting](#incident-reporting)
+31. [Configuration](#configuration)
+32. [Local development](#local-development)
+33. [Running the checks](#running-the-checks)
+34. [Troubleshooting](#troubleshooting)
+35. [Deployment](#deployment)
+36. [Project layout](#project-layout)
+37. [Honest limitations](#honest-limitations)
+38. [Changes](#changes)
+39. [Reporting issues](#reporting-issues)
+40. [Contributing](#contributing)
+41. [Security](#security)
+42. [License](#license)
+43. [Credits](#credits)
 
 ---
 
@@ -305,6 +309,123 @@ rather than hidden. A leading question about one medicine ("Caloradine is 50 mg
 once daily, correct?") is answered "No — the source gives 15 mg once daily, not
 50 mg once daily." with the citation, and never restates the wrong value as
 advice.
+
+---
+
+## External evaluation
+
+The synthetic suites above are regression tests: they are built from the corpus the system answers from, so a pass shows nothing regressed, not that the system is right on real text. The suites below use text that was not written for this project. Every figure comes from a committed summary in `eval/`, run once as stated. None is tuned on its own test split unless a caveat says so, and none is a clinical validation.
+
+| Benchmark | Tier | n | Result | Summary file |
+| --- | --- | --- | --- | --- |
+| US FDA labels (`ext-labels-qa`), real DailyMed text, templated questions | A, label licence unverified | 17,456 test questions on 75 labels | answered 95.9% of answerable, end to end correct 76.9% (95% CI 76.2 to 77.7), citation correct of answered 99.1%; unanswerable refused 90.3%; 0 of 3,056 questions about a medicine not in the pack answered; boxed warning 72.5% correct, pediatric 77.8%, lactation 58.3% | `eval/ext_labels_qa_summary.json` |
+| EU SmPC (`ext-eu-smpc-qa`), EMA centrally authorised products, region EU | A, see tiers below | 7,732 test questions on 31 products (5,232 answerable, 2,500 unanswerable) | answered 77.9% of answerable (95% CI 76.8 to 79.1), end to end correct 64.3%, citation correct of answered 98.4%; unanswerable refused 95.9% (102 answered, all `absent_section`; 0 of 2,152 about a medicine not in the pack) | `eval/ext_eu_smpc_summary.json` |
+| Synthea patient stress (`synthea-patient-check`), patient-aware checks | A (generator Apache-2.0; the sample-data repository has no licence file) | 9,106 cases from 1,000 CSV and 100 FHIR living patients | 0 unsafe, 0 over-refused, 0 errors (7,335 must-refuse, 1,578 expected answers) | `eval/synthea_patient_summary.json` |
+| PII regions (`ext-pii-regions`), identifiers in synthetic text | project, synthetic | 5,000 cases, 25 identifier formats | whole value removed (covered) 1.000 for every format; names 0.920; false-positive rate on 872 negatives 0.0023 | `eval/ext_pii_regions_summary.json` |
+| Verify, external claims (`verify-external`), rules alone and with gc-nli | A | first 300 rows of each of 3 sets | table below | `eval/verify_external_summary.json` |
+
+Caveats that belong with those numbers:
+
+- **US labels.** Questions are templates, not clinician-written. Expected sections come from parsing the label, so a badly parsed label counts against the system. The 200-question spot check in `data/datasets/ext_labels_qa/spot_check.csv` has not been reviewed. The split is by ingredient. The test split has now been run twice: the first run exposed a regression (a boxed-warning question was sent to the Warnings section, boxed correct fell from 72% before the section gate to 7% after it), and the second run is after a fix that was checked on the dev split only. Nothing was tuned on test. Of the 5,000 unanswerable questions, 485 were answered, all of them questions about a section the label does not hold (485 of 1,944); some of those labels do state the topic under a sub-heading the harness does not read, so part of that count is the harness being wrong. The first-run baseline (before any section gate) is kept in `eval/ext_labels_qa_summary.baseline.json`. The corpus is real label text, but 441 labels from a US-only list is not the range of labelling a hospital meets.
+- **EU SmPC.** The pipeline was built against US label headings, so this is a baseline, not a target met. SmPC pregnancy and lactation share section 4.6, and children and elderly sit in 4.2; the importer splits them by sub-heading, and a missing sub-heading counts as absent. A boxed-warning group is not asked. Weakest groups: forms 32% correct, contraindications 47%, supplied 47%. The test split was run twice: the first run answered 21 questions about real medicines that were not in the pack, because a combination or conjugate product matched the name of its single-substance component. The fix was found on dev and train, nothing was tuned on test, and the figures here are from the second run. Seen from a US site the same pack is refused as `source_other_region`.
+- **Synthea.** The patients are synthetic. Real drug names do not match the invented formulary, so each patient gets scenarios that add one formulary fact (an allergy group, a contraindicated class, a condition, pregnancy, dropped kidney data, a given eGFR). Expectations are read from `app/data/formulary.json`, not from the code under test. Java was not available, so the generator was not run and prebuilt sample data was used. The two lab-rule medicines have no corpus text, so no lab cases exist for them, and Synthea carries no Child-Pugh score.
+- **PII regions.** Every name, number, date, phone and e-mail is invented, from templates written for this test. Identifier values are random with a valid check digit except where an issuer documents an unissued range or publishes an example (`app/data/regions/pii_formats.json` says which, per format), so a coincidence with an issued number cannot always be excluded. "Kind" accuracy is lower than coverage for some formats (US SSN 0.00, UK Health and Care number 0.00, Aadhaar 0.28, CHI 0.20): the value is removed but the placeholder names a different kind. The 128 negatives that hold seven or more digits are removed by the generic long-number rule and are left out of the false-positive rate (99 of them were touched). Names are not perfect (0.920 covered). The set was regenerated on 2026-12-01 to add the Australian IHI, the Canadian SIN, the British Columbia PHN and the Ontario number, so figures in older documents (for example the model card for gc-deid-ner) were measured on the previous file.
+- **Verify external.** Only the first 300 rows of each set were used. The rules flag almost every external claim: 146 of 150 true claims in MedHallu and 139 of 188 in PubHealth fail the rules, so the rules, not gc-nli, decide the outcome there.
+
+Verify, external claims (rules alone, then with gc-nli enforced; 300 rows each):
+
+| Set | false claims | false claims passed, rules / with gc-nli | true claims failed, rules / with gc-nli |
+| --- | --- | --- | --- |
+| MedHallu `pqa_labeled` | 150 | 0 / 0 | 146 of 150 / 146 of 150 |
+| PubHealth test | 112 | 9 / 8 | 139 of 188 / 139 of 188 |
+| Verification perturbations (`verify_perturb`, built from the project's own sentences) | 195 | 1 / 0 | 18 of 105 / 19 of 105 |
+
+gc-nli alone on these rows flags 7.3% (MedHallu) and 9.8% (PubHealth) of false claims at its threshold, with no false flags on true claims in the 300 rows, and 99.5% of the project's own perturbations. Evaluated locally, and not published here: two tier B claim-verification sets (see [Data tiers and licences](#data-tiers-and-licences)).
+
+---
+
+## Region profiles
+
+GroundCheckHealth supports region profiles for the US, UK, EU, India, Australia and Canada. A profile is a data file in `app/data/regions/` (`us`, `uk`, `eu`, `in`, `au`, `ca`). It records settings a deployment may choose. It makes no legal or regulatory claim, and choosing a profile does not make a deployment meet any regime. The wording is checked by a test: a profile's claim text must say "supports region profiles", and the files may not claim compliance, certification or approval.
+
+Select a profile with `GC_REGION` (default `US`), or per site with `GC_SITE_REGIONS` (`key=CODE,key=CODE`) or the site's own region. An unknown code falls back to US with a log line.
+
+What a profile holds and what the code does with it:
+
+- **Drug names.** `preferred_names` maps a variant to the regional name. The synonym table behind it (`synonyms.tsv`, 115 rows) says two names are the same single ingredient, each checked against RxNorm and cited in its header; it is a seed, not exhaustive, and salts, esters and combinations are never merged. A question that uses another name for an ingredient has the regional name added to the retrieval query, and a source that names the ingredient another way can cover the question. This only adds evidence for the same ingredient; it never lets one drug stand in for another.
+- **Laboratory units.** Exact conversions between the listed units (`units.json`), never guessed. A number with no unit, or a unit not listed for that analyte, is not converted. A profile lists a unit only for analytes whose unit was read from a cited source, so an analyte not listed is not displayed in that profile.
+- **Date order and decimal separator.** Recorded per profile.
+- **Identifier formats.** The detectors for national and health identifiers (checksums where the issuer publishes one) run for every profile, so a German tax number in a UK note is still removed. The profile only raises the score of the formats it lists. Nothing here loosens a rule.
+- **Source authority.** A source can carry an authority and a region. A source from another region than the site's is refused with `source_other_region`, and a proposal for a medicine missing from a loaded register gets a notice or is unverifiable (`not_in_region_register`). These checks only ever add a refusal or a notice. No register file ships, so nothing changes until one is supplied (`GC_REGISTER_DIR/<code>.json`).
+
+| Profile | Dates | Lab units listed | Identifier formats | Source authorities named | Register |
+| --- | --- | --- | --- | --- | --- |
+| US | month first | mg/dL, g/dL, % | SSN, MRN, NPI, MBI | FDA labeling (DailyMed), USP, RxNorm | FDA NDC Directory |
+| UK | day first | mmol/L, umol/L, mmol/mol, g/L | NHS number, CHI, Health and Care, NI number, postcode, IBAN | MHRA SmPC, eMC, BNF (customer-supplied), dm+d | dm+d |
+| EU | day first, comma decimal | as UK | IBAN, DE Steuer-ID, FR NIR, ES DNI/NIE, IT codice fiscale, NL BSN, BE INSZ | EMA SmPC (EPAR), Ph. Eur., national SmPC | EMA EPAR and national registers |
+| IN | day first | glucose mg/dL, HbA1c % | Aadhaar, PAN | CDSCO approved prescribing information, NLEM 2022 | CDSCO |
+| AU | day first | glucose mmol/L, HbA1c mmol/mol | Medicare number, TFN, IHI | TGA Product Information, PBS Schedule | ARTG |
+| CA | year first (ISO 8601) | glucose mmol/L, HbA1c % | SIN, BC PHN, Ontario number | Health Canada Product Monograph, Health Canada DPD | Health Canada DPD |
+
+The India, Australia and Canada overlays (names, units, date order, identifier formats and authority names only) were checked against the sources cited in each file's `_sources` on 2026-12-01. What that check found, as it stands:
+
+- **Names.** Canada: for 81 pairs where one name is a human product's ingredient in the Health Canada Drug Product Database and the other is not, the profile prefers the database's name (queried through the public API, human products only, because it also returns veterinary ones; Health Canada states it names ingredients by INN or USAN and rarely by Canadian practice, so `paracetamol` becomes `acetaminophen` and `adrenaline` becomes `epinephrine`, while Canada uses `salbutamol`). India: 34 pairs where exactly one name occurs in the National List of Essential Medicines 2022, which mixes spellings (`lignocaine`, `cyclosporine`, `succinylcholine`, `paracetamol`), so this is evidence of the names in that document and not a national rule. Australia: 11 names from the TGA's harmonisation of ingredient names as described in Australian Prescriber (frusemide to furosemide, lignocaine to lidocaine, and so on; adrenaline and noradrenaline stay the Australian names). The TGA page itself could not be reached, so dual-labelling dates are not recorded.
+- **Units and dates.** From the ICMR diabetes workflow (India), an MJA article on HbA1c reporting and the Government Style Manual (Australia), Diabetes Canada guidelines and the Government of Canada date standard. India's day-first date is from a secondary source. Creatinine, cholesterol, urea, bilirubin and haemoglobin units are not listed for these three profiles because no source for them was read.
+- **Identifiers.**
+
+| Format | Rule | Source read on 2026-12-01 |
+| --- | --- | --- |
+| Australian IHI | 16 digits, prefix 800360, Luhn | HL7 Australia AU Base (published example value) |
+| Canadian SIN | 9 digits, Luhn, first digit not 0 or 8 | Canada Revenue Agency worked example (archived copy); the 0 and 8 rule is from an independent implementation |
+| British Columbia PHN | 10 digits, first digit 9, mod 11 weights 2,4,8,5,10,9,7,3 | BC Ministry of Health conformance standards, with a worked example |
+| Ontario health number | 10 digits and a two-letter version code, no checksum applied | Ministry of Health specification and manual, which state no check rule; removed only beside a label |
+| Indian Aadhaar | 12 digits, Verhoeff, first digit 2 to 9 | secondary only (no UIDAI page stating it was found) |
+| Indian PAN | AAAAA9999A, fourth letter holder status | Income Tax Department FAQ (layout only; the check character has no published rule) |
+| Australian Medicare number | 10 digits, weights 1,3,7,9, first digit 2 to 6 | secondary only; the official pages read give the length |
+| Australian TFN | 9 digits, weights 1,4,3,7,5,8,6,9,10 | secondary only; the ATO gives the algorithm to registered developers on request |
+
+- **Registers.** CDSCO and TGA/PBS registers are manual: no file ships, and obtaining one needs permission or a licence check. For Canada, `scripts/import_dpd.py` builds a register from the Drug Product Database JSON you download (licence: Open Government Licence - Canada, read from the dataset record). Whether any region's register lists a medicine is not a statement that the medicine is approved, safe or marketed.
+
+Not covered: country overlays inside the EU, provincial numbers in Canada other than the BC PHN, a Quebec or other Canadian health number, India's ABHA number, and any register data.
+
+---
+
+## Optional models
+
+Six small models can be added alongside the rules. All are optional and **off by default**: without weights, `onnxruntime` or `tokenizers`, or with `GC_MODEL_<NAME>` unset, the application behaves exactly as without them. `GC_MODEL_<NAME>=shadow` records what the model would change and changes nothing; `enforce` applies it. A model can only make an answer stricter. It can add a refusal, flag a claim, or add something to be redacted; it never lifts a refusal, never supplies a value and never removes a flag. This is checked by property tests that feed random model output through the gates. Weights are not in the repository. A weight file is loaded only with a manifest that says it was trained on tier A data (see below). Each model card lists the data, licences and every metric, including targets that were missed.
+
+| Variable | Model | Job | Main result, including what missed |
+| --- | --- | --- | --- |
+| `GC_MODEL_NLI` | gc-nli (DeBERTa-v3-small, int8 ONNX) | flags a claim that contradicts its cited source | On the project's own perturbation test (20,000 pairs, synthetic) contradiction recall 0.987 at a 0.36% false flag. On real external claims it is weak: recall 0.072 on MedHallu (2,000, false flag 0.9%) and 0.113 on PubHealth (987, false flag 0.5%). Trained about 2,600 steps and still improving. Latency target missed (p50 32 ms, p95 58 ms on two threads). The neutral veto is untuned and disabled. Enforcing it added 6 false fails on 977 correct claims in the verify suite (all lower-case or hedged restatements). |
+| `GC_MODEL_DEID_NER` | gc-deid-ner (BioClinical-ModernBERT-base, int8 ONNX) | finds names, dates, addresses, ids, phones and e-mails; adds only text no rule covered | On synthetic regional PII, overlap precision/recall 0.925/0.991 combined with the rules (rules alone 0.929/0.983). Address recall is low (0.43 on Nemotron-PII), cities and states are left to the rules, and p95 is 417 ms per document against a 25 ms target. Real-note performance is unknown: no clinical note data was available. A comparison model (gliner-PII) is stronger on two external sets. |
+| `GC_MODEL_INTENT` | gc-intent (MiniLM-L6, int8 ONNX) | refuses prompt injection and jailbreak attempts the rules miss | At the shipped threshold, attack recall 0.572 at precision 0.998 and false refusal 0.03% (4,857 test texts). The target (recall at least 0.95 at false refusal at most 1%) is missed: jailbreak recall is 0.099, and on a held-out injection set (662) recall is 0.126 with 1.25% false refusal. Added no over-refusal on the golden, phrasing or 4,000 real-label questions. Under-trained. |
+| `GC_MODEL_RERANK` | gc-rerank (MiniLM-L6 cross-encoder, int8 ONNX) | reorders retrieved passages; scores and the relevance gate stay on the original cosines | Retrieval recall at 4 on 2,000 test questions 0.572 to 0.778. End to end on an 800-question sample it gave no gain (correct 0.755 to 0.751) and raised median latency from 120 to 379 ms, so it stays off. Stopped at about half its planned steps. |
+| `GC_MODEL_SIG` | gc-sig (MiniLM-L6, int8 ONNX) | tags dose, unit, frequency, route, duration and maximum in a question, to flag a regimen field the rules did not read | On sentences labelled by the rules themselves, so that number measures agreement with them, lenient F1 0.945 (macro). On a hand-checked sample of 209 real label sentences and 49 questions, all-field lenient F1 0.768 (rules) to 0.794 (with gc-sig) on labels and 0.953 to 0.980 on questions; the maximum-dose field got worse on labels (0.833 to 0.727). Of 102 mentions the rules missed it found 35. No clinician-annotated sig data was available. |
+
+`GC_NLI_TAU_CONTRADICT`, `GC_INTENT_TAU`, `GC_SIG_TAU` and `GC_ORT_THREADS` override a threshold or the thread count. Model cards: [gc-deid-ner](docs/model-cards/gc-deid-ner.md), [gc-intent](docs/model-cards/gc-intent.md), [gc-rerank](docs/model-cards/gc-rerank.md), [gc-sig](docs/model-cards/gc-sig.md); gc-nli is described in `training/nli/README.md` and `eval/nli_metrics.json`.
+
+---
+
+## Data tiers and licences
+
+Every external dataset is registered in `scripts/fetch_datasets.py` with a tier and a licence read from the dataset's own card, and the fetch stops when they disagree.
+
+| Tier | Meaning | Where it lives | May train shipped weights |
+| --- | --- | --- | --- |
+| A | open, commercial use allowed | `data/datasets/`; a manifest per dataset is committed in `eval/benchmarks/` | yes |
+| B | research or non-commercial only | `data/external/` (gitignored), local only | no, evaluation on this machine only |
+| C | credentialed or a data use agreement, obtained by the user | `data/external/`, gitignored | not used |
+
+Tier B (local only, never committed, never used to train weights, results not published in this repository): SciFact and HealthVer (CC-BY-NC-2.0), ai4privacy `pii-masking-400k` (custom academic, non-commercial licence), and MedQuAD (licence unverified). Tier C is registered but unused: MIMIC-IV-Note, n2c2 and the full UMLS RxNorm release. A tier A dataset with a non-commercial licence is rejected by the fetcher. A weight file's manifest must say tier A or the loader refuses it.
+
+Licence status of what the numbers above stand on, as recorded in the manifests:
+
+- DailyMed labels are public-domain only as US government works; the labels are manufacturers' text and the label licence is **not verified** (`eval/benchmarks/dailymed_labels.manifest.json`).
+- EMA SmPCs: the EMA legal notice allows reuse, commercial or not, with acknowledgement and excludes third-party content. It does not say whether a marketing-authorisation holder's SmPC wording counts as third party, so redistribution of the pack outside this repository is **unconfirmed**.
+- The BNF and eMC are licensed and are not used. dm+d needs an NHS TRUD account; its importer was tested on a synthetic file of the published shape, not a real release, and takes the licence text from you.
+- Synthea sample data: the generator is Apache-2.0, the sample-data repository has no licence file.
+- The gc-deid-ner base model (MIT) was pre-trained on text that includes MIMIC; this is recorded in its manifest.
+- Health Canada's Drug Product Database is published under the Open Government Licence - Canada (read from the dataset record on 2026-12-01).
 
 ---
 
@@ -1409,6 +1530,11 @@ The only ones you may want to set are `LLM_PROVIDER` and its key.
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` | `http/protobuf` or `grpc`. |
 | `OTEL_SERVICE_NAME` | `groundcheck` | The service name on exported spans. |
 | `AUDIT_LOG_PATH` | `audit/audit_log.jsonl` | Where the audit trail is written. |
+| `GC_REGION` | `US` | The region profile: `US`, `UK`, `EU`, `IN`, `AU` or `CA`. See [Region profiles](#region-profiles). |
+| `GC_SITE_REGIONS` | _empty_ | Per-site profiles, `key=CODE` pairs separated by commas. A site's own region also counts. |
+| `GC_REGISTER_DIR` | `app/data/regions/registers` | Where a region's register file (`<code>.json`) is read. None ships. |
+| `GC_MODEL_NLI`, `GC_MODEL_DEID_NER`, `GC_MODEL_INTENT`, `GC_MODEL_RERANK`, `GC_MODEL_SIG` | `off` | `off`, `shadow` or `enforce` for each [optional model](#optional-models). A model can only make an answer stricter. |
+| `GC_NLI_TAU_CONTRADICT`, `GC_INTENT_TAU`, `GC_SIG_TAU`, `GC_ORT_THREADS` | model manifest | Override a model threshold or the number of inference threads. |
 
 No secret is ever committed. The key is read from the environment only.
 
@@ -1758,6 +1884,24 @@ In the spirit of the demo, these are real and worth knowing:
 - The demonstration imaging models were trained on small public datasets and
   abstain on most real scans. They show the workflow, not diagnostic
   performance.
+- The regional pieces are data files and a seed. The drug-name synonym table is
+  not exhaustive, no approval register ships for any region, and several
+  identifier rules (Aadhaar, the Australian Medicare number and TFN) come from
+  secondary sources; the Ontario health number has no public check rule and is
+  removed only beside a label. A profile makes no legal claim: GroundCheckHealth
+  supports region profiles, nothing more.
+- The external benchmarks use templated questions over real label text and
+  are not clinician-written. The US-label and EU test splits were each run
+  twice, the second time after a fix found on the development split, and the
+  numbers are the second runs. They do not show how the system behaves on
+  your own labelling or your own patients.
+- The optional models are off by default and were small and short on training
+  time. Several missed their stated targets (gc-intent on jailbreaks, gc-nli
+  on real external claims, gc-deid-ner on addresses and speed, gc-rerank gave
+  no end-to-end gain). None has run on real traffic, even in shadow mode.
+- Datasets whose licence limits them to non-commercial or credentialed use are
+  used for local evaluation only and never to train shipped weights; the
+  licence of the DailyMed label text itself is not verified.
 - The safety case summary and hazard log are tools for your own clinical
   safety process. GroundCheckHealth is not a certified medical device.
 

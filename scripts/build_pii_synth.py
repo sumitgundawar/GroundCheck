@@ -284,11 +284,37 @@ def g_tfn(rng):
                 return base + str(c)
 
 
+def _luhn_check(base: str) -> str:
+    return next(c for c in "0123456789" if R.luhn_ok(base + c))
+
+
+def g_ihi(rng):
+    return "800360" + (b := digits(rng, 9)) + _luhn_check("800360" + b)
+
+
+def g_sin(rng):
+    base = rng.choice("1234567") + digits(rng, 7)
+    return base + _luhn_check(base)
+
+
+def g_phn(rng):
+    while True:
+        base = "9" + digits(rng, 8)
+        c = 11 - sum(int(d) * w % 11 for d, w in zip(base[1:], (2, 4, 8, 5, 10, 9, 7, 3))) % 11
+        if c < 10:
+            return base + str(c)
+
+
+def g_ohip(rng):
+    return str(rng.randint(1, 9)) + digits(rng, 9)
+
+
 GENERATORS = {
     "ssn": g_ssn, "mrn": g_mrn, "npi": g_npi, "mbi": g_mbi, "nhs_number": g_nhs, "chi_number": g_chi, "hc_number": g_hc,
     "ni_number": g_ni, "uk_postcode": g_postcode, "iban": g_iban, "de_idnr": g_idnr, "fr_nir": g_nir, "es_dni": g_dni,
     "es_nie": g_nie, "it_codice_fiscale": g_cf, "nl_bsn": g_bsn, "be_insz": g_insz, "in_aadhaar": g_aadhaar,
-    "in_pan": g_pan, "au_medicare": g_medicare_au, "au_tfn": g_tfn,
+    "in_pan": g_pan, "au_medicare": g_medicare_au, "au_tfn": g_tfn, "au_ihi": g_ihi, "ca_sin": g_sin, "ca_bc_phn": g_phn,
+    "ca_ohip": g_ohip,
 }
 
 
@@ -320,12 +346,16 @@ VALIDATORS = {
     "in_pan": R.pan_ok,
     "au_medicare": R.medicare_au_ok,
     "au_tfn": R.tfn_ok,
+    "au_ihi": R.ihi_ok,
+    "ca_sin": R.sin_ok,
+    "ca_bc_phn": R.bc_phn_ok,
+    "ca_ohip": lambda v: len(v) == 10 and v.isdigit(),
 }
 
 
 def corrupt(fmt: str, value: str, rng: random.Random) -> str | None:
     """The value with one character changed so its check no longer passes; None where the format has no check."""
-    if fmt in ("ssn", "mrn", "uk_postcode", "ni_number", "in_pan"):
+    if fmt in ("ssn", "mrn", "uk_postcode", "ni_number", "in_pan", "ca_ohip"):
         return None
     for _ in range(50):
         i = rng.randrange(len(value))
@@ -389,6 +419,14 @@ def render(fmt: str, value: str, form: str) -> str:
         return f"{value[:4]} {value[4:9]} {value[9:]}"
     if fmt == "au_tfn":
         return _group(value, (3, 3))
+    if fmt == "au_ihi":
+        return _group(value, (4, 4, 4))
+    if fmt == "ca_sin":
+        return _group(value, (3, 3), "-" if form == "dashed" else " ")
+    if fmt == "ca_bc_phn":
+        return _group(value, (4, 3))
+    if fmt == "ca_ohip":
+        return f"{value[:4]}-{value[4:7]}-{value[7:]}"
     raise KeyError((fmt, form))
 
 
@@ -420,7 +458,7 @@ def date_text(rng: random.Random, region: str) -> str:
     d = date(1935, 1, 1) + timedelta(days=rng.randint(0, 33000))
     forms = {"US": ("{m:02d}/{d:02d}/{y}", "{mn} {d}, {y}"), "UK": ("{d:02d}/{m:02d}/{y}", "{d} {mn} {y}"),
              "EU": ("{d:02d}.{m:02d}.{y}", "{y}-{m:02d}-{d:02d}"), "IN": ("{d:02d}/{m:02d}/{y}", "{d} {mn} {y}"),
-             "AU": ("{d:02d}/{m:02d}/{y}", "{d} {mn} {y}")}[region]
+             "AU": ("{d:02d}/{m:02d}/{y}", "{d} {mn} {y}"), "CA": ("{y}-{m:02d}-{d:02d}", "{mn} {d}, {y}")}[region]
     return rng.choice(forms).format(d=d.day, m=d.month, y=d.year, mn=_MONTHS[d.month - 1])
 
 
@@ -589,7 +627,7 @@ class Builder:
             elif slot == "DATE":
                 text, kind = date_text(rng, region), "DATE"
             elif slot == "PHONE":
-                text, kind = phone(rng, "US" if region == "US" else "UK"), "PHONE"
+                text, kind = phone(rng, "US" if region in ("US", "CA") else "UK"), "PHONE"
             elif slot == "EMAIL":
                 text, kind = email(rng, first, last), "EMAIL"
             elif slot in ("ID", "ID2"):
@@ -629,7 +667,7 @@ class Builder:
         template = rng.choice(self.negatives)
         flagged, near_fmt = False, None
         if template.startswith("{NEARMISS"):
-            fmt = rng.choice([f for f in self.formats if f not in ("ssn", "mrn", "uk_postcode", "ni_number", "in_pan")])
+            fmt = rng.choice([f for f in self.formats if f not in ("ssn", "mrn", "uk_postcode", "ni_number", "in_pan", "ca_ohip")])
             bad = corrupt(fmt, GENERATORS[fmt](rng), rng)
             if bad is None:
                 template = rng.choice(self.negatives[:-1])

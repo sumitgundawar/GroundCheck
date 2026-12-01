@@ -16,12 +16,11 @@ Token classifier that finds NAME, DATE, ADDRESS, ID, PHONE and EMAIL in free tex
 | ext_pii_regions (5000, held-out templates, synthetic) | .929/.983 | .962/.972 | .925/.991 |
 | pii_cases (389, regression) | .946/1.000 | .975/.937 | .943/1.000 |
 | Nemotron-PII test, 1500 docs (in-distribution) | .811/.730 | .959/.871 | .836/.860 |
-| ai4privacy English validation, 1500 (tier B, cross-dataset) | .718/.464 | .883/.629 | .768/.669 |
 
-NAME (overlap P/R): ext_pii_regions rules .855/.973, model .982/.994, union .855/.997; Nemotron model .990/.953; ai4privacy rules .430/.409, model .829/.706, union .565/.779. NAME overlap F1 on ext_pii_regions: rules 0.910 (the 0.911 in the T8 notes), union 0.920 (recall .973 to .997, precision unchanged); strict-boundary NAME F1 .875 to .879.
-Comparators (250-document samples; ext_pii_regions and pii_cases in full; overlap P/R): Presidio Nemotron .59/.70, ai4privacy .64/.42; Stanford v2 Nemotron .63/.70, ai4privacy .59/.59, ext .76/.84; gliner-PII Nemotron .88/.92, ai4privacy .82/.80 (gliner not run on the other two sets). gliner-PII is stronger than this model on both external sets; this model is not state of the art.
-BiLSTM-CRF: Nemotron .959/.962 (better than the transformer in-distribution, 3x the data seen), ai4privacy .807/.703, ext_pii_regions .920/.932.
-Targets missed: the plan's recall >= 0.95 and precision >= 0.90 on NAME/DATE/ADDRESS/ID is met by the model alone on NAME and DATE only on Nemotron/ext; ADDRESS recall is low after the digit-only rule (Nemotron .43, ai4privacy .30; cities and states are left to the rules); ID recall .92 on Nemotron. Real-note performance is unknown: no n2c2 data was available.
+NAME (overlap P/R): ext_pii_regions rules .855/.973, model .982/.994, union .855/.997; Nemotron model .990/.953. NAME overlap F1 on ext_pii_regions: rules 0.910 (the 0.911 in the T8 notes), union 0.920 (recall .973 to .997, precision unchanged); strict-boundary NAME F1 .875 to .879.
+Comparators (250-document samples; ext_pii_regions and pii_cases in full; overlap P/R): Presidio Nemotron .59/.70; Stanford v2 Nemotron .63/.70, ext .76/.84; gliner-PII Nemotron .88/.92 (gliner not run on the other sets). gliner-PII is stronger than this model on the external sets, including a non-commercial set evaluated locally (results not published here); this model is not state of the art.
+BiLSTM-CRF: Nemotron .959/.962 (better than the transformer in-distribution, 3x the data seen), ext_pii_regions .920/.932.
+Targets missed: the plan's recall >= 0.95 and precision >= 0.90 on NAME/DATE/ADDRESS/ID is met by the model alone on NAME and DATE only on Nemotron/ext; ADDRESS recall is low after the digit-only rule (Nemotron .43; cities and states are left to the rules); ID recall .92 on Nemotron. Real-note performance is unknown: no n2c2 data was available.
 Latency (CPU, contended machine, p95 per text): about 30-50 ms on short sentences, 170-420 ms on 1,000-character documents. The 25 ms target is not met on documents.
 
 ## Over-redaction of clinical text (2,000 sentences of real FDA label text, test labels; no patient identifiers in them)

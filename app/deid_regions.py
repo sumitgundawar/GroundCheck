@@ -63,16 +63,50 @@ is a published reference or an independent implementation that agrees):
   check digit (the digit-repeat rule is from the same implementation and the
   BMF description of the number being generated at random).
 - India Aadhaar: 12 digits, first digit 2-9, Verhoeff check digit, not a
-  palindrome. Secondary: python-stdnum in.aadhaar, Microsoft Purview definition.
+  palindrome. Secondary: python-stdnum in.aadhaar, Microsoft Purview definition;
+  no UIDAI page stating the rule was found on 2026-12-01.
 - India PAN: AAAAA9999A, 4th letter is the holder type (A B C F G H J K L P T),
-  no check digit, digits not 0000. Secondary: python-stdnum in.pan.
+  no check digit, digits not 0000. Primary for the layout: Income Tax Department
+  FAQ on PAN (4th character status, 5th the surname or name initial, digits
+  0001-9999, last an alphabetic check character whose rule is not published
+  there). https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-permanent-account-number
 - Australia Medicare number: 10 digits, first 2-6, digits 1-8 weighted
   1,3,7,9,1,3,7,9, sum mod 10 is digit 9, digit 10 is the issue number (1-9).
-  Primary: Services Australia and the Digital Health namespace entry for the
-  Medicare number. https://developer.digitalhealth.gov.au/namespaces/id/medicare-number/index.html
+  Secondary: python-stdnum and independent implementations. The Digital Health
+  namespace entry
+  (https://developer.digitalhealth.gov.au/namespaces/id/medicare-number/index.html)
+  and HL7 AU au-medicarecardnumber confirm only the 10 or 11 digit length; the
+  weights and first-digit range were not read from a primary page (2026-12-01).
 - Australia TFN: 9 digits, weights 1,4,3,7,5,8,6,9,10, sum divisible by 11.
-  Secondary: python-stdnum au.tfn and independent implementations. The older
-  8-digit TFN is not recognised.
+  Secondary: python-stdnum au.tfn and independent implementations. The ATO says
+  the algorithm is supplied to registered software developers on request
+  (https://softwaredevelopers.ato.gov.au/obtainTFNalgorithm), so no primary text
+  was read. The older 8-digit TFN is not recognised.
+- Australia IHI (Individual Healthcare Identifier): 16 digits, prefix 800360,
+  Luhn check over all 16. Source: HL7 Australia AU Base, StructureDefinition
+  au-ihi, invariants inv-ihi-value-0..2 (checked 2026-12-01), which also gives
+  the example value 8003608833357361.
+  https://hl7.org.au/fhir/4.1.0/StructureDefinition-au-ihi.html
+  The Digital Health Agency namespace page could not be reached that day.
+- Canada SIN (Social Insurance Number): 9 digits, Luhn. Primary: Canada Revenue
+  Agency, "Validating a Social Insurance Number -- Example" (archived copy of
+  www.cra-arc.gc.ca/eservices/magmedia/sin-e.pdf), which works the check on
+  999 999 998; the check digit is position 9. Numbers starting 0 or 8 are not
+  matched (python-stdnum ca.sin; Wikipedia gives 0 as CRA tax numbers and 8 as
+  business numbers, uncited), a 9 means a temporary resident (canada.ca).
+- Canada British Columbia PHN (Personal Health Number): 10 digits, first digit
+  9, weights 2,4,8,5,10,9,7,3 on digits 2-9, each product mod 11, sum of the
+  remainders, check = 11 - (sum mod 11), 10 or 11 invalid. Primary: BC Ministry
+  of Health, Conformance Standards Vol 4B (Provincial Client Registry) v3.7
+  2026-02-20, section 3.0, with the worked example 9698658215. The document
+  calls a result of 11 invalid too; python-stdnum ca.bc_phn would accept a check
+  digit 0 there, so the two differ on that one case and this module follows BC.
+  https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/software-development-guidelines/conformance-standards/vol-4b-app-rules-pcr.pdf
+- Canada Ontario health number (OHIP): ten digits and a two-letter version
+  code (Ministry of Health, HCV technical specification v4.6, October 2025,
+  and reference manual 2024-10-10). Neither document states a check-digit
+  rule; vendor pages call it Mod 10 but that is not an official source, so no
+  checksum is applied and the number is removed only beside a label.
 - IBAN: ISO 13616 mod 97 (existing detector in app/deid.py).
 
 Where only a secondary source was reachable the table above says so. The
@@ -253,6 +287,24 @@ def tfn_ok(digits: str) -> bool:
     return sum(int(d) * w for d, w in zip(digits, (1, 4, 3, 7, 5, 8, 6, 9, 10))) % 11 == 0
 
 
+def sin_ok(digits: str) -> bool:
+    return len(digits) == 9 and digits.isdigit() and digits[0] not in "08" and luhn_ok(digits)
+
+
+_PHN_WEIGHTS = (2, 4, 8, 5, 10, 9, 7, 3)
+
+
+def bc_phn_ok(digits: str) -> bool:
+    if len(digits) != 10 or not digits.isdigit() or digits[0] != "9":
+        return False
+    check = 11 - sum(int(d) * w % 11 for d, w in zip(digits[1:9], _PHN_WEIGHTS)) % 11
+    return check < 10 and check == int(digits[9])
+
+
+def ihi_ok(digits: str) -> bool:
+    return len(digits) == 16 and digits.isdigit() and digits.startswith("800360") and luhn_ok(digits)
+
+
 # --- Patterns ---------------------------------------------------------------
 
 _MBI_LETTER = "[AC-HJKMNP-RT-Y]"
@@ -274,14 +326,19 @@ _PAN = re.compile(r"[A-Z]{3}[ABCFGHJKLPT][A-Z]\d{4}[A-Z]")
 _PAN_FIND = re.compile(r"(?<![\w-])[A-Za-z]{3}[ABCFGHJKLPTabcfghjklpt][A-Za-z]\d{4}[A-Za-z](?![\w-])")
 _MEDICARE_AU = re.compile(r"(?<![\w-])(?:\d{10}|\d{4} \d{5} \d)(?![\w-])")
 _TFN = re.compile(r"(?<![\w.-])(?:\d{9}|\d{3} \d{3} \d{3})(?![\w-]|\.\d)")
+_SIN = re.compile(r"(?<![\w.-])(?:\d{9}|\d{3}[ -]\d{3}[ -]\d{3})(?![\w-]|\.\d)")
+_PHN = re.compile(r"(?<![\w.-])(?:9\d{9}|9\d{3}[ -]\d{3}[ -]\d{3})(?![\w-]|\.\d)")
+_IHI = re.compile(r"(?<![\w.-])(?:\d{16}|\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4})(?![\w-]|\.\d)")
 _TEN = re.compile(r"(?<![\w-])\d{10}(?![\w-])")
 _REGION_LABELLED = re.compile(
     r"\b(?:H&C(?: (?:number|no\.?))?|health (?:and|&) care (?:number|no\.?)|CHI(?: (?:number|no\.?))?|"
     r"DNI|NIE|NIF|NIR|INSEE|BSN|burgerservicenummer|sofinummer|RRN|INSZ|NISS|rijksregisternummer|"
     r"codice fiscale|Steuer-?ID(?:entifikationsnummer)?|IdNr|steuerliche identifikationsnummer|"
     r"aadhaar|aadhar|UIDAI|PAN|TFN|tax file number|medicare(?: card)?(?: number| no\.?)?|MBI|"
-    r"medicare beneficiary (?:identifier|id|number))"
-    r"\s*(?:is|:|#|=|n[ºo°.])?\s*"
+    r"medicare beneficiary (?:identifier|id|number)|SIN|social insurance (?:number|no\.?)|IHI|"
+    r"individual healthcare identifier|PHN|personal health (?:number|no\.?)|OHIP(?: (?:number|no\.?))?|"
+    r"health card(?: (?:number|no\.?))?|HCN)"
+    r"\s*(?:is|:|#|=|[-–—]|n[ºo°.])?\s*"
     r"((?=[A-Za-z0-9]*\d)[A-Za-z0-9]{8,18}\b|(?:[A-Za-z]{1,3}[ -]?)?\d[\dA-Za-z]*(?:[ .-]\d[\dA-Za-z]*){0,7})",
     re.IGNORECASE,
 )
@@ -301,6 +358,9 @@ _CUES = {
     "in_pan": frozenset("pan permanent account".split()),
     "au_medicare": frozenset("medicare".split()),
     "au_tfn": frozenset("tfn tax file".split()),
+    "au_ihi": frozenset("ihi individual healthcare identifier".split()),
+    "ca_sin": frozenset("sin social insurance".split()),
+    "ca_bc_phn": frozenset("phn personal health bc british columbia".split()),
 }
 
 KIND = "national ID number"
@@ -312,7 +372,8 @@ FORMAT_DETECTORS = {
     "mbi": "region-mbi", "fr_nir": "region-fr_nir", "es_dni": "region-es_dni", "es_nie": "region-es_nie",
     "it_codice_fiscale": "region-it_codice_fiscale", "nl_bsn": "region-nl_bsn", "be_insz": "region-be_insz",
     "de_idnr": "region-de_idnr", "in_aadhaar": "region-in_aadhaar", "in_pan": "region-in_pan",
-    "au_medicare": "region-au_medicare", "au_tfn": "region-au_tfn"}
+    "au_medicare": "region-au_medicare", "au_tfn": "region-au_tfn", "au_ihi": "region-au_ihi",
+    "ca_sin": "region-ca_sin", "ca_bc_phn": "region-ca_bc_phn", "ca_ohip": "region-labelled"}
 
 _UNIT_FOLLOWS = re.compile(r"\s*(?:mg|mcg|µg|g|kg|ml|mL|l|units?|iu|IU|mmol|%|tablets?|doses?|hours?|hrs?|days?|"
                            r"weeks?|months?|years?)\b")
@@ -383,6 +444,17 @@ def scan(text: str, near: Callable[[int, int], set], boost: frozenset = frozense
     for m in _TFN.finditer(text):
         if tfn_ok(_digits(m.group(0))):
             add(m, "au_tfn", 0.88)
+    for m in _SIN.finditer(text):
+        digits = _digits(m.group(0))
+        if sin_ok(digits):
+            add(m, "ca_sin", 0.8)
+    for m in _PHN.finditer(text):
+        digits = _digits(m.group(0))
+        if bc_phn_ok(digits):
+            add(m, "ca_bc_phn", 0.85)
+    for m in _IHI.finditer(text):
+        if ihi_ok(_digits(m.group(0))):
+            add(m, "au_ihi", 0.95)
     for m in _REGION_LABELLED.finditer(text):
         start, end = m.span(1)
         token = m.group(1)

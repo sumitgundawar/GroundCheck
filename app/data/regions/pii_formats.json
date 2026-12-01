@@ -1,6 +1,7 @@
 {
   "version": 1,
   "checked": "2026-11-28",
+  "checked_overlays": "2026-12-01 (au_ihi, ca_sin, ca_bc_phn, ca_ohip; sources of au_medicare, au_tfn, in_aadhaar, in_pan re-read)",
   "note": "How gc-pii-synth makes each identifier. Every value is generated and invented. `basis` says what keeps a generated value from being a real person's: reserved_unissued (the issuer documents the range as never issued), published_example (a value the issuer publishes as an example), constructed_unissued (built so that one component is one no issuer uses; reasoned, not documented), random_valid (a random value with a valid check digit; no unissued range was found, so a coincidence with an issued number cannot be excluded). A source tier of `primary` is the issuing body; `secondary` is a reference or an independent implementation.",
   "formats": {
     "ssn": {
@@ -153,7 +154,7 @@
       "checksum": "none (structure only)", "needs_label": false,
       "cues": ["PAN", "permanent account number", "PAN card"],
       "forms": ["compact", "lower"],
-      "sources": [{"url": "https://pypi.org/project/python-stdnum/", "tier": "secondary"}]
+      "sources": [{"url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-permanent-account-number", "tier": "primary", "note": "layout only: 4th character holder status, 5th initial, four digits, alphabetic check character with no published rule"}, {"url": "https://pypi.org/project/python-stdnum/", "tier": "secondary"}]
     },
     "au_medicare": {
       "label": "Australian Medicare card number", "gold_kind": "ID", "regions": ["AU"], "basis": "random_valid",
@@ -161,7 +162,7 @@
       "checksum": "weights 1,3,7,9,1,3,7,9 mod 10", "needs_label": false,
       "cues": ["Medicare number", "Medicare card", "medicare no"],
       "forms": ["compact", "spaced"],
-      "sources": [{"url": "https://developer.digitalhealth.gov.au/namespaces/id/medicare-number/index.html", "tier": "primary"}]
+      "sources": [{"url": "https://hl7.org.au/fhir/StructureDefinition-au-medicarecardnumber.html", "tier": "secondary", "note": "confirms the 10 or 11 digit length only; the weights and first-digit range come from independent implementations (checked 2026-12-01)"}]
     },
     "au_tfn": {
       "label": "Australian tax file number", "gold_kind": "ID", "regions": ["AU"], "basis": "random_valid",
@@ -170,6 +171,38 @@
       "cues": ["TFN", "tax file number", "tax file no"],
       "forms": ["compact", "spaced"],
       "sources": [{"url": "https://softwaredevelopers.ato.gov.au/", "tier": "secondary", "note": "the ATO says the TFN algorithm is supplied to software developers on request; no public test range was found"}]
+    },
+    "au_ihi": {
+      "label": "Australian Individual Healthcare Identifier", "gold_kind": "ID", "regions": ["AU"], "basis": "published_example",
+      "basis_note": "Sixteen digits, prefix 800360, Luhn over all sixteen. HL7 AU publishes the example 8003608833357361, used in tests; generated values are random with a valid check, so a coincidence with an issued IHI cannot be excluded.",
+      "checksum": "Luhn over 16 digits, prefix 800360", "needs_label": false,
+      "cues": ["IHI", "individual healthcare identifier", "IHI number"],
+      "forms": ["compact", "spaced"],
+      "sources": [{"url": "https://hl7.org.au/fhir/4.1.0/StructureDefinition-au-ihi.html", "tier": "primary"}]
+    },
+    "ca_sin": {
+      "label": "Canadian Social Insurance Number", "gold_kind": "ID", "regions": ["CA"], "basis": "published_example",
+      "basis_note": "Nine digits, Luhn. The CRA publishes 999 999 998 as its worked example, used in tests. Generated values start 1 to 7 or 9 with a valid check; no unissued range was found, so a coincidence with an issued SIN cannot be excluded. Numbers starting 0 or 8 are not matched.",
+      "checksum": "Luhn", "needs_label": false,
+      "cues": ["SIN", "social insurance number", "Social Insurance No."],
+      "forms": ["spaced", "dashed", "compact"],
+      "sources": [{"url": "https://bac-lac.wayback.archive-it.org/web/20061210041004/http:/www.cra-arc.gc.ca/eservices/magmedia/sin-e.pdf", "tier": "primary", "note": "CRA worked example, archived copy"}]
+    },
+    "ca_bc_phn": {
+      "label": "British Columbia Personal Health Number", "gold_kind": "ID", "regions": ["CA"], "basis": "published_example",
+      "basis_note": "Ten digits, first digit 9, the Ministry's mod 11 weights. The Ministry publishes 9698658215 as its worked example, used in tests. Generated values are random with a valid check, so a coincidence with an issued PHN cannot be excluded.",
+      "checksum": "weights 2,4,8,5,10,9,7,3 on digits 2-9, each product mod 11", "needs_label": false,
+      "cues": ["PHN", "personal health number", "BC PHN"],
+      "forms": ["spaced", "compact"],
+      "sources": [{"url": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/software-development-guidelines/conformance-standards/vol-4b-app-rules-pcr.pdf", "tier": "primary"}]
+    },
+    "ca_ohip": {
+      "label": "Ontario health number (OHIP)", "gold_kind": "ID", "regions": ["CA"], "basis": "random_valid",
+      "basis_note": "Ten digits and a two-letter version code. No official check-digit rule or test range was found (the Ministry specification and reference manual state neither), so values are random digits with no check, and a coincidence with an issued number cannot be excluded. Removed only beside a label.",
+      "checksum": "none (no public rule)", "needs_label": true,
+      "cues": ["OHIP", "OHIP number", "health card number"],
+      "forms": ["compact", "dashed"],
+      "sources": [{"url": "https://www.ontario.ca/files/2025-10/moh-ohip-technical-specification-health-card-validation-service-via-electronic-business-services-en-2025-10-08.pdf", "tier": "primary"}]
     }
   },
   "contacts": {

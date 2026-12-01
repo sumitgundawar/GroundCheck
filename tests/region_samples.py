@@ -158,6 +158,37 @@ def tfn(rng: random.Random) -> str:
                 return base + str(c)
 
 
+def _luhn_digit(base: str) -> str:
+    total = 0
+    for i, ch in enumerate(reversed(base)):
+        n = int(ch) * (2 if i % 2 == 0 else 1)
+        total += n - 9 if n > 9 else n
+    return str((10 - total % 10) % 10)
+
+
+def ihi(rng: random.Random) -> str:
+    base = "800360" + _digits(rng, 9)
+    return base + _luhn_digit(base)
+
+
+def sin(rng: random.Random) -> str:
+    base = str(rng.choice([1, 2, 3, 4, 5, 6, 7, 9])) + _digits(rng, 7)
+    return base + _luhn_digit(base)
+
+
+def bc_phn(rng: random.Random) -> str:
+    while True:
+        body = _digits(rng, 8)
+        rem = sum((int(d) * w) % 11 for d, w in zip(body, (2, 4, 8, 5, 10, 9, 7, 3)))
+        check = 11 - rem % 11
+        if check <= 9:
+            return "9" + body + str(check)
+
+
+def ohip(rng: random.Random) -> str:
+    return str(rng.randint(1, 9)) + _digits(rng, 9)
+
+
 def ssn(rng: random.Random) -> str:
     while True:
         area = rng.randint(1, 899)
@@ -170,4 +201,5 @@ GENERATORS = {
     "nhs_number": nhs, "hc_number": hc, "chi_number": chi_mod11, "mbi": mbi, "fr_nir": nir, "es_dni": dni,
     "es_nie": nie, "it_codice_fiscale": codice_fiscale, "nl_bsn": bsn, "be_insz": insz, "de_idnr": steuer_id,
     "in_aadhaar": aadhaar, "in_pan": pan, "au_medicare": medicare_au, "au_tfn": tfn,
+    "au_ihi": ihi, "ca_sin": sin, "ca_bc_phn": bc_phn, "ca_ohip": ohip,
 }

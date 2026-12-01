@@ -19,7 +19,8 @@ from app import pipeline, proposal, regions, retrieval  # noqa: E402
 from app.schemas import AskResponse, LLMClaim, Notice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-REGISTER_NAMES = {"US": "FDA NDC Directory", "UK": "dm+d", "EU": "EMA EPAR and national registers"}
+REGISTER_NAMES = {"US": "FDA NDC Directory", "UK": "dm+d", "EU": "EMA EPAR and national registers", "IN": "CDSCO", "AU": "ARTG",
+                  "CA": "Health Canada DPD"}
 
 
 @pytest.fixture(autouse=True)
@@ -65,7 +66,7 @@ def test_no_register_file_means_unknown_for_every_region():
         assert regions.load(code).register_status("caloradine") == "unknown"
 
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_a_listed_medicine_is_registered_and_an_unlisted_one_is_not(tmp_path, code):
     write_register(tmp_path, code, ["Caloradine", "Orrin"])
     p = regions.load(code)
@@ -147,12 +148,12 @@ def test_the_register_directory_can_be_the_bundled_one(monkeypatch):
 
 def test_available_regions_ignore_register_files(tmp_path):
     write_register(tmp_path, "US", ["a"])
-    assert regions.available() == ["EU", "UK", "US"]
+    assert regions.available() == ["AU", "CA", "EU", "IN", "UK", "US"]
 
 
 # --- Source authority -------------------------------------------------------------------------
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_every_listed_authority_belongs_to_its_own_region(code):
     for label in regions.load(code).source_authority:
         assert regions.authority_region(label) == code, label
@@ -323,7 +324,7 @@ def test_the_baseline_proposal_is_checked():
     assert r.decision == "answer" and r.proposal_check.status == "match"
 
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_an_unregistered_medicine_gets_a_notice_and_the_answer_stands(tmp_path, code, monkeypatch):
     base = pipeline.run(DOSE_Q, review=False)
     write_register(tmp_path, code, ["ibuprofen"])
@@ -337,7 +338,7 @@ def test_an_unregistered_medicine_gets_a_notice_and_the_answer_stands(tmp_path, 
     assert "caloradine" in n.message and REGISTER_NAMES[code] in n.message
 
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_a_registered_medicine_has_no_notice(tmp_path, code, monkeypatch):
     write_register(tmp_path, code, ["caloradine"])
     r = run_in(monkeypatch, code, DOSE_Q, review=False)
@@ -350,7 +351,7 @@ def test_without_a_register_nothing_changes(monkeypatch):
     assert run_in(monkeypatch, "UK", DOSE_Q, review=False).notices == []
 
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_a_proposal_for_an_unregistered_medicine_is_unverifiable(tmp_path, code, monkeypatch):
     write_register(tmp_path, code, ["ibuprofen"])
     r = run_in(monkeypatch, code, PROPOSAL_Q, review=False)
@@ -420,12 +421,13 @@ def _questions():
         PROPOSAL_Q, "Is Caloradine 30 mg once daily for 14 days correct?", "Is Caloradine 15 mg twice daily correct?"]
 
 
-@pytest.mark.parametrize("code", ["US", "UK", "EU"])
+@pytest.mark.parametrize("code", ["US", "UK", "EU", "IN", "AU", "CA"])
 def test_registers_and_authority_labels_never_loosen_any_decision(tmp_path, monkeypatch, code):
     questions = _questions()
     base = {q: run_in(monkeypatch, code, q, review=False) for q in questions}
     write_register(tmp_path, code, ["ibuprofen", "paracetamol"])
-    foreign = {"US": "MHRA SmPC", "UK": "EMA SmPC (EPAR)", "EU": "FDA labeling (DailyMed SPL)"}[code]
+    foreign = {"US": "MHRA SmPC", "UK": "EMA SmPC (EPAR)", "EU": "FDA labeling (DailyMed SPL)", "IN": "MHRA SmPC",
+               "AU": "Health Canada DPD", "CA": "TGA Product Information"}[code]
     for r in retrieval._view().metadata[::2]:
         monkeypatch.setitem(r, "authority", foreign)
     pipeline.clear_answer_cache()
