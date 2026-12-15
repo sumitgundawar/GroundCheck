@@ -27,7 +27,7 @@ pypdf==6.*
 python-docx==1.*
 python-multipart==0.0.*
 # Training studio: images, and the ResNet-18 architecture (optional; the small CNN needs neither extra).
-pillow==12.*
+pillow==13.*
 torchvision==0.29.*
 # CT and MRI: reading DICOM, and writing signed reports as DICOM SR.
 pydicom==3.*

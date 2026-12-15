@@ -182,8 +182,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq postgresql-client
 
+      # The index build records a knowledge release, so it uses its own database:
+      # the drill refuses to wipe one that already has data.
       - name: Build the search index
         run: python scripts/build_index.py
+        env:
+          DATABASE_URL: sqlite:///${{ runner.temp }}/index.db
 
       # Create the database, seed accounts, audit records and review cases,
       # back up with pg_dump, drop everything, restore with psql. Fails if any

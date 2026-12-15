@@ -173,9 +173,9 @@ def test_a_seed_is_generated_outside_the_repo_with_private_permissions(tmp_path)
     assert es.gen_seed(tmp_path / "other.seed").read_text() != path.read_text()
 
 
-@pytest.mark.parametrize("relative", ["heldout.seed", "eval/heldout.json", "../groundcheck/eval/x.json", "app/../eval/y"])
+@pytest.mark.parametrize("relative", ["heldout.seed", "eval/heldout.json", "../{repo}/eval/x.json", "app/../eval/y"])
 def test_nothing_secret_may_be_written_inside_the_repo(relative):
-    target = ROOT / relative
+    target = ROOT / relative.format(repo=ROOT.name)
     with pytest.raises(es.SplitError, match="outside the repository"):
         es.gen_seed(target)
     with pytest.raises(es.SplitError, match="outside the repository"):

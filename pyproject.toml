@@ -58,12 +58,12 @@ groundcheck = "app.console:main"
 
 [project.optional-dependencies]
 imaging = [
-  "pillow==12.*",
+  "pillow==13.*",
   "pydicom==3.*",
   "highdicom==0.28.*",
 ]
 training = [
-  "pillow==12.*",
+  "pillow==13.*",
   "torchvision==0.29.*",
 ]
 qdrant = ["qdrant-client==1.*"]

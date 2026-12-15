@@ -98,6 +98,7 @@ def test_read_synth_maps_and_samples(tmp_path):
 
 
 def test_bilstm_tokenizer_and_shapes():
+    pytest.importorskip("torchcrf")
     from training.deid import train_bilstm_crf as B
 
     toks = B.tokenize("Dr. Ng, 12/03/1980")

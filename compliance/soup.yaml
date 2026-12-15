@@ -37,7 +37,8 @@ direct:
   highdicom: {use: "Writes DICOM Structured Reports.", failure: "A report can't be produced or is malformed; it is validated on export."}
 
 # Licences the package metadata doesn't state in a form the script can read.
-licence_overrides: {}
+licence_overrides:
+  cuda-toolkit: "LicenseRef-NVIDIA-CUDA-EULA"
 
 # Copyleft or restricted licences that were reviewed, with the reason it is acceptable.
 reviewed_licences:
