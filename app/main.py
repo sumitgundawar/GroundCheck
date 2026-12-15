@@ -135,9 +135,10 @@ async def reject_cross_site_writes(request: Request, call_next):
     cookie is SameSite=Strict as well; this also covers older browsers."""
     if request.method in STATE_CHANGING and request.url.path.startswith("/api/"):
         origin = request.headers.get("origin")
-        if origin and origin.rstrip("/") != f"{request.url.scheme}://{request.url.netloc}":
-            forwarded_host = request.headers.get("x-forwarded-host")
-            if not (forwarded_host and origin.split("://", 1)[-1].rstrip("/") == forwarded_host):
+        origin_host = origin.split("://", 1)[-1].rstrip("/").lower() if origin else ""
+        if origin and origin_host != request.url.netloc.lower():
+            forwarded_host = (request.headers.get("x-forwarded-host") or "").split(",")[0].strip().lower()
+            if not (forwarded_host and origin_host == forwarded_host):
                 if api_v1.in_envelope(request.url.path):
                     return api_v1.envelope(403, "forbidden", "Cross-site request refused.")
                 return JSONResponse({"detail": "Cross-site request refused."}, status_code=403)

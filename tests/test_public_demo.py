@@ -189,3 +189,18 @@ def test_security_headers_still_apply(client):
     for response in (client.get("/"), client.get("/api/users")):
         assert response.headers["x-frame-options"] == "DENY"
         assert "script-src 'self'" in response.headers["content-security-policy"]
+
+
+def test_https_origin_behind_an_http_proxy_is_same_site(client):
+    r = client.post("http://demo.hf.space/api/demo/check",
+                    json={"question": "What is the starting dose of Caloradine?",
+                          "answer": "Caloradine is started at 150 mg once daily for 14 days."},
+                    headers={"Origin": "https://demo.hf.space"})
+    assert r.status_code == 200
+
+
+def test_another_site_is_still_refused(client):
+    r = client.post("http://demo.hf.space/api/demo/check",
+                    json={"question": "q", "answer": "a"},
+                    headers={"Origin": "https://evil.example"})
+    assert r.status_code == 403
