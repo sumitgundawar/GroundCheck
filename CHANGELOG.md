@@ -3,7 +3,7 @@
 Dates are when the work landed on `main`. Versions follow the app's
 `config.VERSION`.
 
-## 3.0.0 — unreleased (branch v3)
+## 3.0.0 — 2026-12-15
 
 ### Service API
 
