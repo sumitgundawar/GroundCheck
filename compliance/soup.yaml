@@ -39,6 +39,9 @@ direct:
 # Licences the package metadata doesn't state in a form the script can read.
 licence_overrides:
   cuda-toolkit: {licence: "LicenseRef-NVIDIA-CUDA-EULA"}
+  nvidia-cusparselt-cu13: {licence: "LicenseRef-NVIDIA-cuSPARSELt-SLA"}
+  torchvision: {licence: "BSD-3-Clause"}
+  transformers: {licence: "Apache-2.0"}
 
 # Copyleft or restricted licences that were reviewed, with the reason it is acceptable.
 reviewed_licences:
