@@ -63,7 +63,7 @@ def resolve(path: str) -> Path:
         raise DatasetError("Choose a folder.")
     candidate = Path(os.path.expanduser(path))
     if not candidate.is_absolute():
-        candidate = config.ROOT_DIR / candidate
+        candidate = config.HOME_DIR / candidate
     try:
         resolved = candidate.resolve(strict=True)
     except (OSError, RuntimeError):

@@ -152,7 +152,7 @@ def model_dir(name: str) -> Path:
     import os
 
     override = os.environ.get(f"GC_MODEL_{name.upper()}_PATH", "").strip()
-    return Path(override) if override else config.ROOT_DIR / "models" / f"gc-{name.replace('_', '-')}"
+    return Path(override) if override else config.HOME_DIR / "models" / f"gc-{name.replace('_', '-')}"
 
 
 def _load(name: str) -> LoadedModel | None:

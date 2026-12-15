@@ -22,7 +22,8 @@ from sqlalchemy import select
 
 from . import (
     analytics, api_v1, apikeys, audit, auth, compliance_controls, config, db, encryption, evidence, feedback, governance,
-    integrity, llm, local_ai, logging_setup, monitoring, pipeline, releases, retention, retrieval, sites, sso, telemetry,
+    integrity, llm, local_ai, logging_setup, monitoring, pipeline, public_demo, releases, retention, retrieval, sites, sso,
+    telemetry,
 )
 from .schemas import AskRequest, AskResponse, Settings
 
@@ -49,7 +50,7 @@ async def lifespan(_: FastAPI):
 
         logging.getLogger("groundcheck").warning("No search index found in %s; building it now.", config.INDEX_DIR)
         knowledge.rebuild_index("First index on this server")
-    if db.ready():
+    if db.ready() and not config.PUBLIC_DEMO:
         from .imaging import store as imaging_store
 
         imaging_store.recover_interrupted()
@@ -559,6 +560,11 @@ def keys_revoke(key_id: int, request: Request) -> dict:
 
 app.include_router(api_v1.router)
 api_v1.install(app)
+
+# After the other middleware is registered, so the gate runs first of them and
+# still inside the security headers.
+if config.PUBLIC_DEMO:
+    public_demo.install(app)
 
 
 @app.get("/")

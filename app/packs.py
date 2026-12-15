@@ -565,7 +565,7 @@ def inspect_pack(source: bytes | Path | str, keys: dict[str, TrustedKey] | None 
 # --- Import ----------------------------------------------------------------
 
 def store_dir() -> Path:
-    return Path(os.environ.get("PACK_STORE_DIR") or config.ROOT_DIR / "data" / "packs")
+    return Path(os.environ.get("PACK_STORE_DIR") or config.HOME_DIR / "data" / "packs")
 
 
 def installed(root: Path | None = None) -> list[dict]:

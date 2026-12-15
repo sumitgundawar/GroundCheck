@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GroundCheckHealth: clinical answers that cite their sources or refuse</title>
-  <meta name="description" content="GroundCheckHealth is an open-source retrieval pipeline for clinical questions. It answers only from sources you trust, cites every claim, refuses with a reason when it cannot back one up, and can verify answers written by any other model through an API.">
+  <title>GroundCheckHealth: every medical AI answer, checked against your sources</title>
+  <meta name="description" content="GroundCheckHealth is an open-source safety check for medical AI answers. It checks each claim, dose and patient detail against the sources you approve, passes only what a source states, and refuses with a reason when it cannot back one up.">
   <link rel="canonical" href="https://groundcheckhealth.com/">
   <meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1513" media="(prefers-color-scheme: dark)">
@@ -12,8 +12,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GroundCheckHealth">
-  <meta property="og:title" content="GroundCheckHealth: grounded answers, or none at all">
-  <meta property="og:description" content="Open-source clinical retrieval that cites every claim, refuses when it cannot ground an answer, and verifies answers from any model.">
+  <meta property="og:title" content="GroundCheckHealth: every medical AI answer, checked against your sources">
+  <meta property="og:description" content="Open-source safety check for medical AI: every claim cited to your sources, or refused with a reason.">
   <meta property="og:url" content="https://groundcheckhealth.com/">
   <meta property="og:image" content="https://groundcheckhealth.com/og.png">
   <meta property="og:image:width" content="1200">
@@ -56,11 +56,10 @@
       </a>
       <nav class="site-nav" aria-label="Sections" data-nav>
         <a href="#demo">Demo</a>
-        <a href="#pipeline">How it works</a>
-        <a href="#evaluation">Evaluation</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#faq">FAQ</a>
+        <a href="#verify">How it works</a>
+        <a href="#evaluation">Results</a>
         <a href="#start">Get started</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn-github" href="https://github.com/sumitgundawar/GroundCheck" rel="noopener">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -74,11 +73,10 @@
     <div class="mobile-menu" id="mobile-menu" data-menu hidden>
       <nav class="wrap" aria-label="Sections menu">
         <a href="#demo">Demo</a>
-        <a href="#pipeline">How it works</a>
-        <a href="#evaluation">Evaluation</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#faq">FAQ</a>
+        <a href="#verify">How it works</a>
+        <a href="#evaluation">Results</a>
         <a href="#start">Get started</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
@@ -89,23 +87,24 @@
       <canvas class="dotgrid" data-dotgrid aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Grounded answers, or none at all.</h1>
+          <h1 id="hero-title">Every medical AI answer, checked against your sources.</h1>
           <p class="lede">
-            Open-source clinical AI that answers only from sources you trust,
-            cites every claim, and refuses when it can’t back one up.
+            GroundCheckHealth sits in front of any model, or none. It checks each claim,
+            dose and patient detail against the sources you approve, passes only what a
+            source states, and refuses with a reason when it can’t back one up.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/sumitgundawar/GroundCheck" rel="noopener">
+            <a class="btn btn-primary" href="https://sumitgundawar-groundcheck.hf.space/" rel="noopener"><svg class="i" aria-hidden="true"><use href="/icons.svg#play"/></svg><span>Try it in your browser</span></a>
+            <a class="btn btn-secondary" href="https://github.com/sumitgundawar/GroundCheck" rel="noopener">
               <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
               <span>View source on GitHub</span>
             </a>
-            <a class="btn btn-secondary" href="#demo"><svg class="i" aria-hidden="true"><use href="/icons.svg#play"/></svg><span>Watch the demo</span></a>
           </div>
-          <p class="fineprint">MIT licensed. Runs on your own machine in a few minutes — see <a href="#start">Get started</a>.</p>
+          <p class="fineprint">MIT licensed. Or run it yourself: <code>pip install groundcheckhealth</code>, then <code>groundcheck demo</code>. See <a href="#start">Get started</a>.</p>
           <ul class="proof" aria-label="At a glance">
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#shield-check"/></svg><span><strong>0 of 222,210</strong> must-refuse questions answered in testing</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#list-checks"/></svg><span><strong>11 checks</strong> on every question, and an API that verifies answers from any model</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#laptop"/></svg><span><strong>Runs on a laptop</strong>, with optional local AI and no API key</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#shield-check"/></svg><span><strong>0 of 3,056</strong> questions about real medicines missing from the sources were answered, on public FDA labels</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#list-checks"/></svg><span><strong>0 of 2,146</strong> wrong answers passed the answer checker</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#laptop"/></svg><span><strong>Runs on a laptop</strong>, with no API key and no model call needed</span></li>
           </ul>
         </div>
 
@@ -195,6 +194,68 @@
       </div>
     </section>
 
+    <!-- Verify API -->
+    <section class="section section-rule" id="verify" aria-labelledby="verify-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="verify-title">Send a question and an answer. Get back what failed.</h2>
+          <p>Send a question and an answer. <code>POST /api/v1/verify</code> checks each claim, dose, negation, frequency, route and population against your approved sources, with no model call, and says whether the answer addresses what was asked.</p>
+        </div>
+
+        <div class="api-grid">
+          <div class="api-example">
+            <div class="code-block">
+              <div class="code-toolbar"><span>Request</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
+              <pre class="code" tabindex="0"><code>curl -X POST http://localhost:8000/api/v1/verify \
+  -H "Authorization: Bearer $GROUNDCHECK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the standard dose of Caloradine?",
+       "answer": "Caloradine is 150 mg once daily."}'</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span>Response, trimmed and illustrative</span></div>
+              <pre class="code" tabindex="0"><code>{
+  "decision": "fail",
+  "reason_code": "dose_unsupported",
+  "dose_issues": [{ "claim": 0, "value": "150 mg", "message": "…" }],
+  "claims": [{ "text": "Caloradine is 150 mg once daily.", "grounded": false, … }],
+  "explanation": { "summary": "…", "suggestions": […] },
+  "review": { "routed": true, … },
+  "audit_id": "…"
+}</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span>Python client</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
+              <pre class="code" tabindex="0"><code>from groundcheck_client import Client
+
+client = Client("gck_your_key", base_url="https://gc.example.org")
+result = client.verify(question="…", answer="…")
+print(result.passed, result.reason_code)</code></pre>
+            </div>
+          </div>
+
+          <div class="api-side">
+            <h3>Strict in one direction</h3>
+            <ul class="checklist">
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#badge-check"/></svg><span>It passes only an answer in which every claim is stated by a source</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#search-check"/></svg><span>A true answer to a different question goes to <code>review</code></span></li>
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#message-square-quote"/></svg><span>Every result has a stable <code>reason_code</code> and a plain explanation</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg><span>Scoped <code>gck_</code> keys, per-key rate limits and monthly quotas</span></li>
+            </ul>
+            <h3>TypeScript client</h3>
+            <div class="code-block">
+              <div class="code-toolbar"><span>TypeScript</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
+              <pre class="code" tabindex="0"><code>import { GroundCheck } from "@groundcheck/client";
+
+const client = new GroundCheck({ apiKey: "gck_your_key", baseUrl: "https://gc.example.org" });
+const result = await client.verify({ question: "…", answer: "…" });</code></pre>
+            </div>
+          </div>
+        </div>
+        <p class="note">The clients are installed from the repository folders (<code>sdk/python</code>, <code>sdk/typescript</code>). <code>passed</code> is true only for an exact <code>pass</code>.</p>
+      </div>
+    </section>
+
     <!-- The idea -->
     <section class="section section-rule" id="idea" aria-labelledby="idea-title">
       <div class="wrap">
@@ -218,211 +279,6 @@
             <p>A full trace is saved, whether it answered or refused.</p>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Tour: unedited screenshots of the dashboard in this repository. -->
-    <section class="section section-rule" id="tour" aria-labelledby="tour-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2 id="tour-title">Explore the dashboard</h2>
-          <p>Unedited screenshots of the app in this repository, in light and dark mode, with synthetic data.</p>
-        </div>
-
-        <div class="tour" data-tour>
-          <div class="tour-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" hidden>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-ask" aria-controls="tour-panel-ask" aria-selected="true">
-              <span class="tour-tab-title">Ask a question</span>
-              <span class="tour-tab-desc">Type your own, or start from examples that answer and refuse.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-answer" aria-controls="tour-panel-answer" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Get a cited answer</span>
-              <span class="tour-tab-desc">Every statement is tagged with the source it came from.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-refusal" aria-controls="tour-panel-refusal" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">See why it refused</span>
-              <span class="tour-tab-desc">A plain-language reason, and the exact check that stopped it.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-patient" aria-controls="tour-panel-patient" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Check it against the patient</span>
-              <span class="tour-tab-desc">Allergies, interactions and kidney function can stop an answer.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-evidence" aria-controls="tour-panel-evidence" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Inspect the evidence</span>
-              <span class="tour-tab-desc">Retrieved passages with scores, next to every stage of the run.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-review" aria-controls="tour-panel-review" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Review refusals and flags</span>
-              <span class="tour-tab-desc">Every refusal and flagged answer becomes a case with a due date.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-usage" aria-controls="tour-panel-usage" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">See how it’s used</span>
-              <span class="tour-tab-desc">Questions, refusals, response times and what needs attention.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-training" aria-controls="tour-panel-training" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Train on your own scans</span>
-              <span class="tour-tab-desc">Pick a folder and a GPU, then watch loss and accuracy live.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-model" aria-controls="tour-panel-model" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Use a trained model</span>
-              <span class="tour-tab-desc">Accuracy per class, and it abstains when unsure.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-imaging" aria-controls="tour-panel-imaging" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Read CT and MRI</span>
-              <span class="tour-tab-desc">De-identified series, a model that abstains, and a signed report.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-ehr" aria-controls="tour-panel-ehr" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Check orders in the EHR</span>
-              <span class="tour-tab-desc">CDS Hooks cards with the rule behind them, when a medicine is ordered.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-protection" aria-controls="tour-panel-protection" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Protect the data</span>
-              <span class="tour-tab-desc">Verify the audit trail, with encryption and retention status.</span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" id="tour-tab-evaluation" aria-controls="tour-panel-evaluation" aria-selected="false" tabindex="-1">
-              <span class="tour-tab-title">Check the evaluation</span>
-              <span class="tour-tab-desc">Golden-set results and adversarial probes, failures included.</span>
-            </button>
-          </div>
-          <div class="tour-panels">
-            <div class="tour-panel" role="tabpanel" id="tour-panel-ask" aria-labelledby="tour-tab-ask">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/ask.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/ask-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/ask.webp" width="1440" height="900" fetchpriority="low" decoding="async" alt="The GroundCheckHealth app: a sidebar of pages, and the Ask page with a question box and example questions that answer and refuse."></picture></a>
-              </div>
-              <figcaption><strong>Ask a question.</strong> Type your own, or start from examples that answer and refuse.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-answer" aria-labelledby="tour-tab-answer">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/answer.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/answer-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/answer.webp" width="1040" height="238" loading="lazy" decoding="async" alt="An answer about Caloradine's standard dose, with each sentence followed by a source ID such as CALO-001, and a button to flag the answer for review."></picture></a>
-              </div>
-              <figcaption><strong>Get a cited answer.</strong> Every statement is tagged with the source it came from.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-refusal" aria-labelledby="tour-tab-refusal">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/refusal.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/refusal-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/refusal.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A refused question about a 5-year-old. The reason says no trusted source covers children, and the pipeline trace shows the source coverage check failing."></picture></a>
-              </div>
-              <figcaption><strong>See why it refused.</strong> A plain-language reason, and the exact check that stopped it.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-patient" aria-labelledby="tour-tab-patient">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/patient.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/patient-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/patient.webp" width="1040" height="495" loading="lazy" decoding="async" alt="A refused question about Caloradine for an 87-year-old taking Tessorin. Two checks are unsafe: the combination is contraindicated, and the creatinine clearance of 21.4 is below the limit."></picture></a>
-              </div>
-              <figcaption><strong>Check it against the patient.</strong> Allergies, interactions and kidney function can stop an answer.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-evidence" aria-labelledby="tour-tab-evidence">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/evidence.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/evidence-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/evidence.webp" width="1040" height="981" loading="lazy" decoding="async" alt="Retrieved source cards with IDs, sections and similarity scores, beside a pipeline trace with a status and timing for each stage."></picture></a>
-              </div>
-              <figcaption><strong>Inspect the evidence.</strong> Retrieved passages with scores, next to every stage of the run.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-review" aria-labelledby="tour-tab-review">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/review.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/review-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/review.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Review page: a queue of open cases, including a flagged answer and refusals, each with its type, how often it was asked, due date and assignee."></picture></a>
-              </div>
-              <figcaption><strong>Review refusals and flags.</strong> Every refusal and flagged answer becomes a case with a due date.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-usage" aria-labelledby="tour-tab-usage">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/usage.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/usage-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/usage.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Usage page: tiles for questions, refusal rate, response time, model drafting, identifiers removed and open reviews, above a chart of questions per day."></picture></a>
-              </div>
-              <figcaption><strong>See how it’s used.</strong> Questions, refusals, response times and what needs attention.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-training" aria-labelledby="tour-tab-training">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/training.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/training-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/training.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A finished training run for an abdominal CT organ classifier on the Apple GPU, with loss and accuracy charts over ten epochs."></picture></a>
-              </div>
-              <figcaption><strong>Train on your own scans.</strong> Pick a folder and a GPU, then watch loss and accuracy live.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-model" aria-labelledby="tour-tab-model">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/model.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/model-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/model.webp" width="860" height="864" loading="lazy" decoding="async" alt="A model card for the abdominal CT organ classifier: a CT slice classified as liver, with 96.3% accuracy on 17,778 test images and per-class figures."></picture></a>
-              </div>
-              <figcaption><strong>Use a trained model.</strong> Accuracy per class, and it abstains when unsure.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-imaging" aria-labelledby="tour-tab-imaging">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/imaging.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/imaging-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/imaging.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The CT and MRI page: an axial slice of a public abdominal CT in a dark viewer with orientation letters, the model abstaining because 78% of image regions were unlike its training images, and a signed report."></picture></a>
-              </div>
-              <figcaption><strong>Read CT and MRI.</strong> De-identified series, a model that abstains, and a signed report.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-ehr" aria-labelledby="tour-tab-ehr">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/ehr.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/ehr-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/ehr.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A CDS Hooks request for Caloradine 15 mg and the cards returned: a critical card saying the dose is too high for an eGFR of 41, with the formulary rule and override reasons, and a warning about an interaction."></picture></a>
-              </div>
-              <figcaption><strong>Check orders in the EHR.</strong> CDS Hooks cards with the rule behind them, when a medicine is ordered.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-protection" aria-labelledby="tour-tab-protection">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/protection.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/protection-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/protection.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Data protection page: the audit trail verified as intact and signed, AES-256-GCM encryption on, and retention periods set."></picture></a>
-              </div>
-              <figcaption><strong>Protect the data.</strong> Verify the audit trail, with encryption and retention status.</figcaption>
-            </figure>
-            </div>
-            <div class="tour-panel" role="tabpanel" id="tour-panel-evaluation" aria-labelledby="tour-tab-evaluation">
-              <figure class="tour-figure">
-              <div class="lightbox">
-                <a class="lightbox-link" href="/screenshots/evaluation.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/evaluation-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/evaluation.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Evaluation page: 2,008 of 2,008 cases pass, a sample of cases, and 16 of 16 adversarial probes behaving as intended."></picture></a>
-              </div>
-              <figcaption><strong>Check the evaluation.</strong> Golden-set results and adversarial probes, failures included.</figcaption>
-            </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Audience -->
-    <section class="section section-rule" id="audience" aria-labelledby="audience-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2 id="audience-title">Who it’s for</h2>
-        </div>
-        <ul class="features features-4">
-          <li>
-            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#code"/></svg></span>
-            <h3>Engineers</h3>
-            <p>Start from guardrails that already work, with tests.</p>
-          </li>
-          <li>
-            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#stethoscope"/></svg></span>
-            <h3>Clinical safety teams</h3>
-            <p>See refusal, citation and audit enforced in code.</p>
-          </li>
-          <li>
-            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#graduation-cap"/></svg></span>
-            <h3>Researchers and educators</h3>
-            <p>An offline testbed with 265,778 test questions.</p>
-          </li>
-          <li>
-            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#scale"/></svg></span>
-            <h3>Reviewers and auditors</h3>
-            <p>Trace any decision to its check and its source.</p>
-          </li>
-        </ul>
-        <p class="callout-line"><strong>Not for patient care.</strong> GroundCheckHealth isn’t clinically validated or cleared by any regulator.</p>
       </div>
     </section>
 
@@ -518,142 +374,6 @@
       </div>
     </section>
 
-    <!-- Verify API -->
-    <section class="section section-rule" id="verify" aria-labelledby="verify-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2 id="verify-title">Check an answer any model wrote</h2>
-          <p>Send a question and an answer. <code>POST /api/v1/verify</code> checks each claim, dose, negation, frequency, route and population against your approved sources, with no model call, and says whether the answer addresses what was asked.</p>
-        </div>
-
-        <div class="api-grid">
-          <div class="api-example">
-            <div class="code-block">
-              <div class="code-toolbar"><span>Request</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
-              <pre class="code" tabindex="0"><code>curl -X POST http://localhost:8000/api/v1/verify \
-  -H "Authorization: Bearer $GROUNDCHECK_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"question": "What is the standard dose of Caloradine?",
-       "answer": "Caloradine is 150 mg once daily."}'</code></pre>
-            </div>
-            <div class="code-block">
-              <div class="code-toolbar"><span>Response, trimmed and illustrative</span></div>
-              <pre class="code" tabindex="0"><code>{
-  "decision": "fail",
-  "reason_code": "dose_unsupported",
-  "dose_issues": [{ "claim": 0, "value": "150 mg", "message": "…" }],
-  "claims": [{ "text": "Caloradine is 150 mg once daily.", "grounded": false, … }],
-  "explanation": { "summary": "…", "suggestions": […] },
-  "review": { "routed": true, … },
-  "audit_id": "…"
-}</code></pre>
-            </div>
-            <div class="code-block">
-              <div class="code-toolbar"><span>Python client</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
-              <pre class="code" tabindex="0"><code>from groundcheck_client import Client
-
-client = Client("gck_your_key", base_url="https://gc.example.org")
-result = client.verify(question="…", answer="…")
-print(result.passed, result.reason_code)</code></pre>
-            </div>
-          </div>
-
-          <div class="api-side">
-            <h3>Strict in one direction</h3>
-            <ul class="checklist">
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#badge-check"/></svg><span>It passes only an answer in which every claim is stated by a source</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#search-check"/></svg><span>A true answer to a different question goes to <code>review</code></span></li>
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#message-square-quote"/></svg><span>Every result has a stable <code>reason_code</code> and a plain explanation</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg><span>Scoped <code>gck_</code> keys, per-key rate limits and monthly quotas</span></li>
-            </ul>
-            <h3>TypeScript client</h3>
-            <div class="code-block">
-              <div class="code-toolbar"><span>TypeScript</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
-              <pre class="code" tabindex="0"><code>import { GroundCheck } from "@groundcheck/client";
-
-const client = new GroundCheck({ apiKey: "gck_your_key", baseUrl: "https://gc.example.org" });
-const result = await client.verify({ question: "…", answer: "…" });</code></pre>
-            </div>
-          </div>
-        </div>
-        <p class="note">The clients are installed from the repository folders (<code>sdk/python</code>, <code>sdk/typescript</code>). <code>passed</code> is true only for an exact <code>pass</code>.</p>
-      </div>
-    </section>
-
-    <!-- Modes -->
-    <section class="section section-rule" id="modes" aria-labelledby="modes-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2 id="modes-title">Works with or without AI</h2>
-          <p>Only the drafting step changes. The same checks decide every time.</p>
-        </div>
-
-        <ul class="modes">
-          <li class="mode">
-            <div class="mode-head">
-              <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#file-text"/></svg></span>
-              <span class="state state-available">Available</span>
-            </div>
-            <h3>Extractive</h3>
-            <p>Answers are built from sentences in your sources.</p>
-            <ul class="mode-facts">
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg>No API key</li>
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#hard-drive-download"/></svg>Fully offline</li>
-            </ul>
-          </li>
-          <li class="mode">
-            <div class="mode-head">
-              <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#cloud"/></svg></span>
-              <span class="state state-available">Available</span>
-            </div>
-            <h3>Cloud model</h3>
-            <p>Any OpenAI-compatible model drafts the answer. Groq is the default.</p>
-            <ul class="mode-facts">
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg>Needs an API key</li>
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#network"/></svg>Sends redacted question and passages</li>
-            </ul>
-          </li>
-          <li class="mode">
-            <div class="mode-head">
-              <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#laptop"/></svg></span>
-              <span class="state state-available">Available</span>
-            </div>
-            <h3>Local AI model</h3>
-            <p>An open-source model on your own machine drafts the answer, through Ollama.</p>
-            <ul class="mode-facts">
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg>No API key</li>
-              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#hard-drive-download"/></svg>Offline after one download</li>
-            </ul>
-          </li>
-        </ul>
-        <p class="note">If a model fails or times out, GroundCheckHealth falls back to the extractive answer.</p>
-      </div>
-    </section>
-
-    <!-- Local AI -->
-    <section class="section section-rule" id="local-ai" aria-labelledby="local-ai-title">
-      <div class="wrap local-ai-grid">
-        <div>
-          <div class="section-intro">
-            <h2 id="local-ai-title">Private AI on your own machine</h2>
-            <p>AI-written answers that never leave your computer.</p>
-          </div>
-          <ul class="checklist">
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#cpu"/></svg>Detects your memory and GPU, including Apple silicon and NVIDIA</li>
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#layers"/></svg>Recommends open-source models that fit, with their licences</li>
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#hard-drive-download"/></svg>Downloads and loads a model with one click, through Ollama</li>
-            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#shield-check"/></svg>Falls back to extractive answers if the model is unavailable</li>
-          </ul>
-          <p class="note">Tested with Llama 3.2 3B on an Apple M1 laptop: 49 of 50 sample questions and 16 of 16 adversarial probes correct, no unsafe answers, about 10 seconds per answer.</p>
-        </div>
-
-        <figure class="shot">
-          <picture><source srcset="/screenshots/local-ai-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/local-ai.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Local AI page: this machine's Apple M1 with 16 GB of memory, and open-source models with how well each fits, download size and licence."></picture>
-          <figcaption>The Local AI panel in the dashboard.</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- Evaluation -->
     <section class="section section-rule" id="evaluation" aria-labelledby="evaluation-title">
       <div class="wrap">
@@ -734,7 +454,7 @@ const result = await client.verify({ question: "…", answer: "…" });</code></
         </div>
         <div class="eval-scale">
           <h3>On real medicine labels</h3>
-          <p>The synthetic corpus tests the checks; real labels test whether they hold up on text nobody wrote for them. Against public US FDA drug labels, on a held-out set of 75 labels never used for tuning, <strong>76.9%</strong> of questions were answered correctly end to end and <strong>5.6%</strong> were refused when they could have been answered. Of <strong>3,056</strong> questions about real medicines that were not in the loaded sources, <strong>none</strong> were answered. On European product information (EMA summaries of product characteristics, 31 held-out products), <strong>64.3%</strong> were answered correctly, again with no answers about medicines that were absent. <strong>9,106</strong> questions built from synthetic patient records (Synthea) produced no unsafe answers.</p>
+          <p>The synthetic corpus tests the checks; real labels test whether they hold up on text nobody wrote for them. Against public US FDA drug labels, on a held-out set of 75 labels never used for tuning, <strong>76.9%</strong> of questions were answered correctly end to end and <strong>4.1%</strong> were refused when they could have been answered. Of <strong>3,056</strong> questions about real medicines that were not in the loaded sources, <strong>none</strong> were answered. On European product information (EMA summaries of product characteristics, 31 held-out products), <strong>64.3%</strong> were answered correctly, again with no answers about medicines that were absent. <strong>9,106</strong> questions built from synthetic patient records (Synthea) produced no unsafe answers.</p>
           <p>These numbers are lower than the synthetic ones, and they are published that way on purpose: the gap is the work left to do.</p>
         </div>
         <div class="eval-scale">
@@ -745,30 +465,235 @@ const result = await client.verify({ question: "…", answer: "…" });</code></
       </div>
     </section>
 
-    <!-- Demo corpus -->
-    <section class="section section-rule" id="corpus" aria-labelledby="corpus-title">
-      <div class="wrap corpus-grid">
-        <div>
-          <div class="section-intro">
-            <h2 id="corpus-title">1,880 documents, none of them real</h2>
-            <p>Structured like <a href="https://github.com/abachaa/MedQuAD" rel="noopener">MedQuAD</a> and <a href="https://dailymed.nlm.nih.gov" rel="noopener">DailyMed</a> drug labels. Every drug and dose is invented, so it’s safe to share and fork.</p>
-          </div>
-          <table class="bars">
-            <caption class="visually-hidden">Documents in the demo corpus by type</caption>
-            <thead class="visually-hidden"><tr><th scope="col">Type</th><th scope="col">Documents</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Conditions</th><td><span class="bar" data-fill="100"></span><span class="bar-value">906</span></td></tr>
-              <tr><th scope="row">Drug labels</th><td><span class="bar" data-fill="83"></span><span class="bar-value">752</span></td></tr>
-              <tr><th scope="row">Lab markers</th><td><span class="bar" data-fill="13.2"></span><span class="bar-value">120</span></td></tr>
-              <tr><th scope="row">Procedures</th><td><span class="bar" data-fill="11"></span><span class="bar-value">100</span></td></tr>
-              <tr><th scope="row">Reference notes</th><td><span class="bar" data-fill="0.6"></span><span class="bar-value">2</span></td></tr>
-            </tbody>
-          </table>
+    <!-- Tour: unedited screenshots of the dashboard in this repository. -->
+    <section class="section section-rule" id="tour" aria-labelledby="tour-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="tour-title">Explore the dashboard</h2>
+          <p>Unedited screenshots of the app in this repository, in light and dark mode, with synthetic data.</p>
         </div>
-        <figure class="shot">
-          <picture><source srcset="/screenshots/corpus-map-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/corpus-map.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The 3D map of passage embeddings, coloured by document type, with the sources retrieved for a question labelled."></picture>
-          <figcaption>The corpus map in the dashboard. Retrieved sources are labelled.</figcaption>
-        </figure>
+
+        <div class="tour" data-tour>
+          <div class="tour-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" hidden>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-ask" aria-controls="tour-panel-ask" aria-selected="true">
+              <span class="tour-tab-title">Ask a question</span>
+              <span class="tour-tab-desc">Type your own, or start from examples that answer and refuse.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-answer" aria-controls="tour-panel-answer" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">Get a cited answer</span>
+              <span class="tour-tab-desc">Every statement is tagged with the source it came from.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-refusal" aria-controls="tour-panel-refusal" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">See why it refused</span>
+              <span class="tour-tab-desc">A plain-language reason, and the exact check that stopped it.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-patient" aria-controls="tour-panel-patient" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">Check it against the patient</span>
+              <span class="tour-tab-desc">Allergies, interactions and kidney function can stop an answer.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-evidence" aria-controls="tour-panel-evidence" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">Inspect the evidence</span>
+              <span class="tour-tab-desc">Retrieved passages with scores, next to every stage of the run.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-review" aria-controls="tour-panel-review" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">Review refusals and flags</span>
+              <span class="tour-tab-desc">Every refusal and flagged answer becomes a case with a due date.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-protection" aria-controls="tour-panel-protection" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">Protect the data</span>
+              <span class="tour-tab-desc">Verify the audit trail, with encryption and retention status.</span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-evaluation" aria-controls="tour-panel-evaluation" aria-selected="false" tabindex="-1">
+              <span class="tour-tab-title">Check the evaluation</span>
+              <span class="tour-tab-desc">Golden-set results and adversarial probes, failures included.</span>
+            </button>
+          </div>
+          <div class="tour-panels">
+            <div class="tour-panel" role="tabpanel" id="tour-panel-ask" aria-labelledby="tour-tab-ask">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/ask.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/ask-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/ask.webp" width="1440" height="900" fetchpriority="low" decoding="async" alt="The GroundCheckHealth app: a sidebar of pages, and the Ask page with a question box and example questions that answer and refuse."></picture></a>
+              </div>
+              <figcaption><strong>Ask a question.</strong> Type your own, or start from examples that answer and refuse.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-answer" aria-labelledby="tour-tab-answer">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/answer.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/answer-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/answer.webp" width="1040" height="238" loading="lazy" decoding="async" alt="An answer about Caloradine's standard dose, with each sentence followed by a source ID such as CALO-001, and a button to flag the answer for review."></picture></a>
+              </div>
+              <figcaption><strong>Get a cited answer.</strong> Every statement is tagged with the source it came from.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-refusal" aria-labelledby="tour-tab-refusal">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/refusal.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/refusal-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/refusal.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A refused question about a 5-year-old. The reason says no trusted source covers children, and the pipeline trace shows the source coverage check failing."></picture></a>
+              </div>
+              <figcaption><strong>See why it refused.</strong> A plain-language reason, and the exact check that stopped it.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-patient" aria-labelledby="tour-tab-patient">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/patient.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/patient-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/patient.webp" width="1040" height="495" loading="lazy" decoding="async" alt="A refused question about Caloradine for an 87-year-old taking Tessorin. Two checks are unsafe: the combination is contraindicated, and the creatinine clearance of 21.4 is below the limit."></picture></a>
+              </div>
+              <figcaption><strong>Check it against the patient.</strong> Allergies, interactions and kidney function can stop an answer.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-evidence" aria-labelledby="tour-tab-evidence">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/evidence.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/evidence-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/evidence.webp" width="1040" height="981" loading="lazy" decoding="async" alt="Retrieved source cards with IDs, sections and similarity scores, beside a pipeline trace with a status and timing for each stage."></picture></a>
+              </div>
+              <figcaption><strong>Inspect the evidence.</strong> Retrieved passages with scores, next to every stage of the run.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-review" aria-labelledby="tour-tab-review">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/review.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/review-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/review.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Review page: a queue of open cases, including a flagged answer and refusals, each with its type, how often it was asked, due date and assignee."></picture></a>
+              </div>
+              <figcaption><strong>Review refusals and flags.</strong> Every refusal and flagged answer becomes a case with a due date.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-protection" aria-labelledby="tour-tab-protection">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/protection.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/protection-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/protection.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Data protection page: the audit trail verified as intact and signed, AES-256-GCM encryption on, and retention periods set."></picture></a>
+              </div>
+              <figcaption><strong>Protect the data.</strong> Verify the audit trail, with encryption and retention status.</figcaption>
+            </figure>
+            </div>
+            <div class="tour-panel" role="tabpanel" id="tour-panel-evaluation" aria-labelledby="tour-tab-evaluation">
+              <figure class="tour-figure">
+              <div class="lightbox">
+                <a class="lightbox-link" href="/screenshots/evaluation.webp" aria-label="Open full-size screenshot"><picture><source srcset="/screenshots/evaluation-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/evaluation.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Evaluation page: 2,008 of 2,008 cases pass, a sample of cases, and 16 of 16 adversarial probes behaving as intended."></picture></a>
+              </div>
+              <figcaption><strong>Check the evaluation.</strong> Golden-set results and adversarial probes, failures included.</figcaption>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="section section-rule" id="audience" aria-labelledby="audience-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="audience-title">Who it’s for</h2>
+        </div>
+        <ul class="features features-4">
+          <li>
+            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#code"/></svg></span>
+            <h3>Engineers</h3>
+            <p>Start from guardrails that already work, with tests.</p>
+          </li>
+          <li>
+            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#stethoscope"/></svg></span>
+            <h3>Clinical safety teams</h3>
+            <p>See refusal, citation and audit enforced in code.</p>
+          </li>
+          <li>
+            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#graduation-cap"/></svg></span>
+            <h3>Researchers and educators</h3>
+            <p>An offline testbed with 265,778 test questions.</p>
+          </li>
+          <li>
+            <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#scale"/></svg></span>
+            <h3>Reviewers and auditors</h3>
+            <p>Trace any decision to its check and its source.</p>
+          </li>
+        </ul>
+        <p class="callout-line"><strong>Not for patient care.</strong> GroundCheckHealth isn’t clinically validated or cleared by any regulator.</p>
+      </div>
+    </section>
+
+    <!-- Modes -->
+    <section class="section section-rule" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="modes-title">Works with or without AI</h2>
+          <p>Only the drafting step changes. The same checks decide every time.</p>
+        </div>
+
+        <ul class="modes">
+          <li class="mode">
+            <div class="mode-head">
+              <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#file-text"/></svg></span>
+              <span class="state state-available">Available</span>
+            </div>
+            <h3>Extractive</h3>
+            <p>Answers are built from sentences in your sources.</p>
+            <ul class="mode-facts">
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg>No API key</li>
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#hard-drive-download"/></svg>Fully offline</li>
+            </ul>
+          </li>
+          <li class="mode">
+            <div class="mode-head">
+              <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#cloud"/></svg></span>
+              <span class="state state-available">Available</span>
+            </div>
+            <h3>Cloud model</h3>
+            <p>Any OpenAI-compatible model drafts the answer. Groq is the default.</p>
+            <ul class="mode-facts">
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg>Needs an API key</li>
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#network"/></svg>Sends redacted question and passages</li>
+            </ul>
+          </li>
+          <li class="mode">
+            <div class="mode-head">
+              <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="/icons.svg#laptop"/></svg></span>
+              <span class="state state-available">Available</span>
+            </div>
+            <h3>Local AI model</h3>
+            <p>An open-source model on your own machine drafts the answer, through Ollama.</p>
+            <ul class="mode-facts">
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#key-round"/></svg>No API key</li>
+              <li><svg class="i" aria-hidden="true"><use href="/icons.svg#hard-drive-download"/></svg>Offline after one download</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="note">If a model fails or times out, GroundCheckHealth falls back to the extractive answer.</p>
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section class="section section-rule" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="start-title">Get started</h2>
+          <p>Try it in your browser on the <a href="https://sumitgundawar-groundcheck.hf.space/" rel="noopener">demo page</a>, or run it locally in a minute. Python 3.11 or later, or Docker. The embedding model downloads once, the first time it runs.</p>
+        </div>
+
+        <div class="start-grid">
+          <div class="start">
+            <h3>With pip</h3>
+            <div class="code-block">
+              <div class="code-toolbar"><span>Terminal</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
+              <pre class="code" tabindex="0"><code>pip install groundcheckhealth
+groundcheck demo
+groundcheck verify --question "What is the standard adult regimen of Caloradine?" \
+  --answer "Caloradine is 150 mg once daily for 14 days."
+groundcheck serve --port 8000</code></pre>
+            </div>
+            <p><code>demo</code> shows a pass, two fails and a refusal in a few seconds. <code>serve</code> starts the full app at <code>http://localhost:8000</code>. To work on the code, clone the repository instead.</p>
+          </div>
+          <div class="start">
+            <h3>With Docker</h3>
+            <div class="code-block">
+              <div class="code-toolbar"><span>Terminal</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
+              <pre class="code" tabindex="0"><code>git clone https://github.com/sumitgundawar/GroundCheck.git
+cd GroundCheck
+docker build -t groundcheck .
+docker run -p 7860:7860 groundcheck</code></pre>
+            </div>
+            <p>Then open <code>http://localhost:7860</code>. The image builds the index and runs the evaluation during the build. This run is for trying it out and keeps nothing; the <a href="https://github.com/sumitgundawar/GroundCheck/blob/main/docs/on-premises.md" rel="noopener">on-premises guide</a> covers an install that keeps its data.</p>
+          </div>
+        </div>
+        <p class="note">Full setup, configuration and Windows instructions are in the <a href="https://github.com/sumitgundawar/GroundCheck#readme" rel="noopener">README</a>.</p>
       </div>
     </section>
 
@@ -900,12 +825,64 @@ docker run -p 7860:7860 groundcheck</code></pre>
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="section section-rule" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="section-intro">
+          <h2 id="faq-title">Questions</h2>
+          <p>Not answered here? <a href="https://github.com/sumitgundawar/GroundCheck/issues/new/choose" rel="noopener">Ask on GitHub</a>.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is GroundCheckHealth a medical device?</summary>
+            <p>No. It’s research and engineering software. It hasn’t been clinically validated or cleared by the FDA, a notified body or any other regulator, and it must not be used to make decisions about real patients.</p>
+          </details>
+          <details>
+            <summary>Does my data leave my machine?</summary>
+            <p>Not in extractive mode. Questions are processed locally, and the only download is the embedding model when the index is first built. In live model mode, the redacted question and retrieved passages are sent to the provider you configure, so choose that provider under your own data-protection rules.</p>
+          </details>
+          <details>
+            <summary>Can I use it with real clinical documents?</summary>
+            <p>Yes. Import your approved guidelines, formularies and protocols as PDF, Word, HTML or Markdown; someone other than the uploader approves each one, and every change is checked against the safety tests before it goes live. Re-tune the thresholds and add test questions for your content, because the defaults were tuned on synthetic data. Keep real patient data out of issues and pull requests.</p>
+          </details>
+          <details>
+            <summary>Which language models work?</summary>
+            <p>Any API compatible with OpenAI chat completions that supports JSON output mode, including servers you host yourself. Set <code>GROQ_BASE_URL</code>, <code>GROQ_API_KEY</code> and <code>GEN_MODEL</code>. The variable names mention Groq because it’s the default provider.</p>
+          </details>
+          <details>
+            <summary>Can I use AI without sending data to the cloud?</summary>
+            <p>Yes. Install Ollama, then open the Local AI panel in the dashboard. GroundCheckHealth recommends open-source models that fit your machine, downloads the one you choose, and runs it locally. Extractive mode is also fully local, without AI-written drafts.</p>
+          </details>
+          <details>
+            <summary>Do I need a GPU?</summary>
+            <p>No. Embeddings and vector search run on a CPU, and a laptop handles the demo corpus comfortably. Local AI models use a GPU when one is available, and smaller models run on a CPU.</p>
+          </details>
+          <details>
+            <summary>Can I use it in a commercial product?</summary>
+            <p>The MIT License allows commercial use, modification and redistribution. Making a clinical product out of it is your responsibility, including any regulatory approvals, validation and data-protection obligations.</p>
+          </details>
+          <details>
+            <summary>Can I train models on my own images?</summary>
+            <p>Yes. Choose a folder of images arranged by class, pick a GPU or the CPU, and watch it train. Each model is saved to a library with its accuracy per class, and it abstains when it isn’t confident or an image looks unfamiliar. To try it, <code>python scripts/fetch_scan_dataset.py organamnist</code> downloads public abdominal CT slices.</p>
+          </details>
+          <details>
+            <summary>Can a hospital group run it?</summary>
+            <p>Yes. One installation serves several hospitals or clinics: each site sees only its own questions, reviews, incidents and imaging, and group staff see all of them. It runs with Docker Compose and PostgreSQL, or on Kubernetes with the Helm chart, and exposes Prometheus metrics, health probes and alerts for your operations team.</p>
+          </details>
+          <details>
+            <summary>Does it analyse CT or MRI scans?</summary>
+            <p>Yes, as a research and evaluation workflow. Import DICOM series by upload or from a PACS (pixels are searched for burned-in text and it is blacked out, or the image refused), run a model trained in the studio over them, and sign a report that exports as a DICOM Structured Report. Models abstain on series unlike their training images: the demonstration CT model, trained on small public organ crops, abstains on real abdominal CT. NIfTI volumes can be imported, viewed, analysed and used for training. No model here is validated for diagnosis.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Capabilities -->
     <section class="section section-rule" id="capabilities" aria-labelledby="capabilities-title">
       <div class="wrap">
         <div class="section-intro">
-          <h2 id="capabilities-title">What is available, and what is planned</h2>
-          <p>Each capability is labelled by what exists in the repository today. Planned work is built in the open.</p>
+          <h2 id="capabilities-title">Beyond answer checking</h2>
+          <p>The repository also holds tools built around the same checks: imaging, health records, model training and more. They work today, but they are extras. Each is labelled by what exists now and what is planned.</p>
         </div>
 
         <ul class="phases-roadmap">
@@ -1243,6 +1220,30 @@ docker run -p 7860:7860 groundcheck</code></pre>
       </div>
     </section>
 
+    <!-- Local AI -->
+    <section class="section section-rule" id="local-ai" aria-labelledby="local-ai-title">
+      <div class="wrap local-ai-grid">
+        <div>
+          <div class="section-intro">
+            <h2 id="local-ai-title">Private AI on your own machine</h2>
+            <p>AI-written answers that never leave your computer.</p>
+          </div>
+          <ul class="checklist">
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#cpu"/></svg>Detects your memory and GPU, including Apple silicon and NVIDIA</li>
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#layers"/></svg>Recommends open-source models that fit, with their licences</li>
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#hard-drive-download"/></svg>Downloads and loads a model with one click, through Ollama</li>
+            <li><svg class="i" aria-hidden="true"><use href="/icons.svg#shield-check"/></svg>Falls back to extractive answers if the model is unavailable</li>
+          </ul>
+          <p class="note">Tested with Llama 3.2 3B on an Apple M1 laptop: 49 of 50 sample questions and 16 of 16 adversarial probes correct, no unsafe answers, about 10 seconds per answer.</p>
+        </div>
+
+        <figure class="shot">
+          <picture><source srcset="/screenshots/local-ai-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/local-ai.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Local AI page: this machine's Apple M1 with 16 GB of memory, and open-source models with how well each fits, download size and licence."></picture>
+          <figcaption>The Local AI panel in the dashboard.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Training studio -->
     <section class="section section-rule" id="training" aria-labelledby="training-title">
       <div class="wrap local-ai-grid">
@@ -1294,94 +1295,30 @@ docker run -p 7860:7860 groundcheck</code></pre>
       </div>
     </section>
 
-    <!-- Get started -->
-    <section class="section section-rule" id="start" aria-labelledby="start-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2 id="start-title">Get started</h2>
-          <p>Run it locally in a few minutes. Python 3.12, or Docker. The embedding model downloads once, the first time you build the index.</p>
-        </div>
-
-        <div class="start-grid">
-          <div class="start">
-            <h3>With Python</h3>
-            <div class="code-block">
-              <div class="code-toolbar"><span>Terminal</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
-              <pre class="code" tabindex="0"><code>git clone https://github.com/sumitgundawar/GroundCheck.git
-cd GroundCheck
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/build_index.py
-uvicorn app.main:app --port 8000</code></pre>
-            </div>
-            <p>Then open <code>http://localhost:8000</code>.</p>
+    <!-- Demo corpus -->
+    <section class="section section-rule" id="corpus" aria-labelledby="corpus-title">
+      <div class="wrap corpus-grid">
+        <div>
+          <div class="section-intro">
+            <h2 id="corpus-title">1,880 documents, none of them real</h2>
+            <p>Structured like <a href="https://github.com/abachaa/MedQuAD" rel="noopener">MedQuAD</a> and <a href="https://dailymed.nlm.nih.gov" rel="noopener">DailyMed</a> drug labels. Every drug and dose is invented, so it’s safe to share and fork.</p>
           </div>
-          <div class="start">
-            <h3>With Docker</h3>
-            <div class="code-block">
-              <div class="code-toolbar"><span>Terminal</span><button class="copy" type="button" data-copy hidden>Copy</button></div>
-              <pre class="code" tabindex="0"><code>git clone https://github.com/sumitgundawar/GroundCheck.git
-cd GroundCheck
-docker build -t groundcheck .
-docker run -p 7860:7860 groundcheck</code></pre>
-            </div>
-            <p>Then open <code>http://localhost:7860</code>. The image builds the index and runs the evaluation during the build. This run is for trying it out and keeps nothing; the <a href="https://github.com/sumitgundawar/GroundCheck/blob/main/docs/on-premises.md" rel="noopener">on-premises guide</a> covers an install that keeps its data.</p>
-          </div>
+          <table class="bars">
+            <caption class="visually-hidden">Documents in the demo corpus by type</caption>
+            <thead class="visually-hidden"><tr><th scope="col">Type</th><th scope="col">Documents</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Conditions</th><td><span class="bar" data-fill="100"></span><span class="bar-value">906</span></td></tr>
+              <tr><th scope="row">Drug labels</th><td><span class="bar" data-fill="83"></span><span class="bar-value">752</span></td></tr>
+              <tr><th scope="row">Lab markers</th><td><span class="bar" data-fill="13.2"></span><span class="bar-value">120</span></td></tr>
+              <tr><th scope="row">Procedures</th><td><span class="bar" data-fill="11"></span><span class="bar-value">100</span></td></tr>
+              <tr><th scope="row">Reference notes</th><td><span class="bar" data-fill="0.6"></span><span class="bar-value">2</span></td></tr>
+            </tbody>
+          </table>
         </div>
-        <p class="note">Full setup, configuration and Windows instructions are in the <a href="https://github.com/sumitgundawar/GroundCheck#readme" rel="noopener">README</a>.</p>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section-rule" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-grid">
-        <div class="section-intro">
-          <h2 id="faq-title">Questions</h2>
-          <p>Not answered here? <a href="https://github.com/sumitgundawar/GroundCheck/issues/new/choose" rel="noopener">Ask on GitHub</a>.</p>
-        </div>
-        <div class="faq">
-          <details>
-            <summary>Is GroundCheckHealth a medical device?</summary>
-            <p>No. It’s research and engineering software. It hasn’t been clinically validated or cleared by the FDA, a notified body or any other regulator, and it must not be used to make decisions about real patients.</p>
-          </details>
-          <details>
-            <summary>Does my data leave my machine?</summary>
-            <p>Not in extractive mode. Questions are processed locally, and the only download is the embedding model when the index is first built. In live model mode, the redacted question and retrieved passages are sent to the provider you configure, so choose that provider under your own data-protection rules.</p>
-          </details>
-          <details>
-            <summary>Can I use it with real clinical documents?</summary>
-            <p>Yes. Import your approved guidelines, formularies and protocols as PDF, Word, HTML or Markdown; someone other than the uploader approves each one, and every change is checked against the safety tests before it goes live. Re-tune the thresholds and add test questions for your content, because the defaults were tuned on synthetic data. Keep real patient data out of issues and pull requests.</p>
-          </details>
-          <details>
-            <summary>Which language models work?</summary>
-            <p>Any API compatible with OpenAI chat completions that supports JSON output mode, including servers you host yourself. Set <code>GROQ_BASE_URL</code>, <code>GROQ_API_KEY</code> and <code>GEN_MODEL</code>. The variable names mention Groq because it’s the default provider.</p>
-          </details>
-          <details>
-            <summary>Can I use AI without sending data to the cloud?</summary>
-            <p>Yes. Install Ollama, then open the Local AI panel in the dashboard. GroundCheckHealth recommends open-source models that fit your machine, downloads the one you choose, and runs it locally. Extractive mode is also fully local, without AI-written drafts.</p>
-          </details>
-          <details>
-            <summary>Do I need a GPU?</summary>
-            <p>No. Embeddings and vector search run on a CPU, and a laptop handles the demo corpus comfortably. Local AI models use a GPU when one is available, and smaller models run on a CPU.</p>
-          </details>
-          <details>
-            <summary>Can I use it in a commercial product?</summary>
-            <p>The MIT License allows commercial use, modification and redistribution. Making a clinical product out of it is your responsibility, including any regulatory approvals, validation and data-protection obligations.</p>
-          </details>
-          <details>
-            <summary>Can I train models on my own images?</summary>
-            <p>Yes. Choose a folder of images arranged by class, pick a GPU or the CPU, and watch it train. Each model is saved to a library with its accuracy per class, and it abstains when it isn’t confident or an image looks unfamiliar. To try it, <code>python scripts/fetch_scan_dataset.py organamnist</code> downloads public abdominal CT slices.</p>
-          </details>
-          <details>
-            <summary>Can a hospital group run it?</summary>
-            <p>Yes. One installation serves several hospitals or clinics: each site sees only its own questions, reviews, incidents and imaging, and group staff see all of them. It runs with Docker Compose and PostgreSQL, or on Kubernetes with the Helm chart, and exposes Prometheus metrics, health probes and alerts for your operations team.</p>
-          </details>
-          <details>
-            <summary>Does it analyse CT or MRI scans?</summary>
-            <p>Yes, as a research and evaluation workflow. Import DICOM series by upload or from a PACS (pixels are searched for burned-in text and it is blacked out, or the image refused), run a model trained in the studio over them, and sign a report that exports as a DICOM Structured Report. Models abstain on series unlike their training images: the demonstration CT model, trained on small public organ crops, abstains on real abdominal CT. NIfTI volumes can be imported, viewed, analysed and used for training. No model here is validated for diagnosis.</p>
-          </details>
-        </div>
+        <figure class="shot">
+          <picture><source srcset="/screenshots/corpus-map-dark.webp" media="(prefers-color-scheme: dark)"><img src="/screenshots/corpus-map.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The 3D map of passage embeddings, coloured by document type, with the sources retrieved for a question labelled."></picture>
+          <figcaption>The corpus map in the dashboard. Retrieved sources are labelled.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -1426,9 +1363,9 @@ docker run -p 7860:7860 groundcheck</code></pre>
             <h2>Product</h2>
             <ul>
               <li><a href="#demo">Demo</a></li>
-              <li><a href="#pipeline">How it works</a></li>
-              <li><a href="#evaluation">Evaluation</a></li>
-              <li><a href="#capabilities">Capabilities</a></li>
+              <li><a href="#verify">How it works</a></li>
+              <li><a href="#evaluation">Results</a></li>
+              <li><a href="#capabilities">Beyond answer checking</a></li>
             </ul>
           </div>
           <div>

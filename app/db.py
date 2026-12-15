@@ -732,7 +732,7 @@ def engine() -> Engine:
                 # A relative SQLite path is relative to the repository root, and
                 # its folder is created if needed.
                 raw = url.removeprefix("sqlite:///")
-                path = Path(raw) if raw.startswith("/") else config.ROOT_DIR / raw
+                path = Path(raw) if raw.startswith("/") else config.HOME_DIR / raw
                 path.parent.mkdir(parents=True, exist_ok=True)
                 url = f"sqlite:///{path}"
             _engine = _make_engine(url)

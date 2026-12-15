@@ -1,0 +1,53 @@
+# Lean image for the public try-it demo (PUBLIC_DEMO=1), for a free CPU Space.
+# Leaves out everything the demo does not serve: torchvision, DICOM, document
+# parsing and database drivers. The search index is built here, so start-up
+# only loads it. The standard image for other deployments is ./Dockerfile.
+#
+# Hugging Face builds the file named Dockerfile, so deploy this one under that
+# name (see deploy/space/README.md).
+FROM python:3.12-slim
+
+RUN useradd -m -u 1000 user
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH \
+    HF_HOME=/home/user/.cache/huggingface \
+    SENTENCE_TRANSFORMERS_HOME=/home/user/.cache/sentence-transformers \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+COPY --chown=user requirements.txt .
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
+ARG TORCH_VERSION=2.14.0
+RUN grep -viE '^(torchvision|pillow|pydicom|highdicom|python-docx|pypdf|pytest|hypothesis)' requirements.txt > requirements-space.txt \
+    && pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir --index-url "$TORCH_INDEX_URL" "torch==${TORCH_VERSION}" \
+    && pip install --no-cache-dir -r requirements-space.txt
+
+COPY --chown=user app app
+COPY --chown=user web web
+COPY --chown=user scripts scripts
+COPY --chown=user migrations migrations
+COPY --chown=user alembic.ini pyproject.toml ./
+COPY --chown=user eval eval
+COPY --chown=user compliance compliance
+COPY --chown=user openapi openapi
+
+RUN mkdir -p /home/user/.cache/huggingface /home/user/.cache/sentence-transformers /app/data \
+    && chown -R user /home/user/.cache /app
+
+USER user
+
+# Downloads the embedding model and builds the index once, at build time.
+RUN python scripts/build_index.py
+
+ENV PUBLIC_DEMO=1 \
+    TELEMETRY=off \
+    API_DOCS=false \
+    FORCE_EXTRACTIVE=true \
+    HF_HUB_OFFLINE=1 \
+    TOKENIZERS_PARALLELISM=false \
+    OMP_NUM_THREADS=2 \
+    PORT=7860
+EXPOSE 7860
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860} --workers 1"]

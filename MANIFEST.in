@@ -1,0 +1,6 @@
+include LICENSE README.md alembic.ini requirements.txt
+graft web
+graft migrations
+graft app/data
+include eval/golden.json eval/patient_cases.json eval/eval_summary.json
+global-exclude __pycache__ *.py[cod] .DS_Store

@@ -14,7 +14,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Repository root (the directory that contains the app/ package).
-ROOT_DIR = Path(__file__).resolve().parent.parent
+_PACKAGE_DIR = Path(__file__).resolve().parent
+_CHECKOUT = _PACKAGE_DIR.parent
+# In a repository checkout, ROOT_DIR is the checkout and holds everything. When installed from a wheel, the
+# read-only files (web UI, migrations) sit in the package's _bundle folder and writable state goes to HOME_DIR.
+if (_CHECKOUT / "alembic.ini").exists() and (_CHECKOUT / "web").is_dir():
+    ROOT_DIR = _CHECKOUT
+    _default_home = _CHECKOUT
+else:
+    ROOT_DIR = _PACKAGE_DIR / "_bundle"
+    _default_home = Path.home() / ".groundcheck"
+HOME_DIR = Path(os.environ.get("GROUNDCHECK_HOME") or _default_home).expanduser()
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 
@@ -74,7 +84,7 @@ LOCAL_AI_TIMEOUT_SECONDS = _get_float("LOCAL_AI_TIMEOUT_SECONDS", 60.0)
 # or "none". With AUTH_REQUIRED=true, the admin role decides instead.
 # LOCAL_AI_ADMIN is the earlier name and still works.
 ADMIN_ACCESS = _get("ADMIN_ACCESS", _get("LOCAL_AI_ADMIN", "local")).lower()
-LOCAL_AI_STATE_PATH = ROOT_DIR / _get("LOCAL_AI_STATE_PATH", "local_ai.json")
+LOCAL_AI_STATE_PATH = HOME_DIR / _get("LOCAL_AI_STATE_PATH", "local_ai.json")
 
 # Proxies whose X-Forwarded-For may be believed, as IPs or CIDRs. Empty by
 # default: a header is only a claim, and "this request came from the machine
@@ -129,7 +139,7 @@ GROUNDING_MIN = _get_float("GROUNDING_MIN", 0.45)
 EXTRACT_MIN_SCORE = _get_float("EXTRACT_MIN_SCORE", 0.30)
 
 # --- Paths -----------------------------------------------------------------
-INDEX_DIR = ROOT_DIR / _get("INDEX_DIR", "index")
+INDEX_DIR = HOME_DIR / _get("INDEX_DIR", "index")
 # Include the synthetic demo corpus in the index alongside approved documents.
 # Set false for a deployment that should answer only from its own documents.
 INCLUDE_DEMO_CORPUS = _get("INCLUDE_DEMO_CORPUS", "true").lower() in ("1", "true", "yes")
@@ -156,6 +166,13 @@ API_MAX_CLAIMS = 40
 # Force extractive mode even when an API key is present. Use this to expose a
 # public demo without spending the LLM quota; run the live model from localhost.
 FORCE_EXTRACTIVE = _get("FORCE_EXTRACTIVE", "false").lower() in ("1", "true", "yes")
+
+# Public try-it mode: a read-only page and two demo endpoints on the synthetic
+# corpus. Everything else is answered 404. Nothing is stored, and each client
+# address has a small allowance, held in memory only.
+PUBLIC_DEMO = _get("PUBLIC_DEMO", "false").lower() in ("1", "true", "yes")
+DEMO_RATE_PER_MINUTE = _get_int("DEMO_RATE_PER_MINUTE", 10)
+DEMO_RATE_PER_HOUR = _get_int("DEMO_RATE_PER_HOUR", 120)
 
 # --- Database ----------------------------------------------------------------
 # Users, sign-in sessions and audit records. SQLite by default; PostgreSQL and
@@ -203,7 +220,7 @@ AUDIT_RING_SIZE = 50
 # with AUDIT_LOG_PATH. Persistence is best-effort: if the path is not writable
 # (for example a read-only container), the app falls back to memory-only and
 # never errors. Set AUDIT_PERSIST=false to disable disk persistence entirely.
-AUDIT_LOG_PATH = Path(_get("AUDIT_LOG_PATH", str(ROOT_DIR / "audit" / "audit_log.jsonl")))
+AUDIT_LOG_PATH = Path(_get("AUDIT_LOG_PATH", str(HOME_DIR / "audit" / "audit_log.jsonl")))
 AUDIT_PERSIST = _get("AUDIT_PERSIST", "true").lower() in ("1", "true", "yes")
 
 # --- Protecting stored data (see app/encryption.py and app/integrity.py) ---
@@ -278,10 +295,10 @@ CDS_HOOKS_ALLOW_UNSIGNED = _get("CDS_HOOKS_ALLOW_UNSIGNED", "false").lower() in 
 # use on your own machine. On a shared server, list only the dataset folders.
 TRAINING_DATA_DIRS = [
     Path(os.path.expanduser(p.strip())).resolve()
-    for p in _get("TRAINING_DATA_DIRS", f"{ROOT_DIR / 'data' / 'datasets'},~").split(",") if p.strip()
+    for p in _get("TRAINING_DATA_DIRS", f"{HOME_DIR / 'data' / 'datasets'},~").split(",") if p.strip()
 ]
-MODEL_LIBRARY_DIR = Path(_get("MODEL_LIBRARY_DIR", str(ROOT_DIR / "models" / "library"))).resolve()
-TRAINING_RUNS_DIR = Path(_get("TRAINING_RUNS_DIR", str(ROOT_DIR / "models" / "runs"))).resolve()
+MODEL_LIBRARY_DIR = Path(_get("MODEL_LIBRARY_DIR", str(HOME_DIR / "models" / "library"))).resolve()
+TRAINING_RUNS_DIR = Path(_get("TRAINING_RUNS_DIR", str(HOME_DIR / "models" / "runs"))).resolve()
 # Accuracy a trained model must reach on the images it answers, on held-out
 # validation images. Below its confidence threshold it abstains instead.
 MODEL_TARGET_ACCURACY = _get_float("MODEL_TARGET_ACCURACY", 0.95)
@@ -336,7 +353,7 @@ ALERT_DISABLED_RULES = {r.strip() for r in _get("ALERT_DISABLED_RULES", "").spli
 # Your organisation's name, recorded in signed imaging reports.
 ORGANISATION_NAME = _get("ORGANISATION_NAME", "")
 # Where imported series are stored, encrypted when DATA_ENCRYPTION_KEYS is set.
-IMAGING_DIR = Path(_get("IMAGING_DIR", str(ROOT_DIR / "data" / "imaging"))).resolve()
+IMAGING_DIR = Path(_get("IMAGING_DIR", str(HOME_DIR / "data" / "imaging"))).resolve()
 # A PACS or VNA to query, retrieve from and send reports to, over DICOMweb
 # (QIDO-RS, WADO-RS, STOW-RS). Empty turns the PACS panel off.
 DICOMWEB_URL = _get("DICOMWEB_URL", "").rstrip("/")

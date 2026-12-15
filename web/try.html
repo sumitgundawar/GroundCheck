@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try GroundCheckHealth</title>
+  <meta name="description" content="Ask a question and see a cited answer or a refusal, or paste an AI-written answer and see whether it holds up. Synthetic data only. Not medical advice." />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <script src="/theme.js"></script>
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/try.css" />
+</head>
+<body class="try">
+  <a class="skip" href="#main">Skip to the demo</a>
+  <div class="disclaimer" role="note"><strong>Synthetic demo data. Not medical advice.</strong> Not a medical device.</div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="GroundCheckHealth demo">
+        <span class="brand-mark"><img src="/assets/logo.svg" width="24" height="24" alt="" /></span>
+        <span class="brand-word">GroundCheckHealth</span>
+      </a>
+      <nav class="try-links" aria-label="Project links">
+        <a href="https://groundcheckhealth.com" rel="noopener">Website</a>
+        <a href="https://github.com/sumitgundawar/GroundCheck" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="try-main">
+    <h1>Does the answer hold up?</h1>
+    <p class="try-lede">GroundCheck answers only from approved sources, and refuses when they do not cover the question. It can also check an answer another AI wrote. This demo uses a small fictional corpus, so try the examples.</p>
+
+    <div class="try-tabs" role="tablist" aria-label="Demo mode">
+      <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true" type="button">Ask a question</button>
+      <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1" type="button">Check an answer</button>
+    </div>
+
+    <section class="try-panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
+      <form id="form-ask" novalidate>
+        <label for="ask-q">Question</label>
+        <textarea id="ask-q" rows="2" maxlength="400" required placeholder="What is Mendel solution used for?"></textarea>
+        <div class="try-examples">
+          <span class="try-examples-label" id="ask-ex-label">Examples</span>
+          <div class="chips" id="ask-chips" role="group" aria-labelledby="ask-ex-label"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </form>
+    </section>
+
+    <section class="try-panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+      <form id="form-check" novalidate>
+        <label for="check-q">Question that was asked</label>
+        <input id="check-q" type="text" maxlength="400" required placeholder="What is the starting dose of Caloradine?" />
+        <label for="check-a">Answer to check</label>
+        <textarea id="check-a" rows="4" maxlength="1500" required placeholder="Paste an answer written by any AI. Cite sources like [CALO-001] if it has them."></textarea>
+        <div class="try-examples">
+          <span class="try-examples-label" id="check-ex-label">Examples</span>
+          <div class="chips" id="check-chips" role="group" aria-labelledby="check-ex-label"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Check this answer</button>
+      </form>
+    </section>
+
+    <section id="result" class="try-result" aria-live="polite" aria-busy="false" hidden></section>
+  </main>
+
+  <footer class="try-foot">
+    <p>Answers come from a synthetic corpus about invented conditions and medicines. Your text is checked in memory and is not saved. The number of tries per address is limited.</p>
+    <p>Open source (MIT). <a href="https://groundcheckhealth.com" rel="noopener">groundcheckhealth.com</a> &middot; <a href="https://github.com/sumitgundawar/GroundCheck" rel="noopener">GitHub</a></p>
+  </footer>
+  <script src="/try.js"></script>
+</body>
+</html>

@@ -20,12 +20,30 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 import numpy as np
-from PIL import Image
 from sqlalchemy import select
 
 from .. import config, db, encryption
 from ..db import ImagingAnalysis, ImagingReport, ImagingSeries
-from . import analysis, dicom
+
+
+class _Optional:
+    """Loads a module that needs the optional imaging packages on first use, so the app starts without them."""
+
+    def __init__(self, name: str):
+        self._name = name
+
+    def __getattr__(self, attr: str):
+        import importlib
+
+        try:
+            module = importlib.import_module(f"{__package__}.{self._name}")
+        except ModuleNotFoundError as exc:
+            raise ImportError("Imaging needs extra packages: pip install 'groundcheckhealth[imaging]'") from exc
+        return getattr(module, attr)
+
+
+analysis = _Optional("analysis")
+dicom = _Optional("dicom")
 
 AGREEMENTS = ("agree", "partly", "disagree", "not_used")
 _cache: "OrderedDict[int, np.ndarray]" = OrderedDict()
@@ -316,6 +334,8 @@ def slice_png(series_id: int, index: int, window: str | None = None) -> bytes:
         raise ImagingError(f"Choose one of: {', '.join(dicom.WINDOWS.get(modality, {}))}.")
     grey = dicom.window(array[index], modality, window)
     buffer = io.BytesIO()
+    from PIL import Image
+
     Image.fromarray(grey).save(buffer, "PNG", compress_level=1)
     return buffer.getvalue()
 

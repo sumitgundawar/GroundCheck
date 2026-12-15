@@ -1,0 +1,74 @@
+/* Public try-it page. Reuses the tokens, fonts, buttons and chips in styles.css. */
+body.try { background: var(--canvas); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--on-ink); padding: 8px 12px; z-index: 20; }
+.skip:focus { left: 8px; top: 8px; }
+body.try .disclaimer { padding: var(--space-2) var(--space-4); }
+.try-links { display: flex; gap: var(--space-4); font-size: 14px; }
+.try-links a { color: var(--text); text-underline-offset: 3px; }
+.try-main { max-width: 760px; margin: 0 auto; padding: var(--space-8) var(--space-4) var(--space-6); }
+.try-main h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 0 0 var(--space-3); color: var(--ink); letter-spacing: -0.02em; }
+.try-lede { color: var(--text-muted); margin: 0 0 var(--space-6); max-width: 62ch; }
+
+.try-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); }
+.try-tabs [role="tab"] {
+  font: inherit; font-weight: 600; font-size: 15px; color: var(--text-muted); background: none; cursor: pointer;
+  border: 1px solid transparent; border-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 10px 16px; margin-bottom: -1px; min-height: 44px;
+}
+.try-tabs [role="tab"][aria-selected="true"] { color: var(--ink); background: var(--bg); border-color: var(--border); }
+.try-tabs [role="tab"]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+
+.try-panel, .try-result {
+  background: var(--bg); border: 1px solid var(--border); border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius); padding: var(--space-4) var(--space-4) var(--space-6);
+}
+.try-result { border-top: 1px solid var(--border); border-radius: var(--radius); margin-top: var(--space-6); padding: var(--space-6) var(--space-4); }
+.try-panel label { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin: var(--space-3) 0 var(--space-2); }
+.try-panel label:first-child { margin-top: 0; }
+.try-panel input, .try-panel textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px;
+}
+.try-panel textarea { resize: vertical; min-height: 64px; }
+.try-panel input:focus-visible, .try-panel textarea:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--ring); }
+.try-examples { margin: var(--space-4) 0; }
+.try-examples-label { display: block; font-size: 12px; color: var(--text-quiet); margin-bottom: var(--space-2); }
+.try-panel .chip { min-height: 36px; }
+.try-panel .btn { min-height: 44px; }
+
+.try-verdict { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+.try-verdict .status-chip.review { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.try-verdict .status-chip.fail { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+.try-verdict .status-chip.pass { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.try-ms { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+.try-reason { margin: 0 0 var(--space-1); font-size: 16px; color: var(--text); }
+.try-result h2 { font-size: 13px; margin: var(--space-6) 0 var(--space-2); color: var(--ink); }
+.try-answer { font-size: 16px; line-height: 1.7; margin: 0; }
+.try-claims { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.try-claim { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start;
+  padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-subtle); }
+.try-claim.bad { border-color: var(--danger-border); background: var(--danger-bg); }
+.try-claim-mark { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  padding: 2px 8px; border-radius: 999px; color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); white-space: nowrap; }
+.try-claim.bad .try-claim-mark { color: var(--danger); background: var(--bg); border-color: var(--danger-border); }
+.try-claim p { margin: 0; overflow-wrap: anywhere; }
+.try-issues { margin: var(--space-2) 0 0; padding-left: 1.1em; font-size: 13.5px; color: var(--danger); }
+.try-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.try-source { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3); font-size: 14px; }
+.try-source summary { cursor: pointer; display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
+.try-source summary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); border-radius: 4px; }
+.try-source p { margin: var(--space-2) 0 0; color: var(--text-muted); overflow-wrap: anywhere; }
+.try-hint { margin: var(--space-2) 0 0; font-size: 14px; color: var(--text-muted); }
+.try-error { color: var(--danger); margin: 0; }
+.try-foot { max-width: 760px; margin: 0 auto; padding: var(--space-4) var(--space-4) var(--space-12); font-size: 13px; color: var(--text-muted); }
+.try-foot p { margin: 0 0 var(--space-2); }
+.try-foot a { color: var(--text); }
+
+@media (max-width: 520px) {
+  .try-main { padding-top: var(--space-6); }
+  .try-links { gap: var(--space-3); font-size: 13px; }
+  .try-tabs [role="tab"] { flex: 1; padding: 10px 8px; font-size: 14px; }
+  .try-claim { grid-template-columns: 1fr; gap: var(--space-2); }
+  .try-claim-mark { justify-self: start; }
+  .brand-word { font-size: 15px; }
+}

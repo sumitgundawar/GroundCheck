@@ -10,25 +10,34 @@ pinned: false
 
 # GroundCheckHealth
 
-**Grounded answers, or none at all.**
+**Every medical AI answer, checked against your sources.**
 
 [![CI](https://github.com/sumitgundawar/GroundCheck/actions/workflows/ci.yml/badge.svg)](https://github.com/sumitgundawar/GroundCheck/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 
+[Try it in your browser](https://sumitgundawar-groundcheck.hf.space/) ·
 [Website](https://groundcheckhealth.com) ·
 [Report an issue](https://github.com/sumitgundawar/GroundCheck/issues/new/choose) ·
 [Contributing](CONTRIBUTING.md)
 
-GroundCheckHealth is an open-source clinical-style retrieval application that answers
-questions only from a trusted set of source documents, and refuses when it
-cannot ground its response. It is a demonstration of trustworthy AI
-engineering: the model is the easy part, and everything around it (retrieval,
-grounding, deterministic safety checks, refusal, and a full audit trail) is the
-actual work.
+GroundCheckHealth is an open-source safety check for medical AI answers. Put it in
+front of any model, or use it without one. It checks each claim, dose and patient
+detail against the sources you approve, passes only what a source states, and
+refuses with a reason when it cannot back one up. Every decision is recorded.
 
-The single idea it makes visible: **a system that refuses to answer when it is
-not sure is safer than one that always answers.**
+Two ways to use it:
+
+- **Check an answer another model wrote.** `POST /api/v1/verify` with a question
+  and an answer, and get back `pass`, `fail` or `review`, with the claim that failed
+  and why. No model call is made.
+- **Ask a question.** It answers only from your sources, cites every sentence, and
+  refuses when the sources don't cover it.
+
+On public US FDA drug labels it never used for tuning, none of 3,056 questions about
+real medicines missing from the sources were answered. On the answer-checker test set,
+none of 2,146 deliberately wrong answers passed. See [external evaluation](#external-evaluation)
+for the full numbers, including where it still falls short.
 
 > **Not a medical device and not medical advice.** GroundCheckHealth is research and
 > engineering software. It has not been clinically validated or cleared by any
@@ -48,9 +57,36 @@ not play here, [watch it on the site](https://groundcheckhealth.com) or open
 
 ## Quick start
 
-Requires Python 3.12 (3.11 also works) or Docker. No API key and no GPU needed.
+Requires Python 3.11 or newer (3.12 recommended), or Docker. No API key and no GPU needed.
 
-**With Python**
+**From PyPI, in one command**
+
+```bash
+pip install groundcheckhealth
+groundcheck demo
+```
+
+`groundcheck demo` runs a correct answer, a wrong dose, a contradicted claim and a medicine that is in
+no source, against the bundled synthetic corpus, in a few seconds and with no model call. The first run
+downloads the small embedding model once. Then try your own:
+
+```bash
+groundcheck verify --question "What is the standard adult regimen of Caloradine?" \
+                   --answer "The standard adult regimen of Caloradine is 150 mg once daily for 14 days."
+# FAIL  dose_unsupported ... exit status 1 (0 pass, 1 fail, 2 review; add --json for the raw result)
+
+groundcheck ask "What is the dose of Caloradine for Veltris syndrome?"   # answer with citations, or a refusal
+groundcheck verify -q "..." -a "..." --sources ./my-sources              # your own .txt, .md or .json files
+groundcheck serve --port 8000                                            # the web app; data lives in ~/.groundcheck
+```
+
+Set `GROUNDCHECK_HOME` to keep the data somewhere else. Imaging, training and Qdrant support are optional
+extras: `pip install "groundcheckhealth[imaging]"`, `[training]`, `[qdrant]`. The administration commands
+are under `groundcheck admin`, for example `groundcheck admin create-user`.
+
+**From a clone**
+
+For development, or to run the full test suite and evaluations.
 
 ```bash
 git clone https://github.com/sumitgundawar/GroundCheck.git
