@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "groundcheckhealth"
 version = "3.0.0"
 description = "Every medical AI answer, checked against your sources"
-readme = "README.md"
+readme = "docs/pypi-readme.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"

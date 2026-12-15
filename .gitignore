@@ -37,3 +37,6 @@ soup.md
 !app/models/
 data/external/
 data/backup-*/
+
+*.egg-info/
+build/
