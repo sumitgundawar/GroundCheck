@@ -38,7 +38,7 @@ direct:
 
 # Licences the package metadata doesn't state in a form the script can read.
 licence_overrides:
-  cuda-toolkit: "LicenseRef-NVIDIA-CUDA-EULA"
+  cuda-toolkit: {licence: "LicenseRef-NVIDIA-CUDA-EULA"}
 
 # Copyleft or restricted licences that were reviewed, with the reason it is acceptable.
 reviewed_licences:

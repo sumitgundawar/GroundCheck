@@ -41,7 +41,7 @@ class SourceNotFound(LookupError):
 
 # --- Text ----------------------------------------------------------------------
 
-_INVISIBLE = re.compile("[​-‏⁠﻿­‪-‮⁦-⁩]")
+_INVISIBLE = re.compile("[\u200b-\u200f\u2060\ufeff\u00ad\u202a-\u202e\u2066-\u2069]")
 
 
 def clean(text: str) -> str:
