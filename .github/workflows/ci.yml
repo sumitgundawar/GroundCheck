@@ -201,7 +201,7 @@ jobs:
         run: python scripts/db_restore_drill.py --tamper-check
 
       - name: The drill's own tests, against PostgreSQL too
-        run: pytest -q tests/test_restore_drill.py
+        run: python -m pytest -q tests/test_restore_drill.py
         env:
           TEST_POSTGRES_URL: postgresql+psycopg://groundcheck:groundcheck@127.0.0.1:5432/drill
 
